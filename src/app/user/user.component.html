@@ -68,7 +68,7 @@
                             </div>
 
                             <!-- Profile Image : Only Edit Mode -->
-                            <ng-container>
+                            <ng-container *ngIf="form.data.id > 0">
 
                                 <div class="row align-items-center mb-4">
 
@@ -91,7 +91,7 @@
          alt="Selected Image">
 
     <!-- Existing Profile Image -->
-    <img *ngIf="!imagePreview "
+    <img *ngIf="!imagePreview && form.data.id > 0"
          [src]="'http://localhost:8080/User/profilePic/' + form.data.id"
          (error)="setDefaultImage($event)"
          class="img-thumbnail rounded-circle shadow"

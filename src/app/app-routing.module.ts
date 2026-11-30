@@ -31,6 +31,8 @@ import { MarksheetMeritListComponent } from './marksheet/marksheet-merit-list.co
 import { GetMarksheetComponent } from './marksheet/get-marksheet.component';
 import { LibraryListComponent } from './library/library-list.component';
 import { LibraryComponent } from './library/library.component';
+import { BankingComponent } from './banking/banking.component';
+import { BankingListComponent } from './banking/banking-list.component';
 
 
 const routes: Routes = [
@@ -65,6 +67,18 @@ const routes: Routes = [
     path: 'myProfile',
     component: MyprofileComponent
   },
+
+{
+    path: 'welcome',
+    component: WelcomeComponent
+  }
+  ,{
+    path: 'home',
+    component: WelcomeComponent
+  }
+,
+
+
   {
     path: 'user',
     component: UserComponent
@@ -204,15 +218,19 @@ const routes: Routes = [
   {
     path: 'libraryList',
     component: LibraryListComponent
+  },{
+    path: 'banking',
+    component: BankingComponent
   },
   {
-    path: 'welcome',
-    component: WelcomeComponent
+    path: 'banking/:id',
+    component: BankingComponent
+  },
+  {
+    path: 'bankingList',
+    component: BankingListComponent
   }
-  ,{
-    path: 'home',
-    component: WelcomeComponent
-  }
+  
 ];
 
 @NgModule({

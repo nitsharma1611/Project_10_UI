@@ -19,4 +19,5 @@ export class EndpointServiceService {
   public FACULTY = this.SERVER_URL + "/Faculty";
    public EMPLOYEE = this.SERVER_URL + "/Employee";
    public LIBRARY = this.SERVER_URL + "/Library";
+    public BANKING = this.SERVER_URL + "/Banking";
 }
