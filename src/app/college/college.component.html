@@ -16,12 +16,12 @@
                     <h2 class="fw-bold mb-1">
                         <i class="bi bi-building"></i>
 
-                        <span *ngIf="!form.data.id">Add College</span>
-                        <span *ngIf="form.data.id>0">Update College</span>
+                        <span *ngIf="!form.data.id">{{ 'UI.Add_College' | translate }}</span>
+                        <span *ngIf="form.data.id>0">{{ 'UI.Update_College' | translate }}</span>
 
                     </h2>
 
-                    <small>Enter college details</small>
+                    <small>{{ 'UI.Enter_college_details' | translate }}</small>
 
                 </div>
 
@@ -32,7 +32,7 @@
 <div *ngIf="!form.error && form.message"
      class="alert alert-success alert-dismissible fade show position-relative">
 
-    {{ form.message }}
+    {{ (form.message || '') | translate }}
 
     <button type="button"
             class="close"
@@ -46,7 +46,7 @@
 <div *ngIf="form.error && form.message"
      class="alert alert-danger alert-dismissible fade show position-relative">
 
-    {{ form.message }}
+    {{ (form.message || '') | translate }}
 
     <button type="button"
             class="close"
@@ -62,7 +62,7 @@
                         <!-- Name -->
                         <div class="col-md-6 mb-3">
                             <label class="form-label fw-semibold">
-                                Name <span class="text-danger">*</span>
+                                {{ 'UI.Name' | translate }} <span class="text-danger">*</span>
                             </label>
 
                             <input
@@ -70,17 +70,17 @@
                                 class="form-control"
                                 name="name"
                                 [(ngModel)]="form.data.name"
-                                placeholder="Enter College Name">
+                                placeholder="{{ 'UI.Enter_College_Name' | translate }}">
 
                             <small class="text-danger">
-                                {{form.inputerror.name}}
+                                {{ (form.inputerror.name || '') | translate }}
                             </small>
                         </div>
 
                         <!-- Address -->
                         <div class="col-md-6 mb-3">
                             <label class="form-label fw-semibold">
-                                Address <span class="text-danger">*</span>
+                                {{ 'UI.Address' | translate }} <span class="text-danger">*</span>
                             </label>
 
                             <input
@@ -88,17 +88,17 @@
                                 class="form-control"
                                 name="address"
                                 [(ngModel)]="form.data.address"
-                                placeholder="Enter Address">
+                                placeholder="{{ 'UI.Enter_Address' | translate }}">
 
                             <small class="text-danger">
-                                {{form.inputerror.address}}
+                                {{ (form.inputerror.address || '') | translate }}
                             </small>
                         </div>
 
                         <!-- State -->
                         <div class="col-md-6 mb-3">
                             <label class="form-label fw-semibold">
-                                State <span class="text-danger">*</span>
+                                {{ 'UI.State' | translate }} <span class="text-danger">*</span>
                             </label>
 
                             <input
@@ -106,17 +106,17 @@
                                 class="form-control"
                                 name="state"
                                 [(ngModel)]="form.data.state"
-                                placeholder="Enter State">
+                                placeholder="{{ 'UI.Enter_State' | translate }}">
 
                             <small class="text-danger">
-                                {{form.inputerror.state}}
+                                {{ (form.inputerror.state || '') | translate }}
                             </small>
                         </div>
 
                         <!-- City -->
                         <div class="col-md-6 mb-3">
                             <label class="form-label fw-semibold">
-                                City <span class="text-danger">*</span>
+                                {{ 'UI.City' | translate }} <span class="text-danger">*</span>
                             </label>
 
                             <input
@@ -124,17 +124,17 @@
                                 class="form-control"
                                 name="city"
                                 [(ngModel)]="form.data.city"
-                                placeholder="Enter City">
+                                placeholder="{{ 'UI.Enter_City' | translate }}">
 
                             <small class="text-danger">
-                                {{form.inputerror.city}}
+                                {{ (form.inputerror.city || '') | translate }}
                             </small>
                         </div>
 
                         <!-- Phone -->
                         <div class="col-md-6 mb-3">
                             <label class="form-label fw-semibold">
-                                Phone No <span class="text-danger">*</span>
+                                {{ 'UI.Phone_No' | translate }} <span class="text-danger">*</span>
                             </label>
 
                             <input
@@ -143,10 +143,10 @@
                                 maxlength="10"
                                 name="phoneNo"
                                 [(ngModel)]="form.data.phoneNo"
-                                placeholder="Enter Phone No">
+                                placeholder="{{ 'UI.Enter_Phone_No' | translate }}">
 
                             <small class="text-danger">
-                                {{form.inputerror.phoneNo}}
+                                {{ (form.inputerror.phoneNo || '') | translate }}
                             </small>
                         </div>
 
@@ -165,14 +165,14 @@
     <div class="col-6">
       <button class="btn btn-primary w-100 rounded-3"
               (click)="submit()">
-        Save
+        {{ 'UI.Save' | translate }}
       </button>
     </div>
 
     <div class="col-6">
       <button class="btn btn-outline-secondary w-100 rounded-3"
               (click)="reset()">
-        Reset
+        {{ 'UI.Reset' | translate }}
       </button>
     </div>
 
@@ -184,14 +184,14 @@
     <div class="col-6">
       <button class="btn btn-success w-100 rounded-3"
               (click)="submit()">
-        Update
+        {{ 'UI.Update' | translate }}
       </button>
     </div>
 
     <div class="col-6">
         <button type="button" (click)="forward('/collegeList')" class="btn btn-outline-secondary  w-100 rounded-3">
                     <i class="bi bi-list-ul me-1"></i>
-                    List
+                    {{ 'UI.List' | translate }}
                 </button>
     </div>
 
