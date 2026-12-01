@@ -1,0 +1,272 @@
+
+banking.component.html
+100%
+<div class="form-page">
+
+    <app-navbar></app-navbar>
+
+    <main class="form-content">
+
+        <div class="container py-5">
+
+            <div class="row justify-content-center">
+
+                <div class="col-lg-8 col-md-10 col-sm-11">
+
+                    <div class="card shadow-lg border-0 rounded-4">
+
+                        <!-- Header -->
+                        <div class="card-header text-center text-white py-4"
+                             style="background: linear-gradient(90deg,#2952CC,#1DA1F2);">
+
+                            <h2 class="fw-bold mb-1">
+
+                                <i class="bi bi-bank me-2"></i>
+
+                                <span *ngIf="!form.data.id">
+                                    {{ 'Add Account' | translate }}
+                                </span>
+
+                                <span *ngIf="form.data.id > 0">
+                                    {{ 'Update Account' | translate }}
+                                </span>
+
+                            </h2>
+
+                           
+
+                        </div>
+
+                        <!-- Body -->
+                        <div class="card-body p-4">
+
+                            <!-- Success Message -->
+                            <div *ngIf="!form.error && form.message"
+                                 class="alert alert-success alert-dismissible fade show position-relative">
+
+                                {{ (form.message || '') | translate }}
+
+                                <button type="button"
+                                        class="close"
+                                        (click)="form.message = ''"
+                                        style="position:absolute; right:15px; top:8px; border:none; background:transparent; font-size:24px;">
+                                    &times;
+                                </button>
+
+                            </div>
+
+                            <!-- Error Message -->
+                            <div *ngIf="form.error && form.message"
+                                 class="alert alert-danger alert-dismissible fade show position-relative">
+
+                                {{ (form.message || '') | translate }}
+
+                                <button type="button"
+                                        class="close"
+                                        (click)="form.message = ''"
+                                        style="position:absolute; right:15px; top:8px; border:none; background:transparent; font-size:24px;">
+                                    &times;
+                                </button>
+
+                            </div>
+
+                            <div class="row">
+
+                                <!-- Account Number -->
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label fw-semibold">
+                                        {{ 'Account_No' | translate }}
+                                        <span class="text-danger">*</span>
+                                    </label>
+
+                                    <input type="number"
+                                           class="form-control"
+                                           name="accountNo"
+                                           [(ngModel)]="form.data.accountNo"
+                                           placeholder="{{ 'Enter_Account_No' | translate }}">
+
+                                    <small class="text-danger">
+                                        {{ (form.inputerror.accountNo || '') | translate }}
+                                    </small>
+
+                                </div>
+
+                                <!-- Account Holder Name -->
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label fw-semibold">
+                                        {{ 'Holder_Name' | translate }}
+                                        <span class="text-danger">*</span>
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           name="holderName"
+                                           [(ngModel)]="form.data.holderName"
+                                           placeholder="{{ 'Enter_Holder_Name' | translate }}">
+
+                                    <small class="text-danger">
+                                        {{ (form.inputerror.holderName || '') | translate }}
+                                    </small>
+
+                                </div>
+
+                                <!-- Account Type -->
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label fw-semibold">
+                                        {{ 'Account_Type' | translate }}
+                                        <span class="text-danger">*</span>
+                                    </label>
+
+                                    <select class="form-select"
+                                            name="accountType"
+                                            [(ngModel)]="form.data.accountType">
+
+                                        <option [ngValue]="null">
+                                            {{ 'Select_Account_Type' | translate }}
+                                        </option>
+
+                                        <option value="Savings">
+                                            {{ 'Savings_Account' | translate }}
+                                        </option>
+
+                                        <option value="Current">
+                                            {{ 'Current_Account' | translate }}
+                                        </option>
+
+                                    </select>
+
+                                    <small class="text-danger">
+                                        {{ (form.inputerror.accountType || '') | translate }}
+                                    </small>
+
+                                </div>
+
+                                <!-- Balance -->
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label fw-semibold">
+                                        {{ 'Balance' | translate }}
+                                        <span class="text-danger">*</span>
+                                    </label>
+
+                                    <input type="number"
+                                           class="form-control"
+                                           name="balance"
+                                           min="0"
+                                           step="0.01"
+                                           [(ngModel)]="form.data.balance"
+                                           placeholder="{{ 'Enter_Balance' | translate }}">
+
+                                    <small class="text-danger">
+                                        {{ (form.inputerror.balance || '') | translate }}
+                                    </small>
+
+                                </div>
+
+                                <!-- Branch -->
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label fw-semibold">
+                                        {{ 'Branch' | translate }}
+                                        <span class="text-danger">*</span>
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           name="branch"
+                                           [(ngModel)]="form.data.branch"
+                                           placeholder="{{ 'Enter_Branch' | translate }}">
+
+                                    <small class="text-danger">
+                                        {{ (form.inputerror.branch || '') | translate }}
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                            <hr>
+
+                            <!-- Buttons -->
+                            <div class="row">
+
+                                <!-- ADD MODE -->
+                                <ng-container *ngIf="!form.data.id">
+
+                                    <div class="col-6">
+
+                                        <button class="btn btn-primary w-100 rounded-3"
+                                                (click)="submit()">
+
+                                            <i class="bi bi-save me-1"></i>
+                                            {{ 'Save' | translate }}
+
+                                        </button>
+
+                                    </div>
+
+                                    <div class="col-6">
+
+                                        <button class="btn btn-outline-secondary w-100 rounded-3"
+                                                (click)="reset()">
+
+                                            <i class="bi bi-arrow-counterclockwise me-1"></i>
+                                            {{ 'Reset' | translate }}
+
+                                        </button>
+
+                                    </div>
+
+                                </ng-container>
+
+                                <!-- EDIT MODE -->
+                                <ng-container *ngIf="form.data.id">
+
+                                    <div class="col-6">
+
+                                        <button class="btn btn-success w-100 rounded-3"
+                                                (click)="submit()">
+
+                                            <i class="bi bi-pencil-square me-1"></i>
+                                            {{ 'Update' | translate }}
+
+                                        </button>
+
+                                    </div>
+
+                                    <div class="col-6">
+
+                                        <button type="button"
+                                                (click)="forward('/bankingList')"
+                                                class="btn btn-outline-secondary w-100 rounded-3">
+
+                                            <i class="bi bi-list-ul me-1"></i>
+                                            {{ 'List' | translate }}
+
+                                        </button>
+
+                                    </div>
+
+                                </ng-container>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <app-footer></app-footer>
+
+</div>
+Displaying banking.component.html.
