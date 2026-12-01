@@ -22,7 +22,10 @@ constructor(private translate: TranslateService, private httpService: HttpServic
     translate.use(locale);
   }
 
+  get currentLocale(): string { return this.translate.currentLang || localStorage.getItem("locale") || "en"; }
+
   changeLocale(locale: string) {
+    if (locale !== "en" && locale !== "hi") return;
     localStorage.setItem("locale", locale);
     this.translate.use(locale);
   }
@@ -66,7 +69,9 @@ hasRole(...roles: string[]): boolean {
    logout() { 
     var _self = this;
     this.httpService.get(this.endpoint + 'logout', function (res: any) {
+      const locale = localStorage.getItem("locale") || "en";
       localStorage.clear();
+      localStorage.setItem("locale", locale);
       _self.router.navigateByUrl('login?message=User Logout Successfully')
     });
   }

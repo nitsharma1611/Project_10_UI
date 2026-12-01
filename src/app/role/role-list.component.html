@@ -5,17 +5,17 @@
 
     <!-- Heading -->
     <div class="text-center mb-4">
-        <h1 class="fw-bold text-primary">Role List</h1>
+        <h1 class="fw-bold text-primary">{{ 'UI.Role_List' | translate }}</h1>
     </div>
 
     <!-- Messages -->
     <div class="text-center mb-3" style="min-height:30px;">
         <h5 class="text-success" *ngIf="!form.error && form.message">
-            {{form.message}}
+            {{ (form.message || '') | translate }}
         </h5>
 
         <h5 class="text-danger" *ngIf="form.error && form.message">
-            {{form.message}}
+            {{ (form.message || '') | translate }}
         </h5>
     </div>
 
@@ -25,7 +25,7 @@
         <div class="col-lg-3 col-md-5">
             <select class="form-select"
                     [(ngModel)]="form.searchParams.id">
-                <option value="undefined">Select Role</option>
+                <option value="undefined">{{ 'UI.Select_Role' | translate }}</option>
 
                 <option *ngFor="let obj of form.preload.roleList"
                         [value]="obj.key">
@@ -37,14 +37,14 @@
         <div class="col-auto">
             <button class="btn btn-primary"
                     (click)="search()">
-                Search
+                {{ 'UI.Search' | translate }}
             </button>
         </div>
 
         <div class="col-auto">
             <button class="btn btn-secondary"
                     (click)="reset()">
-                Reset
+                {{ 'UI.Reset' | translate }}
             </button>
         </div>
 
@@ -65,10 +65,10 @@
                                (change)="checkUncheckAll($event)">
                     </th>
 
-                    <th>S.No</th>
-                    <th>Name</th>
-                    <th>Description</th>
-                    <th>Edit</th>
+                    <th>{{ 'UI.S_No' | translate }}</th>
+                    <th>{{ 'UI.Name' | translate }}</th>
+                    <th>{{ 'UI.Description' | translate }}</th>
+                    <th>{{ 'UI.Edit' | translate }}</th>
 
                 </tr>
             </thead>
@@ -92,7 +92,7 @@
                     <td>
                         <button class="btn btn-warning btn-sm"
                                 (click)="forward('/role/' + m.id)">
-                            Edit
+                            {{ 'UI.Edit' | translate }}
                         </button>
                     </td>
 
@@ -112,21 +112,21 @@
             <button class="btn btn-outline-secondary w-100"
                     (click)="previous()"
                     [disabled]="form.pageNo==0">
-                Previous
+                {{ 'UI.Previous' | translate }}
             </button>
         </div>
 
         <div class="col-6 col-lg-3">
             <button class="btn btn-success w-100"
                     (click)="forward('/role')">
-                New
+                {{ 'UI.New' | translate }}
             </button>
         </div>
 
         <div class="col-6 col-lg-3">
             <button class="btn btn-danger w-100"
                     (click)="deleteMany()">
-                Delete
+                {{ 'UI.Delete' | translate }}
             </button>
         </div>
 
@@ -134,7 +134,7 @@
             <button class="btn btn-outline-primary w-100"
                     (click)="next()"
                     [disabled]="form.nextListSize==0">
-                Next
+                {{ 'UI.Next' | translate }}
             </button>
         </div>
 
@@ -146,7 +146,7 @@
 
         <button class="btn btn-secondary"
                 (click)="reset()">
-            Back
+            {{ 'UI.Back' | translate }}
         </button>
 
     </div>

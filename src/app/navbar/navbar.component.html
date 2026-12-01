@@ -9,7 +9,7 @@
     <!-- USER INFO -->
 
     <h5 class="text-warning fw-bold mb-3 mb-lg-0 me-lg-4">
-      Hi, {{form.data.fname}} ({{form.data.role}})
+      {{ 'UI.Hi' | translate }}, {{form.data.fname}} ({{ ('Values.' + form.data.role) | translate }})
     </h5>
 
     <!-- MAIN MENU -->
@@ -23,7 +23,7 @@
 
         <button class="btn btn-outline-light btn-sm dropdown-toggle"
                 data-bs-toggle="dropdown">
-          Academics
+          {{ 'UI.Academics' | translate }}
         </button>
 
         <ul class="dropdown-menu dropdown-menu-dark shadow border-0 rounded-3">
@@ -34,7 +34,7 @@
 
             <li>
               <h6 class="dropdown-header text-uppercase text-info small">
-                College
+                {{ 'UI.College' | translate }}
               </h6>
             </li>
 
@@ -58,7 +58,7 @@
 
             <li>
               <h6 class="dropdown-header text-uppercase text-info small">
-                Course
+                {{ 'UI.Course' | translate }}
               </h6>
             </li>
 
@@ -82,7 +82,7 @@
 
             <li>
               <h6 class="dropdown-header text-uppercase text-info small">
-                Subject
+                {{ 'UI.Subject' | translate }}
               </h6>
             </li>
 
@@ -104,7 +104,7 @@
 
           <li>
             <h6 class="dropdown-header text-uppercase text-info small">
-              Timetable
+              {{ 'UI.Timetable' | translate }}
             </h6>
           </li>
 
@@ -124,7 +124,7 @@
 
           <li>
             <h6 class="dropdown-header text-uppercase text-info small">
-              Marksheet
+              {{ 'UI.Marksheet' | translate }}
             </h6>
           </li>
 
@@ -151,7 +151,7 @@
 
         <button class="btn btn-outline-light btn-sm dropdown-toggle"
                 data-bs-toggle="dropdown">
-          People
+          {{ 'UI.People' | translate }}
         </button>
 
         <ul class="dropdown-menu dropdown-menu-dark shadow border-0 rounded-3">
@@ -160,7 +160,7 @@
 
           <li>
             <h6 class="dropdown-header text-uppercase text-info small">
-              Marksheet
+              {{ 'UI.Marksheet' | translate }}
             </h6>
           </li>
 
@@ -182,7 +182,7 @@
 
             <li>
               <h6 class="dropdown-header text-uppercase text-info small">
-                Student
+                {{ 'UI.Student' | translate }}
               </h6>
             </li>
 
@@ -202,7 +202,7 @@
 
             <li>
               <h6 class="dropdown-header text-uppercase text-info small">
-                Faculty
+                {{ 'UI.Faculty' | translate }}
               </h6>
             </li>
 
@@ -226,7 +226,7 @@
 
             <li>
               <h6 class="dropdown-header text-uppercase text-info small">
-                User
+                {{ 'UI.User' | translate }}
               </h6>
             </li>
 
@@ -246,7 +246,7 @@
 
             <li>
               <h6 class="dropdown-header text-uppercase text-info small">
-                Role
+                {{ 'UI.Role' | translate }}
               </h6>
             </li>
 
@@ -275,7 +275,7 @@
 
         <button class="btn btn-outline-light btn-sm dropdown-toggle"
                 data-bs-toggle="dropdown">
-          Daily Modules
+          {{ 'UI.Daily_Modules' | translate }}
         </button>
 
         <ul class="dropdown-menu dropdown-menu-dark shadow border-0 rounded-3">
@@ -286,7 +286,7 @@
 
             <li>
               <h6 class="dropdown-header text-uppercase text-info small">
-                Employee
+                {{ 'UI.Employee' | translate }}
               </h6>
             </li>
 
@@ -308,7 +308,7 @@
 
           <li>
             <h6 class="dropdown-header text-uppercase text-info small">
-              Library
+              {{ 'UI.Library' | translate }}
             </h6>
           </li>
 
@@ -336,12 +336,12 @@
 
         <button class="btn btn-outline-light btn-sm"
                 [routerLink]="['/home']">
-          Home
+          {{ 'UI.Home' | translate }}
         </button>
 
         <!-- LANGUAGE SELECTION - ALL ROLES -->
 
-        <select #lang
+        <select #lang [value]="currentLocale"
                 class="form-select form-select-sm w-auto"
                 (change)="changeLocale(lang.value)">
 
@@ -364,7 +364,7 @@
         <div class="dropdown">
 
           <button type="button"
-                  class="btn btn-outline-light btn-sm p-1"
+                  class="btn btn-outline-light btn-sm p-1 rounded-circle"
                   data-bs-toggle="dropdown"
                   aria-expanded="false">
 
@@ -399,7 +399,7 @@
                   </h6>
 
                   <small class="text-secondary">
-                    {{form.data.role}}
+                    {{ ('Values.' + form.data.role) | translate }}
                   </small>
 
                 </div>
@@ -503,7 +503,7 @@
 
       <!-- LANGUAGE SELECTION -->
 
-      <select #locale
+      <select #locale [value]="currentLocale"
               class="form-select form-select-sm w-auto"
               (change)="changeLocale(locale.value)">
 

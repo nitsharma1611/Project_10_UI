@@ -5,13 +5,13 @@
 
   <!-- Title -->
   <div class="text-center mb-4">
-    <h1 class="fw-bold text-primary">College List</h1>
+    <h1 class="fw-bold text-primary">{{ 'UI.College_List' | translate }}</h1>
   </div>
 
   <!-- Message -->
   <div class="text-center mb-3">
-    <h5 class="text-success" *ngIf="!form.error && form.message">{{ form.message }}</h5>
-    <h5 class="text-danger" *ngIf="form.error && form.message">{{ form.message }}</h5>
+    <h5 class="text-success" *ngIf="!form.error && form.message">{{ (form.message || '') | translate }}</h5>
+    <h5 class="text-danger" *ngIf="form.error && form.message">{{ (form.message || '') | translate }}</h5>
   </div>
 
   <!-- List -->
@@ -23,10 +23,10 @@
         <input type="text"
                class="form-control"
                [(ngModel)]="form.searchParams.name"
-               placeholder="Enter College Name">
+               placeholder="{{ 'UI.Enter_College_Name' | translate }}">
 
-        <button class="btn btn-primary" (click)="search()">Search</button>
-        <button class="btn btn-secondary" (click)="reset()">Reset</button>
+        <button class="btn btn-primary" (click)="search()">{{ 'UI.Search' | translate }}</button>
+        <button class="btn btn-secondary" (click)="reset()">{{ 'UI.Reset' | translate }}</button>
       </div>
     </div>
 
@@ -40,13 +40,13 @@
                    [(ngModel)]="isMasterSel"
                    (change)="checkUncheckAll($event)">
           </th>
-          <th>S.No</th>
-          <th>Name</th>
-          <th>Address</th>
-          <th>State</th>
-          <th>City</th>
-          <th>Phone</th>
-          <th>Edit</th>
+          <th>{{ 'UI.S_No' | translate }}</th>
+          <th>{{ 'UI.Name' | translate }}</th>
+          <th>{{ 'UI.Address' | translate }}</th>
+          <th>{{ 'UI.State' | translate }}</th>
+          <th>{{ 'UI.City' | translate }}</th>
+          <th>{{ 'UI.Phone' | translate }}</th>
+          <th>{{ 'UI.Edit' | translate }}</th>
         </tr>
       </thead>
 
@@ -70,7 +70,7 @@
           <td>
             <a class="btn btn-sm btn-warning"
                (click)="forward('/college/' + m.id)">
-              Edit
+              {{ 'UI.Edit' | translate }}
             </a>
           </td>
         </tr>
@@ -84,21 +84,21 @@
         <button class="btn btn-outline-secondary w-100"
                 (click)="previous()"
                 [disabled]="form.pageNo == 0">
-          Previous
+          {{ 'UI.Previous' | translate }}
         </button>
       </div>
 
       <div class="col-6 col-md-3 mb-2">
         <button class="btn btn-success w-100"
                 (click)="forward('/college')">
-          New
+          {{ 'UI.New' | translate }}
         </button>
       </div>
 
       <div class="col-6 col-md-3 mb-2">
         <button class="btn btn-danger w-100"
                 (click)="deleteMany()">
-          Delete
+          {{ 'UI.Delete' | translate }}
         </button>
       </div>
 
@@ -106,7 +106,7 @@
         <button class="btn btn-outline-primary w-100"
                 (click)="next()"
                 [disabled]="form.nextListSize == 0">
-          Next
+          {{ 'UI.Next' | translate }}
         </button>
       </div>
 
@@ -116,7 +116,7 @@
 
   <!-- Empty State -->
   <div *ngIf="form.list.length == 0" class="text-center mt-4">
-    <button class="btn btn-secondary" (click)="reset()">Back</button>
+    <button class="btn btn-secondary" (click)="reset()">{{ 'UI.Back' | translate }}</button>
   </div>
 
 </div>

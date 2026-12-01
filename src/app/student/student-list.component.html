@@ -7,7 +7,7 @@
 
   <!-- Title -->
   <div class="text-center mb-4">
-    <h1 class="fw-bold text-primary">Student List</h1>
+    <h1 class="fw-bold text-primary">{{ 'UI.Student_List' | translate }}</h1>
   </div>
 
 
@@ -15,11 +15,11 @@
   <div class="text-center mb-3">
 
     <h5 class="text-success" *ngIf="!form.error && form.message">
-      {{form.message}}
+      {{ (form.message || '') | translate }}
     </h5>
 
     <h5 class="text-danger" *ngIf="form.error && form.message">
-      {{form.message}}
+      {{ (form.message || '') | translate }}
     </h5>
 
   </div>
@@ -39,24 +39,24 @@
         <input type="text"
                class="form-control"
                [(ngModel)]="form.searchParams.firstName"
-               placeholder="Enter Student Name">
+               placeholder="{{ 'UI.Enter_Student_Name' | translate }}">
 
 
         <input type="text"
                class="form-control"
                [(ngModel)]="form.searchParams.collegeName"
-               placeholder="Enter College Name">
+               placeholder="{{ 'UI.Enter_College_Name' | translate }}">
 
 
         <button class="btn btn-primary" 
                 (click)="search()">
-          Search
+          {{ 'UI.Search' | translate }}
         </button>
 
 
         <button class="btn btn-secondary"
                 (click)="reset()">
-          Reset
+          {{ 'UI.Reset' | translate }}
         </button>
 
 
@@ -82,23 +82,23 @@
                    (change)="checkUncheckAll($event)">
           </th>
 
-          <th>S.No</th>
+          <th>{{ 'UI.S_No' | translate }}</th>
 
-          <th>Enroll No</th>
+          <th>{{ 'UI.Enroll_No' | translate }}</th>
 
-          <th>First Name</th>
+          <th>{{ 'UI.First_Name' | translate }}</th>
 
-          <th>Last Name</th>
+          <th>{{ 'UI.Last_Name' | translate }}</th>
 
-          <th>Date Of Birth</th>
+          <th>{{ 'UI.Date_Of_Birth' | translate }}</th>
 
-          <th>Phone</th>
+          <th>{{ 'UI.Phone' | translate }}</th>
 
-          <th>Email</th>
+          <th>{{ 'UI.Email' | translate }}</th>
 
-          <th>College</th>
+          <th>{{ 'UI.College' | translate }}</th>
 
-          <th>Edit</th>
+          <th>{{ 'UI.Edit' | translate }}</th>
 
         </tr>
 
@@ -193,7 +193,7 @@
             <a class="btn btn-sm btn-warning"
                (click)="forward('/student/' + m.id)">
 
-              Edit
+              {{ 'UI.Edit' | translate }}
 
             </a>
 
@@ -222,7 +222,7 @@
                 (click)="previous()"
                 [disabled]="form.pageNo == 0">
 
-          Previous
+          {{ 'UI.Previous' | translate }}
 
         </button>
 
@@ -235,7 +235,7 @@
         <button class="btn btn-success w-100"
                 (click)="forward('/student')">
 
-          New
+          {{ 'UI.New' | translate }}
 
         </button>
 
@@ -248,7 +248,7 @@
         <button class="btn btn-danger w-100"
                 (click)="deleteMany()">
 
-          Delete
+          {{ 'UI.Delete' | translate }}
 
         </button>
 
@@ -262,7 +262,7 @@
                 (click)="next()"
                 [disabled]="form.nextListSize == 0">
 
-          Next
+          {{ 'UI.Next' | translate }}
 
         </button>
 
@@ -287,7 +287,7 @@
     <button class="btn btn-secondary"
             (click)="reset()">
 
-      Back
+      {{ 'UI.Back' | translate }}
 
     </button>
 

@@ -5,17 +5,17 @@
 
     <!-- Heading -->
     <div class="text-center mb-4">
-        <h1 class="fw-bold text-primary">Timetable List</h1>
+        <h1 class="fw-bold text-primary">{{ 'UI.Timetable_List' | translate }}</h1>
     </div>
 
     <!-- Messages -->
     <div class="text-center mb-3" style="min-height:30px;">
         <h5 class="text-success" *ngIf="!form.error && form.message">
-            {{form.message}}
+            {{ (form.message || '') | translate }}
         </h5>
 
         <h5 class="text-danger" *ngIf="form.error && form.message">
-            {{form.message}}
+            {{ (form.message || '') | translate }}
         </h5>
     </div>
   <div *ngIf="form.list.length > 0">
@@ -25,21 +25,21 @@
         <div class="col-lg-4 col-md-6">
             <input type="text"
                    class="form-control"
-                   placeholder="Enter Course Name"
+                   placeholder="{{ 'UI.Enter_Course_Name' | translate }}"
                    [(ngModel)]="form.searchParams.courseName">
         </div>
 
         <div class="col-auto">
             <button class="btn btn-primary"
                     (click)="search()">
-                Search
+                {{ 'UI.Search' | translate }}
             </button>
         </div>
 
         <div class="col-auto">
             <button class="btn btn-secondary"
                     (click)="reset()">
-                Reset
+                {{ 'UI.Reset' | translate }}
             </button>
         </div>
 
@@ -60,14 +60,14 @@
                                (change)="checkUncheckAll($event)">
                     </th>
 
-                    <th>S.No</th>
-                    <th>Course</th>
-                    <th>Subject</th>
-                    <th>Exam Date</th>
-                    <th>Exam Time</th>
-                    <th>Semester</th>
-                    <th>Description</th>
-                    <th>Edit</th>
+                    <th>{{ 'UI.S_No' | translate }}</th>
+                    <th>{{ 'UI.Course' | translate }}</th>
+                    <th>{{ 'UI.Subject' | translate }}</th>
+                    <th>{{ 'UI.Exam_Date' | translate }}</th>
+                    <th>{{ 'UI.Exam_Time' | translate }}</th>
+                    <th>{{ 'UI.Semester' | translate }}</th>
+                    <th>{{ 'UI.Description' | translate }}</th>
+                    <th>{{ 'UI.Edit' | translate }}</th>
 
                 </tr>
 
@@ -89,16 +89,17 @@
                     <td>{{m.courseName}}</td>
                     <td>{{m.subjectName}}</td>
                     <td>{{m.examDate | date:'dd-MM-yyyy'}}</td>
-                    <td>{{m.examTime}}</td>
+                    <td>{{ ('Values.' + m.examTime) | translate }}</td>
                     <td>{{m.semester}}</td>
                     <td>{{m.description}}</td>
 
                     <td>
-                        <button class="btn btn-warning btn-sm"
-                                (click)="forward('/timetable/'+m.id)">
-                            Edit
-                        </button>
-                    </td>
+    <button class="btn btn-warning btn-sm"
+            [disabled]="role === 'Student' || role === 'KIOSK'"
+            (click)="forward('/timetable/'+m.id)">
+        {{ 'UI.Edit' | translate }}
+    </button>
+</td>
 
                 </tr>
 
@@ -115,29 +116,31 @@
             <button class="btn btn-outline-secondary w-100"
                     (click)="previous()"
                     [disabled]="form.pageNo==0">
-                Previous
+                {{ 'UI.Previous' | translate }}
             </button>
         </div>
 
-        <div class="col-6 col-lg-3">
-            <button class="btn btn-success w-100"
-                    (click)="forward('/timetable')">
-                New
-            </button>
-        </div>
+       <div class="col-6 col-lg-3">
+    <button class="btn btn-success w-100"
+            [disabled]="role === 'Student' || role === 'KIOSK'"
+            (click)="forward('/timetable')">
+        {{ 'UI.New' | translate }}
+    </button>
+</div>
 
-        <div class="col-6 col-lg-3">
-            <button class="btn btn-danger w-100"
-                    (click)="deleteMany()">
-                Delete
-            </button>
-        </div>
+<div class="col-6 col-lg-3">
+    <button class="btn btn-danger w-100"
+            [disabled]="role === 'Student' || role === 'KIOSK'"
+            (click)="deleteMany()">
+        {{ 'UI.Delete' | translate }}
+    </button>
+</div>
 
         <div class="col-6 col-lg-3">
             <button class="btn btn-outline-primary w-100"
                     (click)="next()"
                     [disabled]="form.nextListSize==0">
-                Next
+                {{ 'UI.Next' | translate }}
             </button>
         </div>
 
@@ -149,7 +152,7 @@
     <div class="text-center mt-4" *ngIf="form.list.length==0">
         <button class="btn btn-secondary"
                 (click)="reset()">
-            Back
+            {{ 'UI.Back' | translate }}
         </button>
     </div>
 </div>

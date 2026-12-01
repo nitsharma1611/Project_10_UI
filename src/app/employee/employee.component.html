@@ -18,13 +18,13 @@
 
                         <i class="bi bi-person-badge-fill"></i>
 
-                        <span *ngIf="!form.data.id">Add Employee</span>
+                        <span *ngIf="!form.data.id">{{ 'UI.Add_Employee' | translate }}</span>
 
-                        <span *ngIf="form.data.id > 0">Update Employee</span>
+                        <span *ngIf="form.data.id > 0">{{ 'UI.Update_Employee' | translate }}</span>
 
                     </h2>
 
-                    <small>Enter employee details</small>
+                    <small>{{ 'UI.Enter_employee_details' | translate }}</small>
 
                 </div>
 
@@ -35,7 +35,7 @@
                     <div *ngIf="!form.error && form.message"
                          class="alert alert-success alert-dismissible fade show position-relative">
 
-                        {{ form.message }}
+                        {{ (form.message || '') | translate }}
 
                         <button type="button"
                                 class="close"
@@ -50,7 +50,7 @@
                     <div *ngIf="form.error && form.message"
                          class="alert alert-danger alert-dismissible fade show position-relative">
 
-                        {{ form.message }}
+                        {{ (form.message || '') | translate }}
 
                         <button type="button"
                                 class="close"
@@ -67,17 +67,17 @@
                         <div class="col-md-6 mb-3">
 
                             <label class="form-label fw-semibold">
-                                Name <span class="text-danger">*</span>
+                                {{ 'UI.Name' | translate }} <span class="text-danger">*</span>
                             </label>
 
                             <input type="text"
                                    class="form-control"
                                    name="name"
                                    [(ngModel)]="form.data.name"
-                                   placeholder="Enter Employee Name">
+                                   placeholder="{{ 'UI.Enter_Employee_Name' | translate }}">
 
                             <small class="text-danger">
-                                {{ form.inputerror.name }}
+                                {{ (form.inputerror.name || '') | translate }}
                             </small>
 
                         </div>
@@ -86,17 +86,17 @@
                         <div class="col-md-6 mb-3">
 
                             <label class="form-label fw-semibold">
-                                Department <span class="text-danger">*</span>
+                                {{ 'UI.Department' | translate }} <span class="text-danger">*</span>
                             </label>
 
                             <input type="text"
                                    class="form-control"
                                    name="department"
                                    [(ngModel)]="form.data.department"
-                                   placeholder="Enter Department">
+                                   placeholder="{{ 'UI.Enter_Department' | translate }}">
 
                             <small class="text-danger">
-                                {{ form.inputerror.department }}
+                                {{ (form.inputerror.department || '') | translate }}
                             </small>
 
                         </div>
@@ -105,17 +105,17 @@
                         <div class="col-md-6 mb-3">
 
                             <label class="form-label fw-semibold">
-                                Salary <span class="text-danger">*</span>
+                                {{ 'UI.Salary' | translate }} <span class="text-danger">*</span>
                             </label>
 
                             <input type="number"
                                    class="form-control"
                                    name="salary"
                                    [(ngModel)]="form.data.salary"
-                                   placeholder="Enter Salary">
+                                   placeholder="{{ 'UI.Enter_Salary' | translate }}">
 
                             <small class="text-danger">
-                                {{ form.inputerror.salary }}
+                                {{ (form.inputerror.salary || '') | translate }}
                             </small>
 
                         </div>
@@ -124,7 +124,7 @@
                         <div class="col-md-6 mb-3">
 
                             <label class="form-label fw-semibold">
-                                Joining Date <span class="text-danger">*</span>
+                                {{ 'UI.Joining_Date' | translate }} <span class="text-danger">*</span>
                             </label>
 
                             <input type="date"
@@ -137,7 +137,7 @@
                                    >
 
                             <small class="text-danger">
-                                {{ form.inputerror.joiningDate }}
+                                {{ (form.inputerror.joiningDate || '') | translate }}
                             </small>
 
                         </div>
@@ -158,7 +158,7 @@
                                         (click)="submit()">
 
                                     <i class="bi bi-save me-1"></i>
-                                    Save
+                                    {{ 'UI.Save' | translate }}
 
                                 </button>
 
@@ -170,7 +170,7 @@
                                         (click)="reset()">
 
                                     <i class="bi bi-arrow-counterclockwise me-1"></i>
-                                    Reset
+                                    {{ 'UI.Reset' | translate }}
 
                                 </button>
 
@@ -187,7 +187,7 @@
                                         (click)="submit()">
 
                                     <i class="bi bi-pencil-square me-1"></i>
-                                    Update
+                                    {{ 'UI.Update' | translate }}
 
                                 </button>
 
@@ -200,7 +200,7 @@
                                         class="btn btn-outline-secondary w-100 rounded-3">
 
                                     <i class="bi bi-list-ul me-1"></i>
-                                    List
+                                    {{ 'UI.List' | translate }}
 
                                 </button>
 

@@ -5,17 +5,17 @@
 
     <!-- Heading -->
     <div class="text-center mb-4">
-        <h1 class="fw-bold text-primary">User List</h1>
+        <h1 class="fw-bold text-primary">{{ 'UI.User_List' | translate }}</h1>
     </div>
 
     <!-- Messages -->
     <div class="text-center mb-3" style="min-height:30px;">
         <h5 class="text-success" *ngIf="!form.error && form.message">
-            {{form.message}}
+            {{ (form.message || '') | translate }}
         </h5>
 
         <h5 class="text-danger" *ngIf="form.error && form.message">
-            {{form.message}}
+            {{ (form.message || '') | translate }}
         </h5>
     </div>
 
@@ -25,13 +25,13 @@
 
         <div class="col-lg-3 col-md-6">
             <input class="form-control"
-                   placeholder="Enter First Name"
+                   placeholder="{{ 'UI.Enter_First_Name' | translate }}"
                    [(ngModel)]="form.searchParams.firstName">
         </div>
 
         <div class="col-lg-3 col-md-6">
             <input class="form-control"
-                   placeholder="Enter Login Id"
+                   placeholder="{{ 'UI.Enter_Login_Id' | translate }}"
                    [(ngModel)]="form.searchParams.loginId">
         </div>
 
@@ -39,7 +39,7 @@
             <select class="form-select"
                     [(ngModel)]="form.searchParams.roleId">
 
-                <option value="undefined">Select Role</option>
+                <option value="undefined">{{ 'UI.Select_Role' | translate }}</option>
 
                 <option *ngFor="let obj of form.preload.roleList"
                         [value]="obj.key">
@@ -52,14 +52,14 @@
         <div class="col-auto">
             <button class="btn btn-primary"
                     (click)="search()">
-                Search
+                {{ 'UI.Search' | translate }}
             </button>
         </div>
 
         <div class="col-auto">
             <button class="btn btn-secondary"
                     (click)="reset()">
-                Reset
+                {{ 'UI.Reset' | translate }}
             </button>
         </div>
 
@@ -80,17 +80,17 @@
                                (change)="checkUncheckAll($event)">
                     </th>
 
-                    <th>S.No</th>
-                     <th>Image</th>
-                    <th>First Name</th>
-                    <th>Last Name</th>
-                    <th>Login Id</th>
-                    <th>Date of Birth</th>
-                    <th>Gender</th>
-                    <th>Role</th>
-                    <th>Mobile</th>
-                    <th>Status</th>
-                    <th>Edit</th>
+                    <th>{{ 'UI.S_No' | translate }}</th>
+                     <th>{{ 'UI.Image' | translate }}</th>
+                    <th>{{ 'UI.First_Name' | translate }}</th>
+                    <th>{{ 'UI.Last_Name' | translate }}</th>
+                    <th>{{ 'UI.Login_Id' | translate }}</th>
+                    <th>{{ 'UI.Date_of_Birth' | translate }}</th>
+                    <th>{{ 'UI.Gender' | translate }}</th>
+                    <th>{{ 'UI.Role' | translate }}</th>
+                    <th>{{ 'UI.Mobile' | translate }}</th>
+                    <th>{{ 'UI.Status' | translate }}</th>
+                    <th>{{ 'UI.Edit' | translate }}</th>
 
                 </tr>
 
@@ -114,21 +114,21 @@
          (error)="setDefaultImage($event)"
          class="img-thumbnail rounded-circle"
          style="width: 1.5cm; height: 1.5cm; object-fit: cover;"
-         alt="Profile Image">
+         alt="{{ 'UI.Profile_Image' | translate }}">
 </td>
                     <td>{{m.firstName}}</td>
                     <td>{{m.lastName}}</td>
                     <td>{{m.loginId}}</td>
                     <td>{{m.dob | date:'dd-MM-yyyy'}}</td>
-                    <td>{{m.gender}}</td>
-                    <td>{{m.roleName}}</td>
+                    <td>{{ ('Values.' + m.gender) | translate }}</td>
+                    <td>{{ ('Values.' + m.roleName) | translate }}</td>
                     <td>{{m.phone}}</td>
-                    <td>{{m.status}}</td>
+                    <td>{{ ('Values.' + m.status) | translate }}</td>
 
                     <td>
                         <button class="btn btn-warning btn-sm"
                                 (click)="forward('/user/' + m.id)">
-                            Edit
+                            {{ 'UI.Edit' | translate }}
                         </button>
                     </td>
 
@@ -147,21 +147,21 @@
             <button class="btn btn-outline-secondary w-100"
                     (click)="previous()"
                     [disabled]="form.pageNo==0">
-                Previous
+                {{ 'UI.Previous' | translate }}
             </button>
         </div>
 
         <div class="col-6 col-lg-3">
             <button class="btn btn-success w-100"
                     (click)="forward('/user')">
-                New
+                {{ 'UI.New' | translate }}
             </button>
         </div>
 
         <div class="col-6 col-lg-3">
             <button class="btn btn-danger w-100"
                     (click)="deleteMany()">
-                Delete
+                {{ 'UI.Delete' | translate }}
             </button>
         </div>
 
@@ -169,7 +169,7 @@
             <button class="btn btn-outline-primary w-100"
                     (click)="next()"
                     [disabled]="form.nextListSize==0">
-                Next
+                {{ 'UI.Next' | translate }}
             </button>
         </div>
 
@@ -178,7 +178,7 @@
 </div>
 <!-- Empty State -->
   <div *ngIf="form.list.length == 0" class="text-center mt-4">
-    <button class="btn btn-secondary" (click)="reset()">Back</button>
+    <button class="btn btn-secondary" (click)="reset()">{{ 'UI.Back' | translate }}</button>
   </div>
 </div>
 <app-footer></app-footer>
