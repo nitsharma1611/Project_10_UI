@@ -5,18 +5,18 @@
 
     <!-- Heading -->
     <div class="text-center mb-4">
-        <h1 class="fw-bold text-primary">Faculty List</h1>
+        <h1 class="fw-bold text-primary">{{ 'UI.Faculty_List' | translate }}</h1>
     </div>
 
     <!-- Messages -->
     <div class="text-center mb-3" style="min-height:30px;">
 
         <h5 class="text-success" *ngIf="!form.error && form.message">
-            {{form.message}}
+            {{ (form.message || '') | translate }}
         </h5>
 
         <h5 class="text-danger" *ngIf="form.error && form.message">
-            {{form.message}}
+            {{ (form.message || '') | translate }}
         </h5>
 
     </div>
@@ -30,26 +30,26 @@
             <div class="col-lg-4 col-md-6">
                 <input type="text"
                        class="form-control"
-                       placeholder="Enter First Name"
+                       placeholder="{{ 'UI.Enter_First_Name' | translate }}"
                        [(ngModel)]="form.searchParams.firstName">
             </div>
 
             <div class="col-lg-4 col-md-6">
                 <input type="text"
                        class="form-control"
-                       placeholder="Enter Email"
+                       placeholder="{{ 'UI.Enter_Email' | translate }}"
                        [(ngModel)]="form.searchParams.email">
             </div>
 
             <div class="col-auto">
                 <button class="btn btn-primary" (click)="search()">
-                    Search
+                    {{ 'UI.Search' | translate }}
                 </button>
             </div>
 
             <div class="col-auto">
                 <button class="btn btn-secondary" (click)="reset()">
-                    Reset
+                    {{ 'UI.Reset' | translate }}
                 </button>
             </div>
 
@@ -70,18 +70,18 @@
                                    (change)="checkUncheckAll($event)">
                         </th>
 
-                        <th>S.No</th>
-                        <th>First Name</th>
-                        <th>Last Name</th>
-                        <th>DOB</th>
-                        <th>Gender</th>
-                        <th>Phone</th>
-                        <th>Email</th>
-                        <th>Qualification</th>
-                        <th>College</th>
-                        <th>Course</th>
-                        <th>Subject</th>
-                        <th>Edit</th>
+                        <th>{{ 'UI.S_No' | translate }}</th>
+                        <th>{{ 'UI.First_Name' | translate }}</th>
+                        <th>{{ 'UI.Last_Name' | translate }}</th>
+                        <th>{{ 'UI.DOB' | translate }}</th>
+                        <th>{{ 'UI.Gender' | translate }}</th>
+                        <th>{{ 'UI.Phone' | translate }}</th>
+                        <th>{{ 'UI.Email' | translate }}</th>
+                        <th>{{ 'UI.Qualification' | translate }}</th>
+                        <th>{{ 'UI.College' | translate }}</th>
+                        <th>{{ 'UI.Course' | translate }}</th>
+                        <th>{{ 'UI.Subject' | translate }}</th>
+                        <th>{{ 'UI.Edit' | translate }}</th>
 
                     </tr>
 
@@ -102,7 +102,7 @@
                         <td>{{m.firstName}}</td>
                         <td>{{m.lastName}}</td>
                         <td>{{m.dob | date:'dd-MM-yyyy'}}</td>
-                        <td>{{m.gender}}</td>
+                        <td>{{ ('Values.' + m.gender) | translate }}</td>
                         <td>{{m.phoneNo}}</td>
                         <td>{{m.email}}</td>
                         <td>{{m.qualification}}</td>
@@ -113,7 +113,7 @@
                         <td>
                             <button class="btn btn-warning btn-sm"
                                     (click)="forward('/faculty/' + m.id)">
-                                Edit
+                                {{ 'UI.Edit' | translate }}
                             </button>
                         </td>
 
@@ -132,21 +132,21 @@
                 <button class="btn btn-outline-secondary w-100"
                         (click)="previous()"
                         [disabled]="form.pageNo==0">
-                    Previous
+                    {{ 'UI.Previous' | translate }}
                 </button>
             </div>
 
             <div class="col-6 col-lg-3">
                 <button class="btn btn-success w-100"
                         (click)="forward('/faculty')">
-                    New
+                    {{ 'UI.New' | translate }}
                 </button>
             </div>
 
             <div class="col-6 col-lg-3">
                 <button class="btn btn-danger w-100"
                         (click)="deleteMany()">
-                    Delete
+                    {{ 'UI.Delete' | translate }}
                 </button>
             </div>
 
@@ -154,7 +154,7 @@
                 <button class="btn btn-outline-primary w-100"
                         (click)="next()"
                         [disabled]="form.nextListSize==0">
-                    Next
+                    {{ 'UI.Next' | translate }}
                 </button>
             </div>
 
@@ -166,7 +166,7 @@
     <div class="text-center mt-4" *ngIf="form.list.length==0">
         <button class="btn btn-secondary"
                 (click)="reset()">
-            Back
+            {{ 'UI.Back' | translate }}
         </button>
     </div>
 

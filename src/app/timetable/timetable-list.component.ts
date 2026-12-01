@@ -11,4 +11,5 @@ export class TimetableListComponent extends BaseListCtl   {
 constructor(public locator: ServiceLocatorService, route:ActivatedRoute ) {
   super(locator.endpoints.TIMETABLE , locator, route);      
 }
+role: string = localStorage.getItem('role') || '';
 }

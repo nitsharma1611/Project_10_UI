@@ -16,12 +16,12 @@
                     <h2 class="fw-bold mb-1">
                         <i class="bi bi-journal-text"></i>
 
-                        <span *ngIf="!form.data.id">Add Marksheet</span>
-                        <span *ngIf="form.data.id>0">Update Marksheet</span>
+                        <span *ngIf="!form.data.id">{{ 'UI.Add_Marksheet' | translate }}</span>
+                        <span *ngIf="form.data.id>0">{{ 'UI.Update_Marksheet' | translate }}</span>
 
                     </h2>
 
-                    <small>Enter marksheet details</small>
+                    <small>{{ 'UI.Enter_marksheet_details' | translate }}</small>
 
                 </div>
 
@@ -32,7 +32,7 @@
 <div *ngIf="!form.error && form.message"
      class="alert alert-success alert-dismissible fade show position-relative">
 
-    {{ form.message }}
+    {{ (form.message || '') | translate }}
 
     <button type="button"
             class="close"
@@ -46,7 +46,7 @@
 <div *ngIf="form.error && form.message"
      class="alert alert-danger alert-dismissible fade show position-relative">
 
-    {{ form.message }}
+    {{ (form.message || '') | translate }}
 
     <button type="button"
             class="close"
@@ -61,7 +61,7 @@
                         <!-- Roll No -->
                         <div class="col-md-6 mb-3">
                             <label class="form-label fw-semibold">
-                                Roll No <span class="text-danger">*</span>
+                                {{ 'UI.Roll_No' | translate }} <span class="text-danger">*</span>
                             </label>
 
                             <input
@@ -70,17 +70,17 @@
                                 name="rollNo"
                                 [(ngModel)]="form.data.rollNo"
                                 maxlength="5"
-                                placeholder="Enter Roll No">
+                                placeholder="{{ 'UI.Enter_Roll_No' | translate }}">
 
                             <small class="text-danger">
-                                {{form.inputerror.rollNo}}
+                                {{ (form.inputerror.rollNo || '') | translate }}
                             </small>
                         </div>
 
                         <!-- Student -->
                         <div class="col-md-6 mb-3">
                             <label class="form-label fw-semibold">
-                                Student <span class="text-danger">*</span>
+                                {{ 'UI.Student' | translate }} <span class="text-danger">*</span>
                             </label>
 
                             <select
@@ -89,7 +89,7 @@
                                 [(ngModel)]="form.data.studentId">
 
                                 <option value="undefined">
-                                    ------------Select------------
+                                    {{ 'UI.Select' | translate }}
                                 </option>
 
                                 <option
@@ -103,14 +103,14 @@
                             </select>
 
                             <small class="text-danger">
-                                {{form.inputerror.studentId}}
+                                {{ (form.inputerror.studentId || '') | translate }}
                             </small>
                         </div>
 
                         <!-- Physics -->
                         <div class="col-md-4 mb-3">
                             <label class="form-label fw-semibold">
-                                Physics <span class="text-danger">*</span>
+                                {{ 'UI.Physics' | translate }} <span class="text-danger">*</span>
                             </label>
 
                             <input
@@ -119,17 +119,17 @@
                                 name="physics"
                                 [(ngModel)]="form.data.physics"
                                 maxlength="3"
-                                placeholder="Physics Marks">
+                                placeholder="{{ 'UI.Physics_Marks' | translate }}">
 
                             <small class="text-danger">
-                                {{form.inputerror.physics}}
+                                {{ (form.inputerror.physics || '') | translate }}
                             </small>
                         </div>
 
                         <!-- Chemistry -->
                         <div class="col-md-4 mb-3">
                             <label class="form-label fw-semibold">
-                                Chemistry <span class="text-danger">*</span>
+                                {{ 'UI.Chemistry' | translate }} <span class="text-danger">*</span>
                             </label>
 
                             <input
@@ -138,17 +138,17 @@
                                 name="chemistry"
                                 [(ngModel)]="form.data.chemistry"
                                 maxlength="3"
-                                placeholder="Chemistry Marks">
+                                placeholder="{{ 'UI.Chemistry_Marks' | translate }}">
 
                             <small class="text-danger">
-                                {{form.inputerror.chemistry}}
+                                {{ (form.inputerror.chemistry || '') | translate }}
                             </small>
                         </div>
 
                         <!-- Maths -->
                         <div class="col-md-4 mb-3">
                             <label class="form-label fw-semibold">
-                                Maths <span class="text-danger">*</span>
+                                {{ 'UI.Maths' | translate }} <span class="text-danger">*</span>
                             </label>
 
                             <input
@@ -157,10 +157,10 @@
                                 name="maths"
                                 [(ngModel)]="form.data.maths"
                                 maxlength="3"
-                                placeholder="Maths Marks">
+                                placeholder="{{ 'UI.Maths_Marks' | translate }}">
 
                             <small class="text-danger">
-                                {{form.inputerror.maths}}
+                                {{ (form.inputerror.maths || '') | translate }}
                             </small>
                         </div>
 
@@ -178,14 +178,14 @@
     <div class="col-6">
       <button class="btn btn-primary w-100 rounded-3"
               (click)="submit()">
-        Save
+        {{ 'UI.Save' | translate }}
       </button>
     </div>
 
     <div class="col-6">
       <button class="btn btn-outline-secondary w-100 rounded-3"
               (click)="reset()">
-        Reset
+        {{ 'UI.Reset' | translate }}
       </button>
     </div>
 
@@ -197,14 +197,14 @@
     <div class="col-6">
       <button class="btn btn-success w-100 rounded-3"
               (click)="submit()">
-        Update
+        {{ 'UI.Update' | translate }}
       </button>
     </div>
 
     <div class="col-6">
         <button type="button" (click)="forward('/marksheetList')" class="btn btn-outline-secondary  w-100 rounded-3">
                     <i class="bi bi-list-ul me-1"></i>
-                    List
+                    {{ 'UI.List' | translate }}
                 </button>
     </div>
 

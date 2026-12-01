@@ -10,7 +10,7 @@
                     style="background:linear-gradient(135deg,#0d6efd,#0a58ca);">
 
                     <h3 class="fw-bold mb-0">
-                        My Profile
+                        {{ 'UI.My_Profile' | translate }}
                     </h3>
 
                 </div>
@@ -22,7 +22,7 @@
                     <div *ngIf="!form.error && form.message"
                         class="alert alert-success alert-dismissible fade show position-relative">
 
-                        {{ form.message }}
+                        {{ (form.message || '') | translate }}
 
                         <button type="button" class="close" (click)="form.message = ''"
                             style="position:absolute; right:15px; top:8px; border:none; background:transparent; font-size:24px;">
@@ -34,7 +34,7 @@
                     <div *ngIf="form.error && form.message"
                         class="alert alert-danger alert-dismissible fade show position-relative">
 
-                        {{ form.message }}
+                        {{ (form.message || '') | translate }}
 
                         <button type="button" class="close" (click)="form.message = ''"
                             style="position:absolute; right:15px; top:8px; border:none; background:transparent; font-size:24px;">
@@ -52,7 +52,7 @@
                         <!-- Choose File Right -->
                         <div>
                             <label class="form-label fw-semibold">
-                                Change Profile Photo
+                                {{ 'UI.Change_Profile_Photo' | translate }}
                             </label>
 
                             <input type="file" class="form-control" accept="image/*" style="max-width:300px;">
@@ -64,55 +64,55 @@
                         <!-- First Name -->
                         <div class="col-md-6 mb-3">
                             <label class="form-label fw-semibold">
-                                First Name <span class="text-danger">*</span>
+                                {{ 'UI.First_Name' | translate }} <span class="text-danger">*</span>
                             </label>
 
                             <input type="text" class="form-control" name="firstName" [(ngModel)]="form.data.firstName"
-                                placeholder="Enter First Name">
+                                placeholder="{{ 'UI.Enter_First_Name' | translate }}">
 
                             <small class="text-danger">
-                                {{form.inputerror.firstName}}
+                                {{ (form.inputerror.firstName || '') | translate }}
                             </small>
                         </div>
 
                         <!-- Last Name -->
                         <div class="col-md-6 mb-3">
                             <label class="form-label fw-semibold">
-                                Last Name <span class="text-danger">*</span>
+                                {{ 'UI.Last_Name' | translate }} <span class="text-danger">*</span>
                             </label>
 
                             <input type="text" class="form-control" name="lastName" [(ngModel)]="form.data.lastName"
-                                placeholder="Enter Last Name">
+                                placeholder="{{ 'UI.Enter_Last_Name' | translate }}">
 
                             <small class="text-danger">
-                                {{form.inputerror.lastName}}
+                                {{ (form.inputerror.lastName || '') | translate }}
                             </small>
                         </div>
 
                         <!-- Login ID -->
                         <div class="col-md-6 mb-3">
                             <label class="form-label fw-semibold">
-                                Login ID <span class="text-danger">*</span>
+                                {{ 'UI.Login_ID' | translate }} <span class="text-danger">*</span>
                             </label>
 
                             <input type="text" class="form-control" name="loginId" [(ngModel)]="form.data.loginId"
-                                readonly placeholder="Enter loginId">
+                                readonly placeholder="{{ 'UI.Enter_loginId' | translate }}">
 
                             <small class="text-danger">
-                                {{form.inputerror.loginId}}
+                                {{ (form.inputerror.loginId || '') | translate }}
                             </small>
                         </div>
                         <!-- Password -->
                         <div class="col-md-6 mb-3">
                             <label class="form-label fw-semibold">
-                                Password <span class="text-danger">*</span>
+                                {{ 'UI.Password' | translate }} <span class="text-danger">*</span>
                             </label>
 
                             <input type="text" class="form-control" name="password" [(ngModel)]="form.data.password"
-                                readonly placeholder="Enter Password">
+                                readonly placeholder="{{ 'UI.Enter_Password' | translate }}">
 
                             <small class="text-danger">
-                                {{form.inputerror.password}}
+                                {{ (form.inputerror.password || '') | translate }}
                             </small>
                         </div>
 
@@ -121,57 +121,57 @@
                         <!-- DOB -->
                         <div class="col-md-6 mb-3">
                             <label class="form-label fw-semibold">
-                                Date of Birth <span class="text-danger">*</span>
+                                {{ 'UI.Date_of_Birth' | translate }} <span class="text-danger">*</span>
                             </label>
 
                             <input type="date" class="form-control" name="dob" [(ngModel)]="form.data.dob"
                                 [max]="maxDOB">
 
                             <small class="text-danger">
-                                {{form.inputerror.dob}}
+                                {{ (form.inputerror.dob || '') | translate }}
                             </small>
                         </div>
 
                         <!-- Gender -->
                         <div class="col-md-6 mb-3">
                             <label class="form-label fw-semibold">
-                                Gender <span class="text-danger">*</span>
+                                {{ 'UI.Gender' | translate }} <span class="text-danger">*</span>
                             </label>
 
                             <select class="form-select" name="gender" [(ngModel)]="form.data.gender">
 
-                                <option value="undefined">------------Select------------</option>
-                                <option value="Male">Male</option>
-                                <option value="Female">Female</option>
+                                <option value="undefined">{{ 'UI.Select' | translate }}</option>
+                                <option value="Male">{{ 'UI.Male' | translate }}</option>
+                                <option value="Female">{{ 'UI.Female' | translate }}</option>
                             </select>
 
                             <small class="text-danger">
-                                {{form.inputerror.gender}}
+                                {{ (form.inputerror.gender || '') | translate }}
                             </small>
                         </div>
 
                         <!-- Phone and Alternate Mobile -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold">Phone No.</label>
+                            <label class="form-label fw-semibold">{{ 'UI.Phone_No' | translate }}</label>
                             <input type="text" class="form-control" [(ngModel)]="form.data.phone" name="phone"
-                                maxlength="10" placeholder="Enter Phone Number">
+                                maxlength="10" placeholder="{{ 'UI.Enter_Phone_Number' | translate }}">
                         </div>
 
                         <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold">Alternate Mobile No.</label>
+                            <label class="form-label fw-semibold">{{ 'UI.Alternate_Mobile_No' | translate }}</label>
                             <input type="text" class="form-control" [(ngModel)]="form.data.alternateMobile"
-                                name="alternateMob" maxlength="10" placeholder="Enter Alternate Mobile">
+                                name="alternateMob" maxlength="10" placeholder="{{ 'UI.Enter_Alternate_Mobile' | translate }}">
                         </div>
 
                         <!-- Buttons -->
                         <div class="d-flex flex-column flex-md-row justify-content-center gap-3 mt-3">
 
                             <button class="btn btn-primary px-4" (click)="myProfile()">
-                                Save
+                                {{ 'UI.Save' | translate }}
                             </button>
 
                             <button class="btn btn-secondary px-4" (click)="forward('/userList')">
-                                Back to List
+                                {{ 'UI.Back_to_List' | translate }}
                             </button>
 
                         </div>

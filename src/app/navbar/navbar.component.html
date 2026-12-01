@@ -8,7 +8,7 @@
     <!-- USER INFO -->
 
     <h5 class="text-warning fw-bold mb-3 mb-lg-0 me-lg-4">
-      Hi, {{form.data.fname}} ({{form.data.role}})
+      {{ 'UI.Hi' | translate }}, {{form.data.fname}} ({{ ('Values.' + form.data.role) | translate }})
     </h5>
 
     <!-- MAIN MENU -->
@@ -19,14 +19,8 @@
 
       <div class="dropdown" *ngIf="hasRole('Admin', 'College', 'Student', 'KIOSK')">
 
-<<<<<<< Updated upstream
-        <button class="btn btn-outline-light btn-sm dropdown-toggle"
-                data-bs-toggle="dropdown">
-          Academics
-=======
         <button class="btn btn-outline-light btn-sm dropdown-toggle" data-bs-toggle="dropdown">
           {{ 'UI.Academics' | translate }}
->>>>>>> Stashed changes
         </button>
 
         <ul class="dropdown-menu dropdown-menu-dark shadow border-0 rounded-3">
@@ -37,7 +31,7 @@
 
             <li>
               <h6 class="dropdown-header text-uppercase text-info small">
-                College
+                {{ 'UI.College' | translate }}
               </h6>
             </li>
 
@@ -61,7 +55,7 @@
 
             <li>
               <h6 class="dropdown-header text-uppercase text-info small">
-                Course
+                {{ 'UI.Course' | translate }}
               </h6>
             </li>
 
@@ -85,7 +79,7 @@
 
             <li>
               <h6 class="dropdown-header text-uppercase text-info small">
-                Subject
+                {{ 'UI.Subject' | translate }}
               </h6>
             </li>
 
@@ -107,7 +101,7 @@
 
           <li>
             <h6 class="dropdown-header text-uppercase text-info small">
-              Timetable
+              {{ 'UI.Timetable' | translate }}
             </h6>
           </li>
 
@@ -127,7 +121,7 @@
 
           <li>
             <h6 class="dropdown-header text-uppercase text-info small">
-              Marksheet
+              {{ 'UI.Marksheet' | translate }}
             </h6>
           </li>
 
@@ -151,14 +145,8 @@
 
       <div class="dropdown" *ngIf="hasRole('Admin', 'College', 'Student', 'KIOSK')">
 
-<<<<<<< Updated upstream
-        <button class="btn btn-outline-light btn-sm dropdown-toggle"
-                data-bs-toggle="dropdown">
-          People
-=======
         <button class="btn btn-outline-light btn-sm dropdown-toggle" data-bs-toggle="dropdown">
           {{ 'UI.People' | translate }}
->>>>>>> Stashed changes
         </button>
 
         <ul class="dropdown-menu dropdown-menu-dark shadow border-0 rounded-3">
@@ -167,7 +155,7 @@
 
           <li>
             <h6 class="dropdown-header text-uppercase text-info small">
-              Marksheet
+              {{ 'UI.Marksheet' | translate }}
             </h6>
           </li>
 
@@ -189,7 +177,7 @@
 
             <li>
               <h6 class="dropdown-header text-uppercase text-info small">
-                Student
+                {{ 'UI.Student' | translate }}
               </h6>
             </li>
 
@@ -209,7 +197,7 @@
 
             <li>
               <h6 class="dropdown-header text-uppercase text-info small">
-                Faculty
+                {{ 'UI.Faculty' | translate }}
               </h6>
             </li>
 
@@ -233,7 +221,7 @@
 
             <li>
               <h6 class="dropdown-header text-uppercase text-info small">
-                User
+                {{ 'UI.User' | translate }}
               </h6>
             </li>
 
@@ -253,7 +241,7 @@
 
             <li>
               <h6 class="dropdown-header text-uppercase text-info small">
-                Role
+                {{ 'UI.Role' | translate }}
               </h6>
             </li>
 
@@ -279,14 +267,8 @@
 
       <div class="dropdown" *ngIf="hasRole('Admin')">
 
-<<<<<<< Updated upstream
-        <button class="btn btn-outline-light btn-sm dropdown-toggle"
-                data-bs-toggle="dropdown">
-          Daily Modules
-=======
         <button class="btn btn-outline-light btn-sm dropdown-toggle" data-bs-toggle="dropdown">
           {{ 'UI.Daily_Modules' | translate }}
->>>>>>> Stashed changes
         </button>
 
         <ul class="dropdown-menu dropdown-menu-dark shadow border-0 rounded-3">
@@ -297,7 +279,7 @@
 
             <li>
               <h6 class="dropdown-header text-uppercase text-info small">
-                Employee
+                {{ 'UI.Employee' | translate }}
               </h6>
             </li>
 
@@ -349,30 +331,6 @@
             </li>
 
           </ng-container>
-<<<<<<< Updated upstream
-
-          <!-- LIBRARY -->
-
-          <li>
-            <h6 class="dropdown-header text-uppercase text-info small">
-              Library
-            </h6>
-          </li>
-
-          <li *ngIf="hasRole('Admin')">
-            <a class="dropdown-item" [routerLink]="['/library']">
-              {{ 'AddLibrary' | translate }}
-            </a>
-          </li>
-
-          <li>
-            <a class="dropdown-item" [routerLink]="['/libraryList']">
-              {{ 'LibraryList' | translate }}
-            </a>
-          </li>
-
-=======
->>>>>>> Stashed changes
         </ul>
 
       </div>
@@ -383,26 +341,14 @@
 
         <!-- HOME BUTTON -->
 
-<<<<<<< Updated upstream
-        <button class="btn btn-outline-light btn-sm"
-                [routerLink]="['/home']">
-          Home
-=======
         <button class="btn btn-outline-light btn-sm" [routerLink]="['/home']">
           {{ 'UI.Home' | translate }}
->>>>>>> Stashed changes
         </button>
 
         <!-- LANGUAGE SELECTION - ALL ROLES -->
 
-<<<<<<< Updated upstream
-        <select #lang
-                class="form-select form-select-sm w-auto"
-                (change)="changeLocale(lang.value)">
-=======
         <select #lang [value]="currentLocale" class="form-select form-select-sm w-auto"
           (change)="changeLocale(lang.value)">
->>>>>>> Stashed changes
 
           <option value="0">
             {{ 'LocaleSelect.Select' | translate }}
@@ -422,15 +368,8 @@
 
         <div class="dropdown">
 
-<<<<<<< Updated upstream
-          <button type="button"
-                  class="btn btn-outline-light btn-sm p-1"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false">
-=======
           <button type="button" class="btn btn-outline-light btn-sm p-1 rounded-circle" data-bs-toggle="dropdown"
             aria-expanded="false">
->>>>>>> Stashed changes
 
             <!-- PROFILE PHOTO -->
 
@@ -458,7 +397,7 @@
                   </h6>
 
                   <small class="text-secondary">
-                    {{form.data.role}}
+                    {{ ('Values.' + form.data.role) | translate }}
                   </small>
 
                 </div>
@@ -557,14 +496,8 @@
 
       <!-- LANGUAGE SELECTION -->
 
-<<<<<<< Updated upstream
-      <select #locale
-              class="form-select form-select-sm w-auto"
-              (change)="changeLocale(locale.value)">
-=======
       <select #locale [value]="currentLocale" class="form-select form-select-sm w-auto"
         (change)="changeLocale(locale.value)">
->>>>>>> Stashed changes
 
         <option value="0">
           {{ 'LocaleSelect.Select' | translate }}

@@ -19,13 +19,13 @@
 
                         <i class="bi bi-book-fill"></i>
 
-                        <span *ngIf="!form.data.id">Add Library</span>
+                        <span *ngIf="!form.data.id">{{ 'UI.Add_Library' | translate }}</span>
 
-                        <span *ngIf="form.data.id > 0">Update Library</span>
+                        <span *ngIf="form.data.id > 0">{{ 'UI.Update_Library' | translate }}</span>
 
                     </h2>
 
-                    <small>Enter library details</small>
+                    <small>{{ 'UI.Enter_library_details' | translate }}</small>
 
                 </div>
 
@@ -36,7 +36,7 @@
                     <div *ngIf="!form.error && form.message"
                          class="alert alert-success alert-dismissible fade show position-relative">
 
-                        {{ form.message }}
+                        {{ (form.message || '') | translate }}
 
                         <button type="button"
                                 class="close"
@@ -51,7 +51,7 @@
                     <div *ngIf="form.error && form.message"
                          class="alert alert-danger alert-dismissible fade show position-relative">
 
-                        {{ form.message }}
+                        {{ (form.message || '') | translate }}
 
                         <button type="button"
                                 class="close"
@@ -68,17 +68,17 @@
                         <div class="col-md-6 mb-3">
 
                             <label class="form-label fw-semibold">
-                                Title <span class="text-danger">*</span>
+                                {{ 'UI.Title' | translate }} <span class="text-danger">*</span>
                             </label>
 
                             <input type="text"
                                    class="form-control"
                                    name="title"
                                    [(ngModel)]="form.data.title"
-                                   placeholder="Enter Book Title">
+                                   placeholder="{{ 'UI.Enter_Book_Title' | translate }}">
 
                             <small class="text-danger">
-                                {{ form.inputerror.title }}
+                                {{ (form.inputerror.title || '') | translate }}
                             </small>
 
                         </div>
@@ -87,17 +87,17 @@
                         <div class="col-md-6 mb-3">
 
                             <label class="form-label fw-semibold">
-                                Author <span class="text-danger">*</span>
+                                {{ 'UI.Author' | translate }} <span class="text-danger">*</span>
                             </label>
 
                             <input type="text"
                                    class="form-control"
                                    name="author"
                                    [(ngModel)]="form.data.author"
-                                   placeholder="Enter Author">
+                                   placeholder="{{ 'UI.Enter_Author' | translate }}">
 
                             <small class="text-danger">
-                                {{ form.inputerror.author }}
+                                {{ (form.inputerror.author || '') | translate }}
                             </small>
 
                         </div>
@@ -106,17 +106,17 @@
                         <div class="col-md-6 mb-3">
 
                             <label class="form-label fw-semibold">
-                                Price <span class="text-danger">*</span>
+                                {{ 'UI.Price' | translate }} <span class="text-danger">*</span>
                             </label>
 
                             <input type="number"
                                    class="form-control"
                                    name="price"
                                    [(ngModel)]="form.data.price"
-                                   placeholder="Enter Price">
+                                   placeholder="{{ 'UI.Enter_Price' | translate }}">
 
                             <small class="text-danger">
-                                {{ form.inputerror.price }}
+                                {{ (form.inputerror.price || '') | translate }}
                             </small>
 
                         </div>
@@ -125,7 +125,7 @@
                         <div class="col-md-6 mb-3">
 
                             <label class="form-label fw-semibold">
-                                Availability <span class="text-danger">*</span>
+                                {{ 'UI.Availability' | translate }} <span class="text-danger">*</span>
                             </label>
 
                             <select class="form-select"
@@ -134,21 +134,21 @@
                                     required>
 
                                 <option [ngValue]="null">
-                                    Select Availability
+                                    {{ 'UI.Select_Availability' | translate }}
                                 </option>
 
                                 <option [ngValue]="true">
-                                    Available
+                                    {{ 'UI.Available' | translate }}
                                 </option>
 
                                 <option [ngValue]="false">
-                                    Not Available
+                                    {{ 'UI.Not_Available' | translate }}
                                 </option>
 
                             </select>
 
                             <small class="text-danger">
-                                {{ form.inputerror.availabilty }}
+                                {{ (form.inputerror.availabilty || '') | translate }}
                             </small>
 
                         </div>
@@ -169,7 +169,7 @@
                                         (click)="submit()">
 
                                     <i class="bi bi-save me-1"></i>
-                                    Save
+                                    {{ 'UI.Save' | translate }}
 
                                 </button>
 
@@ -181,7 +181,7 @@
                                         (click)="reset()">
 
                                     <i class="bi bi-arrow-counterclockwise me-1"></i>
-                                    Reset
+                                    {{ 'UI.Reset' | translate }}
 
                                 </button>
 
@@ -198,7 +198,7 @@
                                         (click)="submit()">
 
                                     <i class="bi bi-pencil-square me-1"></i>
-                                    Update
+                                    {{ 'UI.Update' | translate }}
 
                                 </button>
 
@@ -211,7 +211,7 @@
                                         class="btn btn-outline-secondary w-100 rounded-3">
 
                                     <i class="bi bi-list-ul me-1"></i>
-                                    List
+                                    {{ 'UI.List' | translate }}
 
                                 </button>
 

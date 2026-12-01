@@ -18,7 +18,7 @@
 
                         <h3 class="fw-bold mb-0">
                             <i class="bi bi-trophy-fill me-2"></i>
-                            Marksheet Merit List
+                            {{ 'UI.Marksheet_Merit_List' | translate }}
                         </h3>
 
                     </div>
@@ -29,7 +29,7 @@
                         <button class="btn btn-outline-light" (click)="printReport()">
 
                             <i class="bi bi-printer-fill me-2"></i>
-                            Print
+                            {{ 'UI.Print' | translate }}
 
                         </button>
 
@@ -47,14 +47,14 @@
                     <thead class="table-dark text-center sticky-top">
 
                         <tr>
-                            <th>S.No</th>
-                            <th>Roll No</th>
-                            <th>Name</th>
-                            <th>Physics</th>
-                            <th>Chemistry</th>
-                            <th>Maths</th>
-                            <th>Total</th>
-                            <th>Percentage</th>
+                            <th>{{ 'UI.S_No' | translate }}</th>
+                            <th>{{ 'UI.Roll_No' | translate }}</th>
+                            <th>{{ 'UI.Name' | translate }}</th>
+                            <th>{{ 'UI.Physics' | translate }}</th>
+                            <th>{{ 'UI.Chemistry' | translate }}</th>
+                            <th>{{ 'UI.Maths' | translate }}</th>
+                            <th>{{ 'UI.Total' | translate }}</th>
+                            <th>{{ 'UI.Percentage' | translate }}</th>
                         </tr>
 
                     </thead>
@@ -124,7 +124,7 @@
 
                                 <span class="badge bg-danger" *ngIf="m.physics<33 || m.chemistry<33 || m.maths<33">
 
-                                    FAIL
+                                    {{ 'UI.FAIL' | translate }}
 
                                 </span>
 
@@ -143,13 +143,13 @@
 
                 <div *ngIf="form.error" class="alert alert-danger mb-0">
 
-                    {{form.message}}
+                    {{ (form.message || '') | translate }}
 
                 </div>
 
                 <div *ngIf="!form.error && form.message" class="alert alert-success mb-0">
 
-                    {{form.message}}
+                    {{ (form.message || '') | translate }}
 
                 </div>
 

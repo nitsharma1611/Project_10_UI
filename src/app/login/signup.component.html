@@ -11,8 +11,8 @@
         <!-- Header -->
         <div class="card-header text-center text-white rounded-top-4 py-4 "
              style="background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);">
-          <h3 class="mb-0 fw-bold">User Registration</h3><br>
-          <h6 class="text-primary" fw-bold>"Create your account and unlock new possibilities."</h6>
+          <h3 class="mb-0 fw-bold">{{ 'UI.User_Registration' | translate }}</h3><br>
+          <h6 class="text-primary" fw-bold>{{ 'UI.Create_your_account_and_unlock_new_possibilities' | translate }}</h6>
         </div>
 
         <div class="card-body p-4">
@@ -20,7 +20,7 @@
 <div *ngIf="!form.error && form.message"
      class="alert alert-success alert-dismissible fade show position-relative">
 
-    {{ form.message }}
+    {{ (form.message || '') | translate }}
 
     <button type="button"
             class="close"
@@ -34,7 +34,7 @@
 <div *ngIf="form.error && form.message"
      class="alert alert-danger alert-dismissible fade show position-relative">
 
-    {{ form.message }}
+    {{ (form.message || '') | translate }}
 
     <button type="button"
             class="close"
@@ -49,36 +49,36 @@
           <div class="row">
             <div class="col-6 mb-3">
               <input class="form-control rounded-3"
-                     placeholder="First Name"
+                     placeholder="{{ 'UI.First_Name' | translate }}"
                      [(ngModel)]="form.data.firstName">
-              <small class="text-danger">{{form.inputerror.firstName}}</small>
+              <small class="text-danger">{{ (form.inputerror.firstName || '') | translate }}</small>
             </div>
 
             <div class="col-6 mb-3">
               <input class="form-control rounded-3"
-                     placeholder="Last Name"
+                     placeholder="{{ 'UI.Last_Name' | translate }}"
                      [(ngModel)]="form.data.lastName">
-              <small class="text-danger">{{form.inputerror.lastName}}</small>
+              <small class="text-danger">{{ (form.inputerror.lastName || '') | translate }}</small>
             </div>
           </div>
 
           <!-- Login -->
         <div class="mb-3">
     <input class="form-control rounded-3"
-           placeholder="Login ID"
+           placeholder="{{ 'UI.Login_ID' | translate }}"
            [(ngModel)]="form.data.loginId">
 
-    <small class="text-danger">{{form.inputerror.loginId}}</small>
+    <small class="text-danger">{{ (form.inputerror.loginId || '') | translate }}</small>
 </div>
 
           <!-- Password -->
           <div class="mb-3">
     <input type="password"
            class="form-control rounded-3"
-           placeholder="Password"
+           placeholder="{{ 'UI.Password' | translate }}"
            [(ngModel)]="form.data.password">
 
-    <small class="text-danger">{{form.inputerror.password}}</small>
+    <small class="text-danger">{{ (form.inputerror.password || '') | translate }}</small>
 </div>
 
           <!-- DOB & Gender -->
@@ -88,17 +88,17 @@
                      class="form-control rounded-3"
                      [(ngModel)]="form.data.dob"
                      [max]="maxDOB">
-              <small class="text-danger">{{form.inputerror.dob}}</small>
+              <small class="text-danger">{{ (form.inputerror.dob || '') | translate }}</small>
             </div>
 
             <div class="col-6 mb-3">
               <select class="form-select rounded-3"
                       [(ngModel)]="form.data.gender">
-                <option value="undefined">------------Select------------</option>
-                    <option value="Male">Male</option>
-                    <option value="Female">Female</option>
+                <option value="undefined">{{ 'UI.Select' | translate }}</option>
+                    <option value="Male">{{ 'UI.Male' | translate }}</option>
+                    <option value="Female">{{ 'UI.Female' | translate }}</option>
               </select>
-              <small class="text-danger">{{form.inputerror.gender}}</small>
+              <small class="text-danger">{{ (form.inputerror.gender || '') | translate }}</small>
             </div>
           </div>
 
@@ -106,10 +106,10 @@
           <div class="mb-3">
     <input class="form-control rounded-3"
            maxlength="10"
-           placeholder="Mobile Number"
+           placeholder="{{ 'UI.Mobile_Number' | translate }}"
            [(ngModel)]="form.data.phone">
 
-    <small class="text-danger">{{form.inputerror.phone}}</small>
+    <small class="text-danger">{{ (form.inputerror.phone || '') | translate }}</small>
 </div>
 
           <!-- Buttons -->
@@ -118,14 +118,14 @@
         <button class="btn text-white fw-semibold rounded-3 w-100"
                 style="background: linear-gradient(135deg,#13548d,#00f2fe);"
                 (click)="signUp()">
-            Sign Up
+            {{ 'UI.Sign_Up' | translate }}
         </button>
     </div>
 
     <div class="col-6">
         <button class="btn btn-outline-success rounded-3 w-100"
                 (click)="reset()">
-            Reset
+            {{ 'UI.Reset' | translate }}
         </button>
     </div>
 </div>

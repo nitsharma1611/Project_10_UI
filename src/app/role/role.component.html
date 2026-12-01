@@ -17,12 +17,12 @@
                     <h2 class="fw-bold mb-1">
                         <i class="bi bi-person-badge"></i>
 
-                        <span *ngIf="!form.data.id">Add Role</span>
-                        <span *ngIf="form.data.id>0">Update Role</span>
+                        <span *ngIf="!form.data.id">{{ 'UI.Add_Role' | translate }}</span>
+                        <span *ngIf="form.data.id>0">{{ 'UI.Update_Role' | translate }}</span>
 
                     </h2>
 
-                    <small>Enter role details</small>
+                    <small>{{ 'UI.Enter_role_details' | translate }}</small>
 
                 </div>
 
@@ -34,7 +34,7 @@
 <div *ngIf="!form.error && form.message"
      class="alert alert-success alert-dismissible fade show position-relative">
 
-    {{ form.message }}
+    {{ (form.message || '') | translate }}
 
     <button type="button"
             class="close"
@@ -48,7 +48,7 @@
 <div *ngIf="form.error && form.message"
      class="alert alert-danger alert-dismissible fade show position-relative">
 
-    {{ form.message }}
+    {{ (form.message || '') | translate }}
 
     <button type="button"
             class="close"
@@ -63,7 +63,7 @@
                     <div class="mb-3">
 
                         <label class="form-label fw-semibold">
-                            Name <span class="text-danger">*</span>
+                            {{ 'UI.Name' | translate }} <span class="text-danger">*</span>
                         </label>
 
                         <input
@@ -71,10 +71,10 @@
                             class="form-control"
                             name="name"
                             [(ngModel)]="form.data.name"
-                            placeholder="Enter Role Name">
+                            placeholder="{{ 'UI.Enter_Role_Name' | translate }}">
 
                         <small class="text-danger">
-                            {{form.inputerror.name}}
+                            {{ (form.inputerror.name || '') | translate }}
                         </small>
 
                     </div>
@@ -84,7 +84,7 @@
                     <div class="mb-3">
 
                         <label class="form-label fw-semibold">
-                            Description
+                            {{ 'UI.Description' | translate }}
                             <span class="text-danger">*</span>
                         </label>
 
@@ -93,11 +93,11 @@
                             rows="4"
                             name="description"
                             [(ngModel)]="form.data.description"
-                            placeholder="Enter Short Description">
+                            placeholder="{{ 'UI.Enter_Short_Description' | translate }}">
                         </textarea>
 
                         <small class="text-danger">
-                            {{form.inputerror.description}}
+                            {{ (form.inputerror.description || '') | translate }}
                         </small>
 
                     </div>
@@ -114,14 +114,14 @@
     <div class="col-6">
       <button class="btn btn-primary w-100 rounded-3"
               (click)="submit()">
-        Save
+        {{ 'UI.Save' | translate }}
       </button>
     </div>
 
     <div class="col-6">
       <button class="btn btn-outline-secondary w-100 rounded-3"
               (click)="reset()">
-        Reset
+        {{ 'UI.Reset' | translate }}
       </button>
     </div>
 
@@ -133,14 +133,14 @@
     <div class="col-6">
       <button class="btn btn-success w-100 rounded-3"
               (click)="submit()">
-        Update
+        {{ 'UI.Update' | translate }}
       </button>
     </div>
 
     <div class="col-6">
         <button type="button" (click)="forward('/roleList')" class="btn btn-outline-secondary  w-100 rounded-3">
                     <i class="bi bi-list-ul me-1"></i>
-                    List
+                    {{ 'UI.List' | translate }}
                 </button>
     </div>
 
