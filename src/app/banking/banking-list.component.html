@@ -1,0 +1,182 @@
+<div class="list-page">
+
+    <app-navbar></app-navbar>
+
+    <div class="container py-4 list-content">
+
+        <!-- Heading -->
+        <div class="text-center mb-4">
+            <h1 class="fw-bold text-primary">
+                {{ 'Banking List' | translate }}
+            </h1>
+        </div>
+
+        <!-- Messages -->
+        <div class="text-center mb-3" style="min-height: 30px;">
+
+            <h5 class="text-success" *ngIf="!form.error && form.message">
+                {{ (form.message || '') | translate }}
+            </h5>
+
+            <h5 class="text-danger" *ngIf="form.error && form.message">
+                {{ (form.message || '') | translate }}
+            </h5>
+
+        </div>
+
+        <!-- Banking List -->
+        <div *ngIf="form.list.length > 0">
+
+            <!-- Search -->
+            <div class="row justify-content-center align-items-center g-2 mb-4">
+
+                <div class="col-lg-3 col-md-5">
+                    <input type="number"
+                           name="accountNo"
+                           class="form-control"
+                           placeholder="{{ 'Enter Account No' | translate }}"
+                           [(ngModel)]="form.searchParams.accountNo">
+                </div>
+
+                <div class="col-lg-3 col-md-5">
+                    <input type="text"
+                           name="holderName"
+                           class="form-control"
+                           placeholder="{{ 'Enter Holder Name' | translate }}"
+                           [(ngModel)]="form.searchParams.holderName">
+                </div>
+
+                <div class="col-auto">
+                    <button class="btn btn-primary"
+                            (click)="search()">
+                        {{ 'Search' | translate }}
+                    </button>
+                </div>
+
+                <div class="col-auto">
+                    <button class="btn btn-secondary"
+                            (click)="reset()">
+                        {{ 'Reset' | translate }}
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Banking Table -->
+            <div class="table-responsive shadow-sm rounded">
+
+                <table class="table table-bordered table-hover align-middle text-center mb-0">
+
+                    <thead class="table-primary">
+
+                        <tr>
+
+                            <th width="50">
+                                <input type="checkbox"
+                                       [(ngModel)]="isMasterSel"
+                                       (change)="checkUncheckAll($event)">
+                            </th>
+
+                            <th>{{ 'S_No' | translate }}</th>
+                            <th>{{ 'Account_No' | translate }}</th>
+                            <th>{{ 'Holder_Name' | translate }}</th>
+                            <th>{{ 'Account_Type' | translate }}</th>
+                            <th>{{ 'Balance' | translate }}</th>
+                            <th>{{ 'Branch' | translate }}</th>
+                            <th>{{ 'Edit' | translate }}</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr *ngFor="let b of form.list; let i = index">
+
+                            <td>
+                                <input type="checkbox"
+                                       #checkboxes
+                                       [id]="b.id"
+                                       [value]="isMasterSel"
+                                       (change)="checklistUpdate()">
+                            </td>
+
+                            <td>{{ (form.pageNo * 5) + i + 1 }}</td>
+
+                            <td>{{ b.accountNo }}</td>
+
+                            <td>{{ b.holderName }}</td>
+
+                            <td>{{ b.accountType }}</td>
+
+                            <td>{{ b.balance }}</td>
+
+                            <td>{{ b.branch }}</td>
+
+                            <td>
+                                <button class="btn btn-warning btn-sm"
+                                        (click)="forward('/banking/' + b.id)">
+                                    {{ 'Edit' | translate }}
+                                </button>
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Bottom Buttons -->
+            <div class="row mt-4 g-3 list-actions">
+
+                <div class="col-6 col-lg-3">
+                    <button class="btn btn-outline-secondary w-100"
+                            (click)="previous()"
+                            [disabled]="form.pageNo == 0">
+                        {{ 'Previous' | translate }}
+                    </button>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <button class="btn btn-success w-100"
+                            (click)="forward('/banking')">
+                        {{ 'New' | translate }}
+                    </button>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <button class="btn btn-danger w-100"
+                            (click)="deleteMany()">
+                        {{ 'Delete' | translate }}
+                    </button>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <button class="btn btn-outline-primary w-100"
+                            (click)="next()"
+                            [disabled]="form.nextListSize == 0">
+                        {{ 'Next' | translate }}
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Back Button -->
+        <div class="text-center mt-4" *ngIf="form.list.length == 0">
+
+            <button class="btn btn-secondary"
+                    (click)="reset()">
+                {{ 'Back' | translate }}
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<app-footer></app-footer>
