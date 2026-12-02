@@ -1,223 +1,230 @@
 <div class="form-page">
-<app-navbar></app-navbar>
 
+    <app-navbar></app-navbar>
 
-<main class="form-content">
-<div class="container py-5">
+    <main class="form-content">
 
-    <div class="row justify-content-center">
+        <div class="container py-5">
 
-        <div class="col-lg-8 col-md-10 col-sm-11">
+            <div class="row justify-content-center">
 
-            <div class="card shadow-lg border-0 rounded-4">
+                <div class="col-lg-8 col-md-10 col-sm-11">
 
-                <!-- Header -->
-                <div class="card-header text-center text-white py-4"
-                     style="background: linear-gradient(90deg,#2952CC,#1DA1F2);">
+                    <div class="card shadow-lg border-0 rounded-4">
 
-                    <h2 class="fw-bold mb-1">
+                        <!-- Header -->
+                        <div class="card-header text-center text-white py-4"
+                             style="background: linear-gradient(90deg,#2952CC,#1DA1F2);">
 
-                        <i class="bi bi-book-fill"></i>
+                            <h2 class="fw-bold mb-1">
 
-                        <span *ngIf="!form.data.id">{{ 'UI.Add_Library' | translate }}</span>
+                                <i class="bi bi-box-seam"></i>
 
-                        <span *ngIf="form.data.id > 0">{{ 'UI.Update_Library' | translate }}</span>
+                                <span *ngIf="!form.data.id">
+                                    {{ 'UI.Add_Product' | translate }}
+                                </span>
 
-                    </h2>
+                                <span *ngIf="form.data.id > 0">
+                                    {{ 'UI.Update_Product' | translate }}
+                                </span>
 
-                    <small>{{ 'UI.Enter_library_details' | translate }}</small>
+                            </h2>
 
-                </div>
-
-                <!-- Body -->
-                <div class="card-body p-4">
-
-                    <!-- Success Message -->
-                    <div *ngIf="!form.error && form.message"
-                         class="alert alert-success alert-dismissible fade show position-relative">
-
-                        {{ (form.message || '') | translate }}
-
-                        <button type="button"
-                                class="close"
-                                (click)="form.message = ''"
-                                style="position:absolute; right:15px; top:8px; border:none; background:transparent; font-size:24px;">
-                            &times;
-                        </button>
-
-                    </div>
-
-                    <!-- Error Message -->
-                    <div *ngIf="form.error && form.message"
-                         class="alert alert-danger alert-dismissible fade show position-relative">
-
-                        {{ (form.message || '') | translate }}
-
-                        <button type="button"
-                                class="close"
-                                (click)="form.message = ''"
-                                style="position:absolute; right:15px; top:8px; border:none; background:transparent; font-size:24px;">
-                            &times;
-                        </button>
-
-                    </div>
-
-                    <div class="row">
-
-                        <!-- Title -->
-                        <div class="col-md-6 mb-3">
-
-                            <label class="form-label fw-semibold">
-                                {{ 'UI.Title' | translate }} <span class="text-danger">*</span>
-                            </label>
-
-                            <input type="text"
-                                   class="form-control"
-                                   name="title"
-                                   [(ngModel)]="form.data.title"
-                                   placeholder="{{ 'UI.Enter_Book_Title' | translate }}">
-
-                            <small class="text-danger">
-                                {{ (form.inputerror.title || '') | translate }}
+                            <small>
+                                {{ 'UI.Enter_product_details' | translate }}
                             </small>
 
                         </div>
 
-                        <!-- Author -->
-                        <div class="col-md-6 mb-3">
+                        <!-- Body -->
+                        <div class="card-body p-4">
 
-                            <label class="form-label fw-semibold">
-                                {{ 'UI.Author' | translate }} <span class="text-danger">*</span>
-                            </label>
+                            <!-- Success Message -->
+                            <div *ngIf="!form.error && form.message"
+                                 class="alert alert-success alert-dismissible fade show position-relative">
 
-                            <input type="text"
-                                   class="form-control"
-                                   name="author"
-                                   [(ngModel)]="form.data.author"
-                                   placeholder="{{ 'UI.Enter_Author' | translate }}">
-
-                            <small class="text-danger">
-                                {{ (form.inputerror.author || '') | translate }}
-                            </small>
-
-                        </div>
-
-                        <!-- Price -->
-                        <div class="col-md-6 mb-3">
-
-                            <label class="form-label fw-semibold">
-                                {{ 'UI.Price' | translate }} <span class="text-danger">*</span>
-                            </label>
-
-                            <input type="number"
-                                   class="form-control"
-                                   name="price"
-                                   [(ngModel)]="form.data.price"
-                                   placeholder="{{ 'UI.Enter_Price' | translate }}">
-
-                            <small class="text-danger">
-                                {{ (form.inputerror.price || '') | translate }}
-                            </small>
-
-                        </div>
-
-                        <!-- Availability -->
-                        <div class="col-md-6 mb-3">
-
-                            <label class="form-label fw-semibold">
-                                {{ 'UI.Availability' | translate }} <span class="text-danger">*</span>
-                            </label>
-
-                            <select class="form-select"
-                                    name="availabilty"
-                                    [(ngModel)]="form.data.availabilty"
-                                    required>
-
-                                <option [ngValue]="null">
-                                    {{ 'UI.Select_Availability' | translate }}
-                                </option>
-
-                                <option [ngValue]="true">
-                                    {{ 'UI.Available' | translate }}
-                                </option>
-
-                                <option [ngValue]="false">
-                                    {{ 'UI.Not_Available' | translate }}
-                                </option>
-
-                            </select>
-
-                            <small class="text-danger">
-                                {{ (form.inputerror.availabilty || '') | translate }}
-                            </small>
-
-                        </div>
-
-                    </div>
-
-                    <hr>
-
-                    <!-- Buttons -->
-                    <div class="row">
-
-                        <!-- ADD MODE -->
-                        <ng-container *ngIf="!form.data.id">
-
-                            <div class="col-6">
-
-                                <button class="btn btn-primary w-100 rounded-3"
-                                        (click)="submit()">
-
-                                    <i class="bi bi-save me-1"></i>
-                                    {{ 'UI.Save' | translate }}
-
-                                </button>
-
-                            </div>
-
-                            <div class="col-6">
-
-                                <button class="btn btn-outline-secondary w-100 rounded-3"
-                                        (click)="reset()">
-
-                                    <i class="bi bi-arrow-counterclockwise me-1"></i>
-                                    {{ 'UI.Reset' | translate }}
-
-                                </button>
-
-                            </div>
-
-                        </ng-container>
-
-                        <!-- EDIT MODE -->
-                        <ng-container *ngIf="form.data.id">
-
-                            <div class="col-6">
-
-                                <button class="btn btn-success w-100 rounded-3"
-                                        (click)="submit()">
-
-                                    <i class="bi bi-pencil-square me-1"></i>
-                                    {{ 'UI.Update' | translate }}
-
-                                </button>
-
-                            </div>
-
-                            <div class="col-6">
+                                {{ (form.message || '') | translate }}
 
                                 <button type="button"
-                                        (click)="forward('/libraryList')"
-                                        class="btn btn-outline-secondary w-100 rounded-3">
-
-                                    <i class="bi bi-list-ul me-1"></i>
-                                    {{ 'UI.List' | translate }}
-
+                                        class="close"
+                                        (click)="form.message = ''"
+                                        style="position:absolute; right:15px; top:8px; border:none; background:transparent; font-size:24px;">
+                                    &times;
                                 </button>
 
                             </div>
 
-                        </ng-container>
+                            <!-- Error Message -->
+                            <div *ngIf="form.error && form.message"
+                                 class="alert alert-danger alert-dismissible fade show position-relative">
+
+                                {{ (form.message || '') | translate }}
+
+                                <button type="button"
+                                        class="close"
+                                        (click)="form.message = ''"
+                                        style="position:absolute; right:15px; top:8px; border:none; background:transparent; font-size:24px;">
+                                    &times;
+                                </button>
+
+                            </div>
+
+                            <div class="row">
+
+                                <!-- Name -->
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label fw-semibold">
+                                        {{ 'UI.Name' | translate }}
+                                        <span class="text-danger">*</span>
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           name="name"
+                                           [(ngModel)]="form.data.name"
+                                           placeholder="{{ 'UI.Enter_Name' | translate }}">
+
+                                    <small class="text-danger">
+                                        {{ (form.inputerror.name || '') | translate }}
+                                    </small>
+
+                                </div>
+
+                                <!-- Brand -->
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label fw-semibold">
+                                        {{ 'UI.Brand' | translate }}
+                                        <span class="text-danger">*</span>
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           name="brand"
+                                           [(ngModel)]="form.data.brand"
+                                           placeholder="{{ 'UI.Enter_Brand' | translate }}">
+
+                                    <small class="text-danger">
+                                        {{ (form.inputerror.brand || '') | translate }}
+                                    </small>
+
+                                </div>
+
+                                <!-- Warranty -->
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label fw-semibold">
+                                        {{ 'UI.Warranty' | translate }}
+                                        <span class="text-danger">*</span>
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           name="warranty"
+                                           [(ngModel)]="form.data.warranty"
+                                           placeholder="{{ 'UI.Enter_Warranty' | translate }}">
+
+                                    <small class="text-danger">
+                                        {{ (form.inputerror.warranty || '') | translate }}
+                                    </small>
+
+                                </div>
+
+                                <!-- Price -->
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label fw-semibold">
+                                        {{ 'UI.Price' | translate }}
+                                        <span class="text-danger">*</span>
+                                    </label>
+
+                                    <input type="number"
+                                           class="form-control"
+                                           name="price"
+                                           step="0.01"
+                                           [(ngModel)]="form.data.price"
+                                           placeholder="{{ 'UI.Enter_Price' | translate }}">
+
+                                    <small class="text-danger">
+                                        {{ (form.inputerror.price || '') | translate }}
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                            <hr>
+
+                            <!-- Buttons -->
+                            <div class="row">
+
+                                <!-- ADD MODE -->
+                                <ng-container *ngIf="!form.data.id">
+
+                                    <div class="col-6">
+
+                                        <button class="btn btn-primary w-100 rounded-3"
+                                                (click)="submit()">
+
+                                            <i class="bi bi-save me-1"></i>
+
+                                            {{ 'UI.Save' | translate }}
+
+                                        </button>
+
+                                    </div>
+
+                                    <div class="col-6">
+
+                                        <button class="btn btn-outline-secondary w-100 rounded-3"
+                                                (click)="reset()">
+
+                                            <i class="bi bi-arrow-counterclockwise me-1"></i>
+
+                                            {{ 'UI.Reset' | translate }}
+
+                                        </button>
+
+                                    </div>
+
+                                </ng-container>
+
+                                <!-- EDIT MODE -->
+                                <ng-container *ngIf="form.data.id">
+
+                                    <div class="col-6">
+
+                                        <button class="btn btn-success w-100 rounded-3"
+                                                (click)="submit()">
+
+                                            <i class="bi bi-pencil-square me-1"></i>
+
+                                            {{ 'UI.Update' | translate }}
+
+                                        </button>
+
+                                    </div>
+
+                                    <div class="col-6">
+
+                                        <button type="button"
+                                                (click)="forward('/productList')"
+                                                class="btn btn-outline-secondary w-100 rounded-3">
+
+                                            <i class="bi bi-list-ul me-1"></i>
+
+                                            {{ 'UI.List' | translate }}
+
+                                        </button>
+
+                                    </div>
+
+                                </ng-container>
+
+                            </div>
+
+                        </div>
 
                     </div>
 
@@ -227,9 +234,8 @@
 
         </div>
 
-    </div>
+    </main>
+
+    <app-footer></app-footer>
 
 </div>
-</main>
-
-<app-footer></app-footer></div>
