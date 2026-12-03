@@ -33,6 +33,8 @@ import { LibraryListComponent } from './library/library-list.component';
 import { LibraryComponent } from './library/library.component';
 import { BankingComponent } from './banking/banking.component';
 import { BankingListComponent } from './banking/banking-list.component';
+import { ProductComponent } from './product/product.component';
+import { ProductListComponent } from './product/product-list.component';
 
 
 const routes: Routes = [
@@ -229,6 +231,18 @@ const routes: Routes = [
   {
     path: 'bankingList',
     component: BankingListComponent
+  }
+  ,{
+    path: 'product',
+    component: ProductComponent
+  },
+  {
+    path: 'product/:id',
+    component: ProductComponent
+  },
+  {
+    path: 'productList',
+    component: ProductListComponent
   }
   
 ];

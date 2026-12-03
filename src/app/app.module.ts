@@ -49,6 +49,8 @@ import { LibraryListComponent } from './library/library-list.component';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { BankingComponent } from './banking/banking.component';
 import { BankingListComponent } from './banking/banking-list.component';
+import { ProductComponent } from './product/product.component';
+import { ProductListComponent } from './product/product-list.component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
@@ -103,7 +105,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     LibraryComponent,
     LibraryListComponent,
     BankingComponent,
-    BankingListComponent
+    BankingListComponent,
+    ProductComponent,
+    ProductListComponent
   ],
   imports: [
      BrowserModule,             // Browser support
