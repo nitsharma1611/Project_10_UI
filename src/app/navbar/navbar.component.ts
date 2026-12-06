@@ -38,6 +38,8 @@ console.log("role:", localStorage.getItem("role"));
 console.log("userId:", localStorage.getItem("userId"));
     if (check && check !== "null" && check.trim() !== "") {
       this.form.data.fname = localStorage.getItem("fname");
+      this.form.data.lname = localStorage.getItem("lname");
+
       this.form.data.role = localStorage.getItem("role");
       this.form.data.id = localStorage.getItem("userId");
       return true;
