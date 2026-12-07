@@ -61,7 +61,7 @@
 
                         <!-- Course -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold">
+                            <label class="form-label fw-semibold"><i class="bi bi-book me-1" aria-hidden="true"></i> 
                                 {{ 'UI.Course' | translate }} <span class="text-danger">*</span>
                             </label>
 
@@ -87,7 +87,7 @@
 
                         <!-- Subject -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold">
+                            <label class="form-label fw-semibold"><i class="bi bi-book me-1" aria-hidden="true"></i> 
                                 {{ 'UI.Subject' | translate }} <span class="text-danger">*</span>
                             </label>
 
@@ -114,7 +114,7 @@
                         <!-- Semester -->
                         <div class="col-md-6 mb-3">
 
-                            <label class="form-label fw-semibold">
+                            <label class="form-label fw-semibold"><i class="bi bi-123 me-1" aria-hidden="true"></i> 
                                 {{ 'UI.Semester' | translate }} <span class="text-danger">*</span>
                             </label>
 
@@ -145,7 +145,7 @@
                         <!-- Exam Date -->
                         <div class="col-md-6 mb-3">
 
-                            <label class="form-label fw-semibold">
+                            <label class="form-label fw-semibold"><i class="bi bi-calendar-date me-1" aria-hidden="true"></i> 
                                 {{ 'UI.Exam_Date' | translate }} <span class="text-danger">*</span>
                             </label>
 
@@ -165,7 +165,7 @@
                         <!-- Exam Time -->
                         <div class="col-md-6 mb-3">
 
-                            <label class="form-label fw-semibold">
+                            <label class="form-label fw-semibold"><i class="bi bi-clock me-1" aria-hidden="true"></i> 
                                 {{ 'UI.Exam_Time' | translate }} <span class="text-danger">*</span>
                             </label>
 
@@ -199,7 +199,7 @@
                         <!-- Description -->
                         <div class="col-12 mb-3">
 
-                            <label class="form-label fw-semibold">
+                            <label class="form-label fw-semibold"><i class="bi bi-card-text me-1" aria-hidden="true"></i> 
                                 {{ 'UI.Description' | translate }} <span class="text-danger">*</span>
                             </label>
 
@@ -231,6 +231,7 @@
     <div class="col-6">
       <button class="btn btn-primary w-100 rounded-3"
               (click)="submit()">
+        <i class="bi bi-save me-1" aria-hidden="true"></i>
         {{ 'UI.Save' | translate }}
       </button>
     </div>
@@ -238,6 +239,7 @@
     <div class="col-6">
       <button class="btn btn-outline-secondary w-100 rounded-3"
               (click)="reset()">
+        <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>
         {{ 'UI.Reset' | translate }}
       </button>
     </div>
@@ -250,6 +252,7 @@
     <div class="col-6">
       <button class="btn btn-success w-100 rounded-3"
               (click)="submit()">
+        <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>
         {{ 'UI.Update' | translate }}
       </button>
     </div>

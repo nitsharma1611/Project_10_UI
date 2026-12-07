@@ -51,6 +51,8 @@ import { BankingComponent } from './banking/banking.component';
 import { BankingListComponent } from './banking/banking-list.component';
 import { ProductComponent } from './product/product.component';
 import { ProductListComponent } from './product/product-list.component';
+import { HospitalComponent } from './hospital/hospital.component';
+import { HospitalListComponent } from './hospital/hospital-list.component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
@@ -107,7 +109,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     BankingComponent,
     BankingListComponent,
     ProductComponent,
-    ProductListComponent
+    ProductListComponent,
+    HospitalComponent,
+    HospitalListComponent
   ],
   imports: [
      BrowserModule,             // Browser support

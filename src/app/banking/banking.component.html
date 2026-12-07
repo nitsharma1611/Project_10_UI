@@ -15,7 +15,7 @@
 
                         <!-- Header -->
                         <div class="card-header text-center text-white py-4"
-                             style="background: linear-gradient(90deg,#2952CC,#1DA1F2);">
+                            style="background: linear-gradient(90deg,#2952CC,#1DA1F2);">
 
                             <h2 class="fw-bold mb-1">
 
@@ -31,7 +31,7 @@
 
                             </h2>
 
-                           
+
 
                         </div>
 
@@ -40,14 +40,12 @@
 
                             <!-- Success Message -->
                             <div *ngIf="!form.error && form.message"
-                                 class="alert alert-success alert-dismissible fade show position-relative">
+                                class="alert alert-success alert-dismissible fade show position-relative">
 
                                 {{ (form.message || '') | translate }}
 
-                                <button type="button"
-                                        class="close"
-                                        (click)="form.message = ''"
-                                        style="position:absolute; right:15px; top:8px; border:none; background:transparent; font-size:24px;">
+                                <button type="button" class="close" (click)="form.message = ''"
+                                    style="position:absolute; right:15px; top:8px; border:none; background:transparent; font-size:24px;">
                                     &times;
                                 </button>
 
@@ -55,14 +53,12 @@
 
                             <!-- Error Message -->
                             <div *ngIf="form.error && form.message"
-                                 class="alert alert-danger alert-dismissible fade show position-relative">
+                                class="alert alert-danger alert-dismissible fade show position-relative">
 
                                 {{ (form.message || '') | translate }}
 
-                                <button type="button"
-                                        class="close"
-                                        (click)="form.message = ''"
-                                        style="position:absolute; right:15px; top:8px; border:none; background:transparent; font-size:24px;">
+                                <button type="button" class="close" (click)="form.message = ''"
+                                    style="position:absolute; right:15px; top:8px; border:none; background:transparent; font-size:24px;">
                                     &times;
                                 </button>
 
@@ -73,16 +69,14 @@
                                 <!-- Account Number -->
                                 <div class="col-md-6 mb-3">
 
-                                    <label class="form-label fw-semibold">
-                                        {{ 'Account_No' | translate }}
+                                    <label class="form-label fw-semibold"><i class="bi bi-credit-card me-1" aria-hidden="true"></i> 
+                                        {{ 'Account No' | translate }}
                                         <span class="text-danger">*</span>
                                     </label>
 
-                                    <input type="number"
-                                           class="form-control"
-                                           name="accountNo"
-                                           [(ngModel)]="form.data.accountNo"
-                                           placeholder="{{ 'Enter_Account_No' | translate }}">
+                                    <input type="number" class="form-control" name="accountNo"
+                                        [(ngModel)]="form.data.accountNo"
+                                        placeholder="{{ 'Enter Account No' | translate }}">
 
                                     <small class="text-danger">
                                         {{ (form.inputerror.accountNo || '') | translate }}
@@ -93,16 +87,14 @@
                                 <!-- Account Holder Name -->
                                 <div class="col-md-6 mb-3">
 
-                                    <label class="form-label fw-semibold">
-                                        {{ 'Holder_Name' | translate }}
+                                    <label class="form-label fw-semibold"><i class="bi bi-person-fill me-1" aria-hidden="true"></i> 
+                                        {{ 'Holder Name' | translate }}
                                         <span class="text-danger">*</span>
                                     </label>
 
-                                    <input type="text"
-                                           class="form-control"
-                                           name="holderName"
-                                           [(ngModel)]="form.data.holderName"
-                                           placeholder="{{ 'Enter_Holder_Name' | translate }}">
+                                    <input type="text" class="form-control" name="holderName"
+                                        [(ngModel)]="form.data.holderName"
+                                        placeholder="{{ 'Enter Holder Name' | translate }}">
 
                                     <small class="text-danger">
                                         {{ (form.inputerror.holderName || '') | translate }}
@@ -113,25 +105,23 @@
                                 <!-- Account Type -->
                                 <div class="col-md-6 mb-3">
 
-                                    <label class="form-label fw-semibold">
-                                        {{ 'Account_Type' | translate }}
+                                    <label class="form-label fw-semibold"><i class="bi bi-wallet2 me-1" aria-hidden="true"></i> 
+                                        {{ 'Account Type' | translate }}
                                         <span class="text-danger">*</span>
                                     </label>
 
-                                    <select class="form-select"
-                                            name="accountType"
-                                            [(ngModel)]="form.data.accountType">
+                                    <select class="form-select" name="availabilty" [(ngModel)]="form.data.availabilty">
 
-                                        <option [ngValue]="null">
-                                            {{ 'Select_Account_Type' | translate }}
+                                        <option [ngValue]="undefined" disabled>
+                                            {{ 'Select Availability' | translate }}
                                         </option>
 
-                                        <option value="Savings">
-                                            {{ 'Savings_Account' | translate }}
+                                        <option [ngValue]="true">
+                                            {{ 'Available' | translate }}
                                         </option>
 
-                                        <option value="Current">
-                                            {{ 'Current_Account' | translate }}
+                                        <option [ngValue]="false">
+                                            {{ 'Not Available' | translate }}
                                         </option>
 
                                     </select>
@@ -145,18 +135,13 @@
                                 <!-- Balance -->
                                 <div class="col-md-6 mb-3">
 
-                                    <label class="form-label fw-semibold">
+                                    <label class="form-label fw-semibold"><i class="bi bi-currency-rupee me-1" aria-hidden="true"></i> 
                                         {{ 'Balance' | translate }}
                                         <span class="text-danger">*</span>
                                     </label>
 
-                                    <input type="number"
-                                           class="form-control"
-                                           name="balance"
-                                           min="0"
-                                           step="0.01"
-                                           [(ngModel)]="form.data.balance"
-                                           placeholder="{{ 'Enter_Balance' | translate }}">
+                                    <input type="number" class="form-control" name="balance" min="0" step="0.01"
+                                        [(ngModel)]="form.data.balance" placeholder="{{ 'Enter Balance' | translate }}">
 
                                     <small class="text-danger">
                                         {{ (form.inputerror.balance || '') | translate }}
@@ -167,16 +152,13 @@
                                 <!-- Branch -->
                                 <div class="col-md-6 mb-3">
 
-                                    <label class="form-label fw-semibold">
+                                    <label class="form-label fw-semibold"><i class="bi bi-bank me-1" aria-hidden="true"></i> 
                                         {{ 'Branch' | translate }}
                                         <span class="text-danger">*</span>
                                     </label>
 
-                                    <input type="text"
-                                           class="form-control"
-                                           name="branch"
-                                           [(ngModel)]="form.data.branch"
-                                           placeholder="{{ 'Enter_Branch' | translate }}">
+                                    <input type="text" class="form-control" name="branch" [(ngModel)]="form.data.branch"
+                                        placeholder="{{ 'Enter Branch' | translate }}">
 
                                     <small class="text-danger">
                                         {{ (form.inputerror.branch || '') | translate }}
@@ -196,8 +178,7 @@
 
                                     <div class="col-6">
 
-                                        <button class="btn btn-primary w-100 rounded-3"
-                                                (click)="submit()">
+                                        <button class="btn btn-primary w-100 rounded-3" (click)="submit()">
 
                                             <i class="bi bi-save me-1"></i>
                                             {{ 'Save' | translate }}
@@ -208,8 +189,7 @@
 
                                     <div class="col-6">
 
-                                        <button class="btn btn-outline-secondary w-100 rounded-3"
-                                                (click)="reset()">
+                                        <button class="btn btn-outline-secondary w-100 rounded-3" (click)="reset()">
 
                                             <i class="bi bi-arrow-counterclockwise me-1"></i>
                                             {{ 'Reset' | translate }}
@@ -225,8 +205,7 @@
 
                                     <div class="col-6">
 
-                                        <button class="btn btn-success w-100 rounded-3"
-                                                (click)="submit()">
+                                        <button class="btn btn-success w-100 rounded-3" (click)="submit()">
 
                                             <i class="bi bi-pencil-square me-1"></i>
                                             {{ 'Update' | translate }}
@@ -237,9 +216,8 @@
 
                                     <div class="col-6">
 
-                                        <button type="button"
-                                                (click)="forward('/bankingList')"
-                                                class="btn btn-outline-secondary w-100 rounded-3">
+                                        <button type="button" (click)="forward('/bankingList')"
+                                            class="btn btn-outline-secondary w-100 rounded-3">
 
                                             <i class="bi bi-list-ul me-1"></i>
                                             {{ 'List' | translate }}

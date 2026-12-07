@@ -18,20 +18,20 @@
 
                             <h2 class="fw-bold mb-1">
 
-                                <i class="bi bi-box-seam"></i>
+                                <i class="bi bi-book-half me-2"></i>
 
                                 <span *ngIf="!form.data.id">
-                                    {{ 'UI.Add_Product' | translate }}
+                                    {{ 'UI.Add_Library' | translate }}
                                 </span>
 
                                 <span *ngIf="form.data.id > 0">
-                                    {{ 'UI.Update_Product' | translate }}
+                                    {{ 'UI.Update_Library' | translate }}
                                 </span>
 
                             </h2>
 
                             <small>
-                                {{ 'UI.Enter_product_details' | translate }}
+                                {{ 'UI.Enter_library_details' | translate }}
                             </small>
 
                         </div>
@@ -41,92 +41,80 @@
 
                             <!-- Success Message -->
                             <div *ngIf="!form.error && form.message"
-                                 class="alert alert-success alert-dismissible fade show position-relative">
+                                 class="alert alert-success alert-dismissible fade show">
+
+                                <i class="bi bi-check-circle-fill me-2"></i>
 
                                 {{ (form.message || '') | translate }}
 
                                 <button type="button"
-                                        class="close"
-                                        (click)="form.message = ''"
-                                        style="position:absolute; right:15px; top:8px; border:none; background:transparent; font-size:24px;">
-                                    &times;
+                                        class="btn-close"
+                                        (click)="form.message = ''">
                                 </button>
 
                             </div>
 
                             <!-- Error Message -->
                             <div *ngIf="form.error && form.message"
-                                 class="alert alert-danger alert-dismissible fade show position-relative">
+                                 class="alert alert-danger alert-dismissible fade show">
+
+                                <i class="bi bi-exclamation-circle-fill me-2"></i>
 
                                 {{ (form.message || '') | translate }}
 
                                 <button type="button"
-                                        class="close"
-                                        (click)="form.message = ''"
-                                        style="position:absolute; right:15px; top:8px; border:none; background:transparent; font-size:24px;">
-                                    &times;
+                                        class="btn-close"
+                                        (click)="form.message = ''">
                                 </button>
 
                             </div>
 
                             <div class="row">
 
-                                <!-- Name -->
+                                <!-- Title -->
                                 <div class="col-md-6 mb-3">
 
                                     <label class="form-label fw-semibold">
-                                        {{ 'UI.Name' | translate }}
+
+                                        <i class="bi bi-book me-1"></i>
+
+                                        {{ 'UI.Title' | translate }}
                                         <span class="text-danger">*</span>
+
                                     </label>
 
                                     <input type="text"
                                            class="form-control"
-                                           name="name"
-                                           [(ngModel)]="form.data.name"
-                                           placeholder="{{ 'UI.Enter_Name' | translate }}">
+                                           name="title"
+                                           [(ngModel)]="form.data.title"
+                                           placeholder="{{ 'UI.Enter_Title' | translate }}">
 
                                     <small class="text-danger">
-                                        {{ (form.inputerror.name || '') | translate }}
+                                        {{ (form.inputerror.title || '') | translate }}
                                     </small>
 
                                 </div>
 
-                                <!-- Brand -->
+                                <!-- Author -->
                                 <div class="col-md-6 mb-3">
 
                                     <label class="form-label fw-semibold">
-                                        {{ 'UI.Brand' | translate }}
+
+                                        <i class="bi bi-person-fill me-1"></i>
+
+                                        {{ 'UI.Author' | translate }}
                                         <span class="text-danger">*</span>
+
                                     </label>
 
                                     <input type="text"
                                            class="form-control"
-                                           name="brand"
-                                           [(ngModel)]="form.data.brand"
-                                           placeholder="{{ 'UI.Enter_Brand' | translate }}">
+                                           name="author"
+                                           [(ngModel)]="form.data.author"
+                                           placeholder="{{ 'UI.Enter_Author' | translate }}">
 
                                     <small class="text-danger">
-                                        {{ (form.inputerror.brand || '') | translate }}
-                                    </small>
-
-                                </div>
-
-                                <!-- Warranty -->
-                                <div class="col-md-6 mb-3">
-
-                                    <label class="form-label fw-semibold">
-                                        {{ 'UI.Warranty' | translate }}
-                                        <span class="text-danger">*</span>
-                                    </label>
-
-                                    <input type="text"
-                                           class="form-control"
-                                           name="warranty"
-                                           [(ngModel)]="form.data.warranty"
-                                           placeholder="{{ 'UI.Enter_Warranty' | translate }}">
-
-                                    <small class="text-danger">
-                                        {{ (form.inputerror.warranty || '') | translate }}
+                                        {{ (form.inputerror.author || '') | translate }}
                                     </small>
 
                                 </div>
@@ -135,8 +123,12 @@
                                 <div class="col-md-6 mb-3">
 
                                     <label class="form-label fw-semibold">
+
+                                        <i class="bi bi-currency-rupee me-1"></i>
+
                                         {{ 'UI.Price' | translate }}
                                         <span class="text-danger">*</span>
+
                                     </label>
 
                                     <input type="number"
@@ -148,6 +140,42 @@
 
                                     <small class="text-danger">
                                         {{ (form.inputerror.price || '') | translate }}
+                                    </small>
+
+                                </div>
+
+                                <!-- Availability -->
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label fw-semibold">
+
+                                        <i class="bi bi-check2-circle me-1"></i>
+
+                                        {{ 'UI.Availability' | translate }}
+                                        <span class="text-danger">*</span>
+
+                                    </label>
+
+                                    <select class="form-select"
+                                            name="availabilty"
+                                            [(ngModel)]="form.data.availabilty">
+
+                                        <option [ngValue]="undefined" disabled>
+                                            {{ 'UI.Select_Availability' | translate }}
+                                        </option>
+
+                                        <option [ngValue]="true">
+                                            {{ 'UI.Available' | translate }}
+                                        </option>
+
+                                        <option [ngValue]="false">
+                                            {{ 'UI.Not_Available' | translate }}
+                                        </option>
+
+                                    </select>
+
+                                    <small class="text-danger">
+                                        {{ (form.inputerror.availabilty || '') | translate }}
                                     </small>
 
                                 </div>
@@ -209,7 +237,7 @@
                                     <div class="col-6">
 
                                         <button type="button"
-                                                (click)="forward('/productList')"
+                                                (click)="forward('/libraryList')"
                                                 class="btn btn-outline-secondary w-100 rounded-3">
 
                                             <i class="bi bi-list-ul me-1"></i>
