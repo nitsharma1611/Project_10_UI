@@ -1,5 +1,26 @@
 <!-- MAIN NAVBAR - LOGGED IN USER -->
+<ng-template #languageSelector>
 
+    <select #locale
+        [value]="currentLocale"
+        class="form-select form-select-sm w-auto"
+        (change)="changeLocale(locale.value)">
+
+        <option value="0">
+            {{ 'LocaleSelect.Select' | translate }}
+        </option>
+
+        <option value="en">
+            {{ 'LocaleSelect.English' | translate }}
+        </option>
+
+        <option value="hi">
+            {{ 'LocaleSelect.Hindi' | translate }}
+        </option>
+
+    </select>
+
+</ng-template>
 <div *ngIf="isLogin()" class="container-fluid py-3 shadow px-3 fixed-top"
   style="background: linear-gradient(135deg,#464f53,#012431,#024562);">
 
@@ -8,7 +29,7 @@
     <!-- USER INFO -->
 
     <h5 class="text-warning fw-bold mb-3 mb-lg-0 me-lg-4">
-      {{ 'UI.Hi' | translate }}, {{form.data.fname}} ({{ ('Values.' + form.data.role) | translate }})
+      {{ 'Hi' | translate }}, {{form.data.fname}} ({{ ('Values.' + form.data.role) | translate }})
     </h5>
 
     <!-- MAIN MENU -->
@@ -20,7 +41,8 @@
       <div class="dropdown" *ngIf="hasRole('Admin', 'College', 'Student', 'KIOSK')">
 
         <button class="btn btn-outline-light btn-sm dropdown-toggle" data-bs-toggle="dropdown">
-          {{ 'UI.Academics' | translate }}
+          <i class="bi bi-mortarboard-fill me-1" aria-hidden="true"></i>
+          {{ 'Academics' | translate }}
         </button>
 
         <ul class="dropdown-menu dropdown-menu-dark shadow border-0 rounded-3">
@@ -31,18 +53,21 @@
 
             <li>
               <h6 class="dropdown-header text-uppercase text-info small">
-                {{ 'UI.College' | translate }}
+                
+                {{ 'College' | translate }}
               </h6>
             </li>
 
             <li>
               <a class="dropdown-item" [routerLink]="['/college']">
+                <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
                 {{ 'AddCollege' | translate }}
               </a>
             </li>
 
             <li>
               <a class="dropdown-item" [routerLink]="['/collegeList']">
+                <i class="bi bi-building me-1" aria-hidden="true"></i>
                 {{ 'CollegeList' | translate }}
               </a>
             </li>
@@ -55,18 +80,21 @@
 
             <li>
               <h6 class="dropdown-header text-uppercase text-info small">
-                {{ 'UI.Course' | translate }}
+               
+                {{ 'Course' | translate }}
               </h6>
             </li>
 
             <li>
               <a class="dropdown-item" [routerLink]="['/course']">
+                <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
                 {{ 'AddCourse' | translate }}
               </a>
             </li>
 
             <li>
               <a class="dropdown-item" [routerLink]="['/courseList']">
+                <i class="bi bi-journal-bookmark me-1" aria-hidden="true"></i>
                 {{ 'CourseList' | translate }}
               </a>
             </li>
@@ -79,18 +107,21 @@
 
             <li>
               <h6 class="dropdown-header text-uppercase text-info small">
-                {{ 'UI.Subject' | translate }}
+                
+                {{ 'Subject' | translate }}
               </h6>
             </li>
 
             <li>
               <a class="dropdown-item" [routerLink]="['/subject']">
+                <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
                 {{ 'AddSubject' | translate }}
               </a>
             </li>
 
             <li>
               <a class="dropdown-item" [routerLink]="['/subjectList']">
+                <i class="bi bi-book me-1" aria-hidden="true"></i>
                 {{ 'SubjectList' | translate }}
               </a>
             </li>
@@ -101,18 +132,21 @@
 
           <li>
             <h6 class="dropdown-header text-uppercase text-info small">
-              {{ 'UI.Timetable' | translate }}
+              
+                {{ 'Timetable' | translate }}
             </h6>
           </li>
 
           <li *ngIf="hasRole('Admin', 'College')">
             <a class="dropdown-item" [routerLink]="['/timetable']">
+              <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
               {{ 'AddTimetable' | translate }}
             </a>
           </li>
 
           <li>
             <a class="dropdown-item" [routerLink]="['/timetableList']">
+              <i class="bi bi-calendar-week me-1" aria-hidden="true"></i>
               {{ 'TimetableList' | translate }}
             </a>
           </li>
@@ -121,18 +155,21 @@
 
           <li>
             <h6 class="dropdown-header text-uppercase text-info small">
-              {{ 'UI.Marksheet' | translate }}
+             
+                {{ 'Marksheet' | translate }}
             </h6>
           </li>
 
           <li *ngIf="hasRole('Admin', 'College')">
             <a class="dropdown-item" [routerLink]="['/marksheetList']">
+              <i class="bi bi-file-earmark-text me-1" aria-hidden="true"></i>
               {{ 'MarksheetList' | translate }}
             </a>
           </li>
 
           <li>
             <a class="dropdown-item" [routerLink]="['/marksheetMeritList']">
+              <i class="bi bi-trophy-fill me-1" aria-hidden="true"></i>
               {{ 'MeritList' | translate }}
             </a>
           </li>
@@ -146,7 +183,8 @@
       <div class="dropdown" *ngIf="hasRole('Admin', 'College', 'Student', 'KIOSK')">
 
         <button class="btn btn-outline-light btn-sm dropdown-toggle" data-bs-toggle="dropdown">
-          {{ 'UI.People' | translate }}
+          <i class="bi bi-people-fill me-1" aria-hidden="true"></i>
+          {{ 'People' | translate }}
         </button>
 
         <ul class="dropdown-menu dropdown-menu-dark shadow border-0 rounded-3">
@@ -155,18 +193,21 @@
 
           <li>
             <h6 class="dropdown-header text-uppercase text-info small">
-              {{ 'UI.Marksheet' | translate }}
+             
+                {{ 'Marksheet' | translate }}
             </h6>
           </li>
 
           <li *ngIf="hasRole('Admin')">
             <a class="dropdown-item" [routerLink]="['/marksheet']">
+              <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
               {{ 'AddMarksheet' | translate }}
             </a>
           </li>
 
           <li>
             <a class="dropdown-item" [routerLink]="['/getMarksheet']">
+              <i class="bi bi-search me-1" aria-hidden="true"></i>
               {{ 'GetMarksheet' | translate }}
             </a>
           </li>
@@ -177,18 +218,21 @@
 
             <li>
               <h6 class="dropdown-header text-uppercase text-info small">
-                {{ 'UI.Student' | translate }}
+               
+                {{ 'Student' | translate }}
               </h6>
             </li>
 
             <li>
               <a class="dropdown-item" [routerLink]="['/student']">
+                <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
                 {{ 'AddStudent' | translate }}
               </a>
             </li>
 
             <li>
               <a class="dropdown-item" [routerLink]="['/studentList']">
+                <i class="bi bi-mortarboard me-1" aria-hidden="true"></i>
                 {{ 'StudentList' | translate }}
               </a>
             </li>
@@ -197,18 +241,21 @@
 
             <li>
               <h6 class="dropdown-header text-uppercase text-info small">
-                {{ 'UI.Faculty' | translate }}
+              
+                {{ 'Faculty' | translate }}
               </h6>
             </li>
 
             <li>
               <a class="dropdown-item" [routerLink]="['/faculty']">
+                <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
                 {{ 'AddFaculty' | translate }}
               </a>
             </li>
 
             <li>
               <a class="dropdown-item" [routerLink]="['/facultyList']">
+                <i class="bi bi-person-video3 me-1" aria-hidden="true"></i>
                 {{ 'FacultyList' | translate }}
               </a>
             </li>
@@ -221,18 +268,21 @@
 
             <li>
               <h6 class="dropdown-header text-uppercase text-info small">
-                {{ 'UI.User' | translate }}
+                
+                {{ 'User' | translate }}
               </h6>
             </li>
 
             <li>
               <a class="dropdown-item" [routerLink]="['/user']">
+                <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
                 {{ 'AddUser' | translate }}
               </a>
             </li>
 
             <li>
               <a class="dropdown-item" [routerLink]="['/userList']">
+                <i class="bi bi-people me-1" aria-hidden="true"></i>
                 {{ 'UserList' | translate }}
               </a>
             </li>
@@ -241,18 +291,21 @@
 
             <li>
               <h6 class="dropdown-header text-uppercase text-info small">
-                {{ 'UI.Role' | translate }}
+               
+                {{ 'Role' | translate }}
               </h6>
             </li>
 
             <li>
               <a class="dropdown-item" [routerLink]="['/role']">
+                <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
                 {{ 'AddRole' | translate }}
               </a>
             </li>
 
             <li>
               <a class="dropdown-item" [routerLink]="['/roleList']">
+                <i class="bi bi-shield-lock me-1" aria-hidden="true"></i>
                 {{ 'RoleList' | translate }}
               </a>
             </li>
@@ -268,7 +321,8 @@
       <div class="dropdown" *ngIf="hasRole('Admin')">
 
         <button class="btn btn-outline-light btn-sm dropdown-toggle" data-bs-toggle="dropdown">
-          {{ 'UI.Daily_Modules' | translate }}
+          <i class="bi bi-grid-fill me-1" aria-hidden="true"></i>
+          {{ 'Daily Modules' | translate }}
         </button>
 
         <ul class="dropdown-menu dropdown-menu-dark shadow border-0 rounded-3">
@@ -279,71 +333,103 @@
 
             <li>
               <h6 class="dropdown-header text-uppercase text-info small">
-                {{ 'UI.Employee' | translate }}
+               
+                {{ 'Employee' | translate }}
               </h6>
             </li>
 
             <li>
               <a class="dropdown-item" [routerLink]="['/employee']">
+                <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
                 {{ 'AddEmployee' | translate }}
               </a>
             </li>
 
             <li>
               <a class="dropdown-item" [routerLink]="['/employeeList']">
+                <i class="bi bi-person-badge me-1" aria-hidden="true"></i>
                 {{ 'EmployeeList' | translate }}
               </a>
             </li>
 
             <li>
               <h6 class="dropdown-header text-uppercase text-info small">
-                {{ 'UI.Library' | translate }}
+               
+                {{ 'Library' | translate }}
               </h6>
             </li>
 
             <li>
               <a class="dropdown-item" [routerLink]="['/library']">
+                <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
                 {{ 'AddLibrary' | translate }}
               </a>
             </li>
 
             <li>
               <a class="dropdown-item" [routerLink]="['/libraryList']">
+                <i class="bi bi-book-half me-1" aria-hidden="true"></i>
                 {{ 'LibraryList' | translate }}
               </a>
             </li>
             <li>
               <h6 class="dropdown-header text-uppercase text-info small">
+                
                 {{ 'Banking' | translate }}
               </h6>
             </li>
 
             <li>
               <a class="dropdown-item" [routerLink]="['/banking']">
+                <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
                 {{ 'AddBanking' | translate }}
               </a>
             </li>
 
             <li>
               <a class="dropdown-item" [routerLink]="['/bankingList']">
+                <i class="bi bi-bank me-1" aria-hidden="true"></i>
                 {{ 'BankingList' | translate }}
               </a>
             </li>
 <li>
               <h6 class="dropdown-header text-uppercase text-info small">
+                
                 {{ 'Product' | translate }}
               </h6>
             </li>
 
             <li>
               <a class="dropdown-item" [routerLink]="['/product']">
+                <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
                 {{ 'AddProduct' | translate }}
               </a>
             </li>
 
             <li>
               <a class="dropdown-item" [routerLink]="['/productList']">
+                <i class="bi bi-box-seam me-1" aria-hidden="true"></i>
                 {{ 'ProductList' | translate }}
+              </a>
+            </li>
+<li>
+              <h6 class="dropdown-header text-uppercase text-info small">
+                
+                {{ 'Hospital' | translate }}
+              </h6>
+            </li>
+
+            <li>
+              <a class="dropdown-item" [routerLink]="['/hospital']">
+                <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
+                {{ 'AddHospital' | translate }}
+              </a>
+            </li>
+
+            <li>
+              <a class="dropdown-item" [routerLink]="['/hospitalList']">
+                <i class="bi bi-building me-1" aria-hidden="true"></i>
+                {{ 'HospitalList' | translate }}
               </a>
             </li>
 
@@ -359,27 +445,15 @@
         <!-- HOME BUTTON -->
 
         <button class="btn btn-outline-light btn-sm" [routerLink]="['/home']">
-          {{ 'UI.Home' | translate }}
+          <i class="bi bi-house-fill me-1" aria-hidden="true"></i>
+          {{ 'Home' | translate }}
         </button>
 
         <!-- LANGUAGE SELECTION - ALL ROLES -->
 
-        <select #lang [value]="currentLocale" class="form-select form-select-sm w-auto"
-          (change)="changeLocale(lang.value)">
-
-          <option value="0">
-            {{ 'LocaleSelect.Select' | translate }}
-          </option>
-
-          <option value="en">
-            {{ 'LocaleSelect.English' | translate }}
-          </option>
-
-          <option value="hi">
-            {{ 'LocaleSelect.Hindi' | translate }}
-          </option>
-
-        </select>
+       <ng-container
+    *ngTemplateOutlet="languageSelector">
+</ng-container>
 
         <!-- PROFILE DROPDOWN -->
 
@@ -410,7 +484,7 @@
                 <div>
 
                   <h6 class="mb-0">
-                    {{form.data.fname}}
+                    {{form.data.fname+' '+form.data.lname}}
                   </h6>
 
                   <small class="text-secondary">
@@ -512,28 +586,19 @@
     <div class="d-flex align-items-center ms-auto gap-2 flex-wrap">
 
       <!-- LANGUAGE SELECTION -->
+<a [routerLink]="['/dashboard']" class="btn btn-outline-warning btn-sm">
+<i class="bi bi-speedometer2 me-1"></i>
+        {{ 'Dashboard' | translate }}
 
-      <select #locale [value]="currentLocale" class="form-select form-select-sm w-auto"
-        (change)="changeLocale(locale.value)">
-
-        <option value="0">
-          {{ 'LocaleSelect.Select' | translate }}
-        </option>
-
-        <option value="en">
-          {{ 'LocaleSelect.English' | translate }}
-        </option>
-
-        <option value="hi">
-          {{ 'LocaleSelect.Hindi' | translate }}
-        </option>
-
-      </select>
+      </a>
+     <ng-container
+    *ngTemplateOutlet="languageSelector">
+</ng-container>
 
       <!-- LOGIN -->
 
       <a [routerLink]="['/login']" class="btn btn-success btn-sm">
-
+<i class="bi bi-box-arrow-in-right me-1"></i>
         {{ 'Login' | translate }}
 
       </a>
@@ -541,7 +606,7 @@
       <!-- SIGNUP -->
 
       <a [routerLink]="['/signup']" class="btn btn-primary btn-sm">
-
+<i class="bi bi-person-plus-fill me-1"></i>
         {{ 'Signup' | translate }}
 
       </a>

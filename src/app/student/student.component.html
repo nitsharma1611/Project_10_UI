@@ -61,7 +61,7 @@
 
                         <!-- Enrol No -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold">
+                            <label class="form-label fw-semibold"><i class="bi bi-123 me-1" aria-hidden="true"></i> 
                                 {{ 'UI.Enrol_No' | translate }} <span class="text-danger">*</span>
                             </label>
 
@@ -78,7 +78,7 @@
 
                         <!-- First Name -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold">
+                            <label class="form-label fw-semibold"><i class="bi bi-person-fill me-1" aria-hidden="true"></i> 
                                 {{ 'UI.First_Name' | translate }} <span class="text-danger">*</span>
                             </label>
 
@@ -95,7 +95,7 @@
 
                         <!-- Last Name -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold">
+                            <label class="form-label fw-semibold"><i class="bi bi-person-fill me-1" aria-hidden="true"></i> 
                                 {{ 'UI.Last_Name' | translate }} <span class="text-danger">*</span>
                             </label>
 
@@ -112,7 +112,7 @@
 
                         <!-- Email -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold">
+                            <label class="form-label fw-semibold"><i class="bi bi-envelope-fill me-1" aria-hidden="true"></i> 
                                 {{ 'UI.Email_ID' | translate }} <span class="text-danger">*</span>
                             </label>
 
@@ -129,7 +129,7 @@
 
                         <!-- DOB -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold">
+                            <label class="form-label fw-semibold"><i class="bi bi-calendar-date me-1" aria-hidden="true"></i> 
                                 {{ 'UI.Date_of_Birth' | translate }} <span class="text-danger">*</span>
                             </label>
 
@@ -146,7 +146,7 @@
 
                         <!-- College -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold">
+                            <label class="form-label fw-semibold"><i class="bi bi-building me-1" aria-hidden="true"></i> 
                                 {{ 'UI.College' | translate }} <span class="text-danger">*</span>
                             </label>
 
@@ -175,7 +175,7 @@
 
                         <!-- Mobile -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold">
+                            <label class="form-label fw-semibold"><i class="bi bi-telephone-fill me-1" aria-hidden="true"></i> 
                                 {{ 'UI.Mobile_No' | translate }} <span class="text-danger">*</span>
                             </label>
 
@@ -204,6 +204,7 @@
     <div class="col-6">
       <button class="btn btn-primary w-100 rounded-3"
               (click)="submit()">
+        <i class="bi bi-save me-1" aria-hidden="true"></i>
         {{ 'UI.Save' | translate }}
       </button>
     </div>
@@ -211,6 +212,7 @@
     <div class="col-6">
       <button class="btn btn-outline-secondary w-100 rounded-3"
               (click)="reset()">
+        <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>
         {{ 'UI.Reset' | translate }}
       </button>
     </div>
@@ -223,6 +225,7 @@
     <div class="col-6">
       <button class="btn btn-success w-100 rounded-3"
               (click)="submit()">
+        <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>
         {{ 'UI.Update' | translate }}
       </button>
     </div>

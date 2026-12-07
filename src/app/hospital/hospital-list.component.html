@@ -1,0 +1,240 @@
+<div class="list-page">
+
+    <app-navbar></app-navbar>
+
+    <div class="container py-4 list-content">
+
+        <!-- Heading -->
+        <div class="text-center mb-4">
+            <h1 class="fw-bold text-primary">
+                {{ 'Hospital List' | translate }}
+            </h1>
+        </div>
+
+        <!-- Messages -->
+        <div class="text-center mb-3" style="min-height: 30px;">
+
+            <h5 class="text-success" *ngIf="!form.error && form.message">
+                {{ (form.message || '') | translate }}
+            </h5>
+
+            <h5 class="text-danger" *ngIf="form.error && form.message">
+                {{ (form.message || '') | translate }}
+            </h5>
+
+        </div>
+
+        <!-- Product List -->
+        <div *ngIf="form.list.length > 0">
+
+            <!-- Search -->
+            <div class="row justify-content-center align-items-center g-2 mb-4">
+
+                <!-- Name Search -->
+                <div class="col-lg-3 col-md-5">
+
+                    <input type="text"
+                           name="name"
+                           class="form-control"
+                           placeholder="{{ 'Enter Name' | translate }}"
+                           [(ngModel)]="form.searchParams.name">
+
+                </div>
+
+                <!-- Brand Search -->
+                <div class="col-lg-3 col-md-5">
+
+                    <input type="text"
+                           name="disease"
+                           class="form-control"
+                           placeholder="{{ 'Enter Disease' | translate }}"
+                           [(ngModel)]="form.searchParams.disease">
+
+                </div>
+                <div class="col-lg-3 col-md-5">
+
+                    <input type="text"
+                           name="bloodGroup"
+                           class="form-control"
+                           placeholder="{{ 'Enter Blood Group' | translate }}"
+                           [(ngModel)]="form.searchParams.bloodGroup">
+
+                </div>
+
+                <div class="col-auto">
+
+                    <button class="btn btn-primary"
+                            (click)="search()">
+                        <i class="bi bi-search me-1" aria-hidden="true"></i>
+                        {{ 'Search' | translate }}
+                    </button>
+
+                </div>
+
+                <div class="col-auto">
+
+                    <button class="btn btn-secondary"
+                            (click)="reset()">
+                        <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>
+                        {{ 'Reset' | translate }}
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Product Table -->
+            <div class="table-responsive shadow-sm rounded">
+
+                <table class="table table-bordered table-hover align-middle text-center mb-0">
+
+                    <thead class="table-primary">
+
+                        <tr>
+
+                            <th width="50">
+                                <input type="checkbox"
+                                       [(ngModel)]="isMasterSel"
+                                       (change)="checkUncheckAll($event)">
+                            </th>
+
+                            <th>{{ 'SNo' | translate }}</th>
+
+                            <th>{{ 'Name' | translate }}</th>
+
+                            <th>{{ 'Disease' | translate }}</th>
+
+                            <th>{{ 'Blood Group' | translate }}</th>
+
+                            <th>{{ 'Age' | translate }}</th>
+
+                            <th>{{ 'Edit' | translate }}</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr *ngFor="let p of form.list; let i = index">
+
+                            <td>
+                                <input type="checkbox"
+                                       #checkboxes
+                                       [id]="p.id"
+                                       [value]="isMasterSel"
+                                       (change)="checklistUpdate()">
+                            </td>
+
+                            <td>{{ (form.pageNo * 5) + i + 1 }}</td>
+
+                            <td>{{ p.name }}</td>
+
+                            <td>{{ p.disease }}</td>
+
+                            <td>{{ p.bloodGroup }}</td>
+
+                            <td>{{ p.age }}</td>
+
+                            <td>
+
+                                <button class="btn btn-warning btn-sm"
+                                        (click)="forward('/hospital/' + p.id)">
+                                    <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>
+                                    {{ '.Edit' | translate }}
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Bottom Buttons -->
+            <div class="row mt-4 g-3 list-actions">
+
+                <!-- Previous -->
+                <div class="col-6 col-lg-3">
+
+                    <button class="btn btn-outline-secondary w-100"
+                            (click)="previous()"
+                            [disabled]="form.pageNo == 0">
+
+                        <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
+
+                        {{ 'Previous' | translate }}
+
+                    </button>
+
+                </div>
+
+                <!-- New -->
+                <div class="col-6 col-lg-3">
+
+                    <button class="btn btn-success w-100"
+                            (click)="forward('/hospital')">
+
+                        <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
+
+                        {{ 'New' | translate }}
+
+                    </button>
+
+                </div>
+
+                <!-- Delete -->
+                <div class="col-6 col-lg-3">
+
+                    <button class="btn btn-danger w-100"
+                            (click)="deleteMany()">
+
+                        <i class="bi bi-trash-fill me-1" aria-hidden="true"></i>
+
+                        {{ 'Delete' | translate }}
+
+                    </button>
+
+                </div>
+
+                <!-- Next -->
+                <div class="col-6 col-lg-3">
+
+                    <button class="btn btn-outline-primary w-100"
+                            (click)="next()"
+                            [disabled]="form.nextListSize == 0">
+
+                        <i class="bi bi-arrow-right me-1" aria-hidden="true"></i>
+
+                        {{ 'Next' | translate }}
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Back Button -->
+        <div class="text-center mt-4" *ngIf="form.list.length == 0">
+
+            <button class="btn btn-secondary"
+                    (click)="reset()">
+
+                <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
+
+                {{ 'Back' | translate }}
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<app-footer></app-footer>

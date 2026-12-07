@@ -61,7 +61,7 @@
 
                         <!-- Name -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold">
+                            <label class="form-label fw-semibold"><i class="bi bi-tag-fill me-1" aria-hidden="true"></i> 
                                 {{ 'UI.Name' | translate }} <span class="text-danger">*</span>
                             </label>
 
@@ -79,7 +79,7 @@
 
                         <!-- Address -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold">
+                            <label class="form-label fw-semibold"><i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i> 
                                 {{ 'UI.Address' | translate }} <span class="text-danger">*</span>
                             </label>
 
@@ -97,7 +97,7 @@
 
                         <!-- State -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold">
+                            <label class="form-label fw-semibold"><i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i> 
                                 {{ 'UI.State' | translate }} <span class="text-danger">*</span>
                             </label>
 
@@ -115,7 +115,7 @@
 
                         <!-- City -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold">
+                            <label class="form-label fw-semibold"><i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i> 
                                 {{ 'UI.City' | translate }} <span class="text-danger">*</span>
                             </label>
 
@@ -133,7 +133,7 @@
 
                         <!-- Phone -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold">
+                            <label class="form-label fw-semibold"><i class="bi bi-telephone-fill me-1" aria-hidden="true"></i> 
                                 {{ 'UI.Phone_No' | translate }} <span class="text-danger">*</span>
                             </label>
 
@@ -165,6 +165,7 @@
     <div class="col-6">
       <button class="btn btn-primary w-100 rounded-3"
               (click)="submit()">
+        <i class="bi bi-save me-1" aria-hidden="true"></i>
         {{ 'UI.Save' | translate }}
       </button>
     </div>
@@ -172,6 +173,7 @@
     <div class="col-6">
       <button class="btn btn-outline-secondary w-100 rounded-3"
               (click)="reset()">
+        <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>
         {{ 'UI.Reset' | translate }}
       </button>
     </div>
@@ -184,6 +186,7 @@
     <div class="col-6">
       <button class="btn btn-success w-100 rounded-3"
               (click)="submit()">
+        <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>
         {{ 'UI.Update' | translate }}
       </button>
     </div>

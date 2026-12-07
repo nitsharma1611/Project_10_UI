@@ -25,8 +25,8 @@
                [(ngModel)]="form.searchParams.name"
                placeholder="{{ 'UI.Enter_College_Name' | translate }}">
 
-        <button class="btn btn-primary" (click)="search()">{{ 'UI.Search' | translate }}</button>
-        <button class="btn btn-secondary" (click)="reset()">{{ 'UI.Reset' | translate }}</button>
+        <button class="btn btn-primary" (click)="search()"><i class="bi bi-search me-1" aria-hidden="true"></i> {{ 'UI.Search' | translate }}</button>
+        <button class="btn btn-secondary" (click)="reset()"><i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i> {{ 'UI.Reset' | translate }}</button>
       </div>
     </div>
 
@@ -70,6 +70,7 @@
           <td>
             <a class="btn btn-sm btn-warning"
                (click)="forward('/college/' + m.id)">
+              <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>
               {{ 'UI.Edit' | translate }}
             </a>
           </td>
@@ -84,6 +85,7 @@
         <button class="btn btn-outline-secondary w-100"
                 (click)="previous()"
                 [disabled]="form.pageNo == 0">
+          <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
           {{ 'UI.Previous' | translate }}
         </button>
       </div>
@@ -91,6 +93,7 @@
       <div class="col-6 col-md-3 mb-2">
         <button class="btn btn-success w-100"
                 (click)="forward('/college')">
+          <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
           {{ 'UI.New' | translate }}
         </button>
       </div>
@@ -98,6 +101,7 @@
       <div class="col-6 col-md-3 mb-2">
         <button class="btn btn-danger w-100"
                 (click)="deleteMany()">
+          <i class="bi bi-trash-fill me-1" aria-hidden="true"></i>
           {{ 'UI.Delete' | translate }}
         </button>
       </div>
@@ -106,6 +110,7 @@
         <button class="btn btn-outline-primary w-100"
                 (click)="next()"
                 [disabled]="form.nextListSize == 0">
+          <i class="bi bi-arrow-right me-1" aria-hidden="true"></i>
           {{ 'UI.Next' | translate }}
         </button>
       </div>
@@ -116,7 +121,7 @@
 
   <!-- Empty State -->
   <div *ngIf="form.list.length == 0" class="text-center mt-4">
-    <button class="btn btn-secondary" (click)="reset()">{{ 'UI.Back' | translate }}</button>
+    <button class="btn btn-secondary" (click)="reset()"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i> {{ 'UI.Back' | translate }}</button>
   </div>
 
 </div>

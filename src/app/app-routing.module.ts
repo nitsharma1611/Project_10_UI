@@ -35,6 +35,8 @@ import { BankingComponent } from './banking/banking.component';
 import { BankingListComponent } from './banking/banking-list.component';
 import { ProductComponent } from './product/product.component';
 import { ProductListComponent } from './product/product-list.component';
+import { HospitalComponent } from './hospital/hospital.component';
+import { HospitalListComponent } from './hospital/hospital-list.component';
 
 
 const routes: Routes = [
@@ -243,6 +245,17 @@ const routes: Routes = [
   {
     path: 'productList',
     component: ProductListComponent
+  },{
+    path: 'hospital',
+    component: HospitalComponent
+  },
+  {
+    path: 'hospital/:id',
+    component: HospitalComponent
+  },
+  {
+    path: 'hospitalList',
+    component: HospitalListComponent
   }
   
 ];

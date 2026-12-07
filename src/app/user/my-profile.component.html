@@ -9,7 +9,7 @@
                 <div class="card-header text-center text-white py-3"
                     style="background:linear-gradient(135deg,#0d6efd,#0a58ca);">
 
-                    <h3 class="fw-bold mb-0">
+                    <h3 class="fw-bold mb-0"><i class="bi bi-person-circle me-1" aria-hidden="true"></i> 
                         {{ 'UI.My_Profile' | translate }}
                     </h3>
 
@@ -51,7 +51,7 @@
 
                         <!-- Choose File Right -->
                         <div>
-                            <label class="form-label fw-semibold">
+                            <label class="form-label fw-semibold"><i class="bi bi-image me-1" aria-hidden="true"></i> 
                                 {{ 'UI.Change_Profile_Photo' | translate }}
                             </label>
 
@@ -63,7 +63,7 @@
 
                         <!-- First Name -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold">
+                            <label class="form-label fw-semibold"><i class="bi bi-person-fill me-1" aria-hidden="true"></i> 
                                 {{ 'UI.First_Name' | translate }} <span class="text-danger">*</span>
                             </label>
 
@@ -77,7 +77,7 @@
 
                         <!-- Last Name -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold">
+                            <label class="form-label fw-semibold"><i class="bi bi-person-fill me-1" aria-hidden="true"></i> 
                                 {{ 'UI.Last_Name' | translate }} <span class="text-danger">*</span>
                             </label>
 
@@ -91,7 +91,7 @@
 
                         <!-- Login ID -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold">
+                            <label class="form-label fw-semibold"><i class="bi bi-envelope-fill me-1" aria-hidden="true"></i> 
                                 {{ 'UI.Login_ID' | translate }} <span class="text-danger">*</span>
                             </label>
 
@@ -104,7 +104,7 @@
                         </div>
                         <!-- Password -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold">
+                            <label class="form-label fw-semibold"><i class="bi bi-lock-fill me-1" aria-hidden="true"></i> 
                                 {{ 'UI.Password' | translate }} <span class="text-danger">*</span>
                             </label>
 
@@ -120,7 +120,7 @@
 
                         <!-- DOB -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold">
+                            <label class="form-label fw-semibold"><i class="bi bi-calendar-date me-1" aria-hidden="true"></i> 
                                 {{ 'UI.Date_of_Birth' | translate }} <span class="text-danger">*</span>
                             </label>
 
@@ -134,7 +134,7 @@
 
                         <!-- Gender -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold">
+                            <label class="form-label fw-semibold"><i class="bi bi-gender-ambiguous me-1" aria-hidden="true"></i> 
                                 {{ 'UI.Gender' | translate }} <span class="text-danger">*</span>
                             </label>
 
@@ -152,13 +152,13 @@
 
                         <!-- Phone and Alternate Mobile -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold">{{ 'UI.Phone_No' | translate }}</label>
+                            <label class="form-label fw-semibold"><i class="bi bi-telephone-fill me-1" aria-hidden="true"></i> {{ 'UI.Phone_No' | translate }}</label>
                             <input type="text" class="form-control" [(ngModel)]="form.data.phone" name="phone"
                                 maxlength="10" placeholder="{{ 'UI.Enter_Phone_Number' | translate }}">
                         </div>
 
                         <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold">{{ 'UI.Alternate_Mobile_No' | translate }}</label>
+                            <label class="form-label fw-semibold"><i class="bi bi-telephone-fill me-1" aria-hidden="true"></i> {{ 'UI.Alternate_Mobile_No' | translate }}</label>
                             <input type="text" class="form-control" [(ngModel)]="form.data.alternateMobile"
                                 name="alternateMob" maxlength="10" placeholder="{{ 'UI.Enter_Alternate_Mobile' | translate }}">
                         </div>
@@ -167,10 +167,12 @@
                         <div class="d-flex flex-column flex-md-row justify-content-center gap-3 mt-3">
 
                             <button class="btn btn-primary px-4" (click)="myProfile()">
+                                <i class="bi bi-save me-1" aria-hidden="true"></i>
                                 {{ 'UI.Save' | translate }}
                             </button>
 
                             <button class="btn btn-secondary px-4" (click)="forward('/userList')">
+                                <i class="bi bi-list-ul me-1" aria-hidden="true"></i>
                                 {{ 'UI.Back_to_List' | translate }}
                             </button>
 

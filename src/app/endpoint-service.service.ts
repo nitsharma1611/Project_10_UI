@@ -21,4 +21,5 @@ export class EndpointServiceService {
    public LIBRARY = this.SERVER_URL + "/Library";
     public BANKING = this.SERVER_URL + "/Banking";
     public PRODUCT = this.SERVER_URL + "/Product";
+    public HOSPITAL = this.SERVER_URL + "/Hospital";
 }

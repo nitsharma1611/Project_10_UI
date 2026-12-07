@@ -13,7 +13,7 @@
                 <div class="card-header text-center text-white py-4 rounded-top-4"
                     style="background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);">
 
-                    <h2 class="fw-bold mb-1">  {{'Welcome Back' | translate}}</h2>
+                    <h2 class="fw-bold mb-1"><i class="bi bi-box-arrow-in-right me-1" aria-hidden="true"></i>   {{'Welcome Back' | translate}}</h2>
                     <p class="mb-0">  {{'Sign in to your account' | translate}}</p>
 
                 </div>
@@ -24,7 +24,7 @@
 <div *ngIf="!form.error && form.message"
      class="alert alert-success alert-dismissible fade show text-center"
      role="alert">
-  {{ (form.message || '') | translate }}
+  {{ (form.message ) | translate }}
   <button type="button" class="btn-close"
           (click)="form.message=''"></button>
 </div>
@@ -58,7 +58,7 @@
 
                     <div class="mb-3">
 
-                        <label class="form-label fw-semibold">
+                        <label class="form-label fw-semibold"><i class="bi bi-envelope-fill me-1" aria-hidden="true"></i> 
                          {{'Login Id' | translate}}
                         </label>
 
@@ -78,7 +78,7 @@
 
                     <div class="mb-4">
 
-                        <label class="form-label fw-semibold">
+                        <label class="form-label fw-semibold"><i class="bi bi-lock-fill me-1" aria-hidden="true"></i> 
                         {{'Password' | translate}}
                         </label>
 
@@ -101,13 +101,13 @@
                         <button
                             class="btn btn-primary btn-lg " style="background: linear-gradient(135deg,#13548d,#00f2fe);"
                           (click)="signIn()">
-                         {{'Sign In' | translate}}
+                         <i class="bi bi-box-arrow-in-right me-2"></i> {{'Sign In' | translate}}
                         </button>
 
                         <button
                             class="btn btn-outline-success btn-lg"
                             (click)="signUp()">
-                           {{'Sign Up' | translate}}
+                           <i class="bi bi-person-plus-fill me-2"></i> {{'Sign Up' | translate}}
                         </button>
 
                     </div>
@@ -118,6 +118,7 @@
 
                         <a [routerLink]="['/forgotpassword']"
                            class="text-decoration-none fw-semibold">
+                       <i class="bi bi-key me-1" aria-hidden="true"></i>
                        {{'Forget my password?' | translate}}
                         </a>
 

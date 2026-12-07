@@ -7,7 +7,7 @@
         <!-- Heading -->
         <div class="text-center mb-4">
             <h1 class="fw-bold text-primary">
-                {{ 'UI.Product_List' | translate }}
+                {{ 'Library List' | translate }}
             </h1>
         </div>
 
@@ -24,55 +24,49 @@
 
         </div>
 
-        <!-- Product List -->
-        <div *ngIf="form.list.length > 0">
+        <!-- Search -->
+        <div class="row justify-content-center align-items-center g-2 mb-4">
 
-            <!-- Search -->
-            <div class="row justify-content-center align-items-center g-2 mb-4">
-
-                <!-- Name Search -->
-                <div class="col-lg-3 col-md-5">
-
-                    <input type="text"
-                           name="name"
-                           class="form-control"
-                           placeholder="{{ 'UI.Enter_Name' | translate }}"
-                           [(ngModel)]="form.searchParams.name">
-
-                </div>
-
-                <!-- Brand Search -->
-                <div class="col-lg-3 col-md-5">
-
-                    <input type="text"
-                           name="brand"
-                           class="form-control"
-                           placeholder="{{ 'UI.Enter_Brand' | translate }}"
-                           [(ngModel)]="form.searchParams.brand">
-
-                </div>
-
-                <div class="col-auto">
-
-                    <button class="btn btn-primary"
-                            (click)="search()">
-                        {{ 'UI.Search' | translate }}
-                    </button>
-
-                </div>
-
-                <div class="col-auto">
-
-                    <button class="btn btn-secondary"
-                            (click)="reset()">
-                        {{ 'UI.Reset' | translate }}
-                    </button>
-
-                </div>
-
+            <!-- Title Search -->
+            <div class="col-lg-3 col-md-5">
+                <input type="text"
+                       name="title"
+                       class="form-control"
+                       placeholder="{{ 'Enter Title' | translate }}"
+                       [(ngModel)]="form.searchParams.title">
             </div>
 
-            <!-- Product Table -->
+            <!-- Author Search -->
+            <div class="col-lg-3 col-md-5">
+                <input type="text"
+                       name="author"
+                       class="form-control"
+                       placeholder="{{ 'Enter Author' | translate }}"
+                       [(ngModel)]="form.searchParams.author">
+            </div>
+
+            <div class="col-auto">
+                <button class="btn btn-primary"
+                        (click)="search()">
+                    <i class="bi bi-search me-1" aria-hidden="true"></i>
+                    {{ 'Search' | translate }}
+                </button>
+            </div>
+
+            <div class="col-auto">
+                <button class="btn btn-secondary"
+                        (click)="reset()">
+                    <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>
+                    {{ 'Reset' | translate }}
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Library List -->
+        <div *ngIf="form.list.length > 0">
+
+            <!-- Library Table -->
             <div class="table-responsive shadow-sm rounded">
 
                 <table class="table table-bordered table-hover align-middle text-center mb-0">
@@ -80,58 +74,69 @@
                     <thead class="table-primary">
 
                         <tr>
-
                             <th width="50">
                                 <input type="checkbox"
                                        [(ngModel)]="isMasterSel"
                                        (change)="checkUncheckAll($event)">
                             </th>
 
-                            <th>{{ 'UI.S_No' | translate }}</th>
+                            <th>{{ 'S_No' | translate }}</th>
 
-                            <th>{{ 'UI.Name' | translate }}</th>
+                            <th>{{ 'Title' | translate }}</th>
 
-                            <th>{{ 'UI.Brand' | translate }}</th>
+                            <th>{{ 'Author' | translate }}</th>
 
-                            <th>{{ 'UI.Warranty' | translate }}</th>
+                            <th>{{ 'Price' | translate }}</th>
 
-                            <th>{{ 'UI.Price' | translate }}</th>
+                            <th>{{ 'Availability' | translate }}</th>
 
-                            <th>{{ 'UI.Edit' | translate }}</th>
-
+                            <th>{{ 'Edit' | translate }}</th>
                         </tr>
 
                     </thead>
 
                     <tbody>
 
-                        <tr *ngFor="let p of form.list; let i = index">
+                        <tr *ngFor="let l of form.list; let i = index">
 
                             <td>
                                 <input type="checkbox"
                                        #checkboxes
-                                       [id]="p.id"
+                                       [id]="l.id"
                                        [value]="isMasterSel"
                                        (change)="checklistUpdate()">
                             </td>
 
-                            <td>{{ (form.pageNo * 25) + i + 1 }}</td>
+                            <td>{{ (form.pageNo * 5) + i + 1 }}</td>
 
-                            <td>{{ p.name }}</td>
+                            <td>{{ l.title }}</td>
 
-                            <td>{{ p.brand }}</td>
+                            <td>{{ l.author }}</td>
 
-                            <td>{{ p.warranty }}</td>
+                            <td>{{ l.price }}</td>
 
-                            <td>{{ p.price }}</td>
-
+                            <!-- Availability -->
                             <td>
 
-                                <button class="btn btn-warning btn-sm"
-                                        (click)="forward('/product/' + p.id)">
-                                    {{ 'UI.Edit' | translate }}
-                                </button>
+                                <span class="badge bg-success"
+                                      *ngIf="l.availabilty">
+                                    {{ 'Available' | translate }}
+                                </span>
 
+                                <span class="badge bg-danger"
+                                      *ngIf="!l.availabilty">
+                                    {{ 'Not_Available' | translate }}
+                                </span>
+
+                            </td>
+
+                            <!-- Edit -->
+                            <td>
+                                <button class="btn btn-warning btn-sm"
+                                        (click)="forward('/library/' + l.id)">
+                                    <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>
+                                    {{ 'Edit' | translate }}
+                                </button>
                             </td>
 
                         </tr>
@@ -147,52 +152,40 @@
 
                 <!-- Previous -->
                 <div class="col-6 col-lg-3">
-
                     <button class="btn btn-outline-secondary w-100"
                             (click)="previous()"
                             [disabled]="form.pageNo == 0">
-
-                        {{ 'UI.Previous' | translate }}
-
+                        <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
+                        {{ 'Previous' | translate }}
                     </button>
-
                 </div>
 
                 <!-- New -->
                 <div class="col-6 col-lg-3">
-
                     <button class="btn btn-success w-100"
-                            (click)="forward('/product')">
-
-                        {{ 'UI.New' | translate }}
-
+                            (click)="forward('/library')">
+                        <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
+                        {{ 'New' | translate }}
                     </button>
-
                 </div>
 
                 <!-- Delete -->
                 <div class="col-6 col-lg-3">
-
                     <button class="btn btn-danger w-100"
                             (click)="deleteMany()">
-
-                        {{ 'UI.Delete' | translate }}
-
+                        <i class="bi bi-trash-fill me-1" aria-hidden="true"></i>
+                        {{ 'Delete' | translate }}
                     </button>
-
                 </div>
 
                 <!-- Next -->
                 <div class="col-6 col-lg-3">
-
                     <button class="btn btn-outline-primary w-100"
                             (click)="next()"
                             [disabled]="form.nextListSize == 0">
-
-                        {{ 'UI.Next' | translate }}
-
+                        <i class="bi bi-arrow-right me-1" aria-hidden="true"></i>
+                        {{ 'Next' | translate }}
                     </button>
-
                 </div>
 
             </div>
@@ -204,9 +197,8 @@
 
             <button class="btn btn-secondary"
                     (click)="reset()">
-
-                {{ 'UI.Back' | translate }}
-
+                <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
+                {{ 'Back' | translate }}
             </button>
 
         </div>

@@ -10,7 +10,7 @@
 
                 <!-- Header -->
                 <div class="card-header bg-primary text-white text-center py-3">
-                    <h3 class="mb-0">{{ 'UI.My_Profile' | translate }}</h3>
+                    <h3 class="mb-0"><i class="bi bi-person-circle me-1" aria-hidden="true"></i> {{ 'UI.My_Profile' | translate }}</h3>
                     <small>{{ 'UI.Update_Your_Personal_Details' | translate }}</small>
                 </div>
 
@@ -30,7 +30,7 @@
 
                             <!-- First Name -->
                             <div class="col-md-6 mb-3">
-                                <label class="form-label fw-bold">{{ 'UI.First_Name' | translate }}</label>
+                                <label class="form-label fw-bold"><i class="bi bi-person-fill me-1" aria-hidden="true"></i> {{ 'UI.First_Name' | translate }}</label>
                                 <input type="text"
                                        class="form-control"
                                        name="firstName"
@@ -40,7 +40,7 @@
 
                             <!-- Last Name -->
                             <div class="col-md-6 mb-3">
-                                <label class="form-label fw-bold">{{ 'UI.Last_Name' | translate }}</label>
+                                <label class="form-label fw-bold"><i class="bi bi-person-fill me-1" aria-hidden="true"></i> {{ 'UI.Last_Name' | translate }}</label>
                                 <input type="text"
                                        class="form-control"
                                        name="lastName"
@@ -50,7 +50,7 @@
 
                             <!-- Login ID -->
                             <div class="col-md-6 mb-3">
-                                <label class="form-label fw-bold">{{ 'UI.Login_ID' | translate }}</label>
+                                <label class="form-label fw-bold"><i class="bi bi-envelope-fill me-1" aria-hidden="true"></i> {{ 'UI.Login_ID' | translate }}</label>
                                 <input type="text"
                                        class="form-control"
                                        name="loginId"
@@ -60,7 +60,7 @@
 
                             <!-- Date of Birth -->
                             <div class="col-md-6 mb-3">
-                                <label class="form-label fw-bold">{{ 'UI.Date_of_Birth' | translate }}</label>
+                                <label class="form-label fw-bold"><i class="bi bi-calendar-date me-1" aria-hidden="true"></i> {{ 'UI.Date_of_Birth' | translate }}</label>
                                 <input type="date"
                                        class="form-control"
                                        name="dob"
@@ -69,7 +69,7 @@
 
                             <!-- Phone -->
                             <div class="col-md-6 mb-3">
-                                <label class="form-label fw-bold">{{ 'UI.Phone' | translate }}</label>
+                                <label class="form-label fw-bold"><i class="bi bi-telephone-fill me-1" aria-hidden="true"></i> {{ 'UI.Phone' | translate }}</label>
                                 <input type="text"
                                        class="form-control"
                                        name="phone"
@@ -78,7 +78,7 @@
 
                             <!-- Alternate Mobile -->
                             <div class="col-md-6 mb-3">
-                                <label class="form-label fw-bold">{{ 'UI.Alternate_Mobile' | translate }}</label>
+                                <label class="form-label fw-bold"><i class="bi bi-telephone-fill me-1" aria-hidden="true"></i> {{ 'UI.Alternate_Mobile' | translate }}</label>
                                 <input type="text"
                                        class="form-control"
                                        name="alternateMobile"
@@ -87,7 +87,7 @@
 
                             <!-- Gender -->
                             <div class="col-md-6 mb-3">
-                                <label class="form-label fw-bold">{{ 'UI.Gender' | translate }}</label>
+                                <label class="form-label fw-bold"><i class="bi bi-gender-ambiguous me-1" aria-hidden="true"></i> {{ 'UI.Gender' | translate }}</label>
                                 <select class="form-select"
                                         name="gender"
                                         [(ngModel)]="form.data.gender">
@@ -114,6 +114,7 @@
                             <button type="button"
                                     class="btn btn-secondary px-4"
                                     (click)="display()">
+                                <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>
                                 {{ 'UI.Reset' | translate }}
                             </button>
 

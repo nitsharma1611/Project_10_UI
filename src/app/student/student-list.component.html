@@ -50,12 +50,14 @@
 
         <button class="btn btn-primary" 
                 (click)="search()">
+          <i class="bi bi-search me-1" aria-hidden="true"></i>
           {{ 'UI.Search' | translate }}
         </button>
 
 
         <button class="btn btn-secondary"
                 (click)="reset()">
+          <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>
           {{ 'UI.Reset' | translate }}
         </button>
 
@@ -193,6 +195,8 @@
             <a class="btn btn-sm btn-warning"
                (click)="forward('/student/' + m.id)">
 
+              <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>
+
               {{ 'UI.Edit' | translate }}
 
             </a>
@@ -222,6 +226,8 @@
                 (click)="previous()"
                 [disabled]="form.pageNo == 0">
 
+          <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
+
           {{ 'UI.Previous' | translate }}
 
         </button>
@@ -234,6 +240,8 @@
 
         <button class="btn btn-success w-100"
                 (click)="forward('/student')">
+
+          <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
 
           {{ 'UI.New' | translate }}
 
@@ -248,6 +256,8 @@
         <button class="btn btn-danger w-100"
                 (click)="deleteMany()">
 
+          <i class="bi bi-trash-fill me-1" aria-hidden="true"></i>
+
           {{ 'UI.Delete' | translate }}
 
         </button>
@@ -261,6 +271,8 @@
         <button class="btn btn-outline-primary w-100"
                 (click)="next()"
                 [disabled]="form.nextListSize == 0">
+
+          <i class="bi bi-arrow-right me-1" aria-hidden="true"></i>
 
           {{ 'UI.Next' | translate }}
 
@@ -286,6 +298,8 @@
 
     <button class="btn btn-secondary"
             (click)="reset()">
+
+      <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
 
       {{ 'UI.Back' | translate }}
 
