@@ -438,6 +438,62 @@
 
       </div>
 
+ <!-- ================= DAILY MODULES ONE ================= -->
+
+      <div class="dropdown" *ngIf="hasRole('Admin')">
+
+        <button class="btn btn-outline-light btn-sm dropdown-toggle" data-bs-toggle="dropdown">
+          <i class="bi bi-grid-fill me-1" aria-hidden="true"></i>
+          {{ 'Daily Modules One' | translate }}
+        </button>
+
+        <ul class="dropdown-menu dropdown-menu-dark shadow border-0 rounded-3">
+
+
+
+          <ng-container *ngIf="hasRole('Admin')">
+
+            <li>
+              <h6 class="dropdown-header text-uppercase text-info small">
+               
+                {{ 'Vehicle' | translate }}
+              </h6>
+            </li>
+
+            <li>
+              <a class="dropdown-item" [routerLink]="['/vehicle']">
+                <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
+                {{ 'AddVehicle' | translate }}
+              </a>
+            </li>
+
+            <li>
+              <a class="dropdown-item" [routerLink]="['/vehicleList']">
+                <i class="bi bi-truck me-1" aria-hidden="true"></i>
+                {{ 'VehicleList' | translate }}
+              </a>
+            </li>
+
+          
+
+          </ng-container>
+        </ul>
+
+      </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
       <!-- ============ HOME + LANGUAGE + PROFILE ============ -->
 
       <div class="d-flex align-items-center ms-auto gap-3 flex-wrap">
