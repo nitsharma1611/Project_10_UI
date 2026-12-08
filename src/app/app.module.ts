@@ -53,6 +53,8 @@ import { ProductComponent } from './product/product.component';
 import { ProductListComponent } from './product/product-list.component';
 import { HospitalComponent } from './hospital/hospital.component';
 import { HospitalListComponent } from './hospital/hospital-list.component';
+import { VehicleComponent } from './vehicle/vehicle.component';
+import { VehicleListComponent } from './vehicle/vehicle-list.component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
@@ -111,7 +113,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     ProductComponent,
     ProductListComponent,
     HospitalComponent,
-    HospitalListComponent
+    HospitalListComponent,
+    VehicleComponent,
+    VehicleListComponent
   ],
   imports: [
      BrowserModule,             // Browser support
