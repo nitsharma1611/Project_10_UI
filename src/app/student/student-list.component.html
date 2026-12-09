@@ -5,9 +5,48 @@
 
 <div class="container py-4 list-content">
 
-  <!-- Title -->
-  <div class="text-center mb-4">
-    <h1 class="fw-bold text-primary">{{ 'UI.Student_List' | translate }}</h1>
+  <!-- Heading with Jasper Report Buttons -->
+  <div class="d-flex flex-wrap justify-content-between
+              align-items-center gap-2 mb-4 px-4 py-3
+              rounded-3 shadow-sm"
+       style="background: linear-gradient(135deg, #0d2137 0%, #1565c0 100%);">
+
+      <!-- Heading -->
+      <h4 class="mb-0 fw-bold text-white">
+
+          <i class="bi bi-mortarboard me-2"></i>
+
+          {{ 'UI.Student_List' | translate }}
+
+      </h4>
+
+      <!-- Jasper Report Buttons -->
+      <div class="d-flex gap-2">
+
+          <!-- Print PDF -->
+          <button type="button"
+                  class="btn btn-warning btn-sm fw-semibold"
+                  (click)="downloadReport('Student', 'pdf')">
+
+              <i class="bi bi-file-earmark-pdf me-1"></i>
+
+              {{ 'Print PDF' | translate }}
+
+          </button>
+
+          <!-- Print DOCX -->
+          <button type="button"
+                  class="btn btn-info btn-sm fw-semibold"
+                  (click)="downloadReport('Student', 'docx')">
+
+              <i class="bi bi-file-earmark-word me-1"></i>
+
+              {{ 'Print DOCX' | translate }}
+
+          </button>
+
+      </div>
+
   </div>
 
 
@@ -31,9 +70,9 @@
 
 
     <!-- Search Box -->
-    <div class="row mb-3 justify-content-center">
+    <div class="row justify-content-center align-items-center g-2 mb-4">
 
-      <div class="col-md-8 col-sm-12 d-flex gap-2">
+            <div class="col-lg-4 col-md-6">
 
 
         <input type="text"
@@ -41,28 +80,40 @@
                [(ngModel)]="form.searchParams.firstName"
                placeholder="{{ 'UI.Enter_Student_Name' | translate }}">
 
-
+</div>
+<div class="col-lg-3 col-md-5">
         <input type="text"
                class="form-control"
                [(ngModel)]="form.searchParams.collegeName"
                placeholder="{{ 'UI.Enter_College_Name' | translate }}">
+</div>
 
+  <div class="col-auto">
 
-        <button class="btn btn-primary" 
-                (click)="search()">
-          <i class="bi bi-search me-1" aria-hidden="true"></i>
-          {{ 'UI.Search' | translate }}
-        </button>
+                    <button class="btn btn-primary" (click)="search()">
 
+                        <i class="bi bi-search me-1"
+                           aria-hidden="true"></i>
 
-        <button class="btn btn-secondary"
-                (click)="reset()">
-          <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>
-          {{ 'UI.Reset' | translate }}
-        </button>
+                        {{ 'Search' | translate }}
 
+                    </button>
 
-      </div>
+                </div>
+
+                <!-- Reset Button -->
+                <div class="col-auto">
+
+                    <button class="btn btn-secondary" (click)="reset()">
+
+                        <i class="bi bi-arrow-clockwise me-1"
+                           aria-hidden="true"></i>
+
+                        {{ 'Reset' | translate }}
+
+                    </button>
+
+                </div>
 
     </div>
 

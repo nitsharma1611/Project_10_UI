@@ -4,16 +4,47 @@
 
     <div class="container py-4 list-content">
 
-        <!-- Heading -->
-        <div class="text-center mb-4">
+        <!-- Heading with Jasper Report Buttons -->
+        <div class="d-flex flex-wrap justify-content-between
+                    align-items-center gap-2 mb-4 px-4 py-3
+                    rounded-3 shadow-sm"
+             style="background: linear-gradient(135deg, #0d2137 0%, #1565c0 100%);">
 
-            <h1 class="fw-bold text-primary">
+            <!-- Heading -->
+            <h4 class="mb-0 fw-bold text-white">
 
                 <i class="bi bi-car-front-fill me-2"></i>
 
                 {{ 'Vehicle List' | translate }}
 
-            </h1>
+            </h4>
+
+            <!-- Jasper Report Buttons -->
+            <div class="d-flex gap-2">
+
+                <!-- Print PDF -->
+                <button type="button"
+                        class="btn btn-warning btn-sm fw-semibold"
+                        (click)="downloadReport('Vehicle', 'pdf')">
+
+                    <i class="bi bi-file-earmark-pdf me-1"></i>
+
+                    {{ 'Print PDF' | translate }}
+
+                </button>
+
+                <!-- Print DOCX -->
+                <button type="button"
+                        class="btn btn-info btn-sm fw-semibold"
+                        (click)="downloadReport('Vehicle', 'docx')">
+
+                    <i class="bi bi-file-earmark-word me-1"></i>
+
+                    {{ 'Print DOCX' | translate }}
+
+                </button>
+
+            </div>
 
         </div>
 
