@@ -8,6 +8,7 @@ export class EndpointServiceService {
   constructor() { }
 
   public SERVER_URL = "http://localhost:8080";
+  public JASPER = this.SERVER_URL + "/jasper";
   public USER = this.SERVER_URL + "/User";
   public ROLE = this.SERVER_URL + "/Role";
   public COLLEGE = this.SERVER_URL + "/College";

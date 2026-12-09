@@ -64,4 +64,23 @@ export class BaseListCtl extends BaseCtl {
         }
         this.isMasterSel = false;
     }
+    downloadReport(
+    moduleName: string,
+    format: 'pdf' | 'docx'
+) {
+
+    const endpoint =
+        this.serviceLocator.endpoints.JASPER
+        + "/report/"
+        + moduleName
+        + "/"
+        + format;
+
+    const fileName = moduleName + "." + format;
+
+    this.serviceLocator.httpService.downloadReport(
+        endpoint,
+        fileName
+    );
+}
 }

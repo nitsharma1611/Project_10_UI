@@ -36,5 +36,39 @@ export class HttpServiceService {
       });
     }
   }
+downloadReport(endpoint: string, fileName: string) {
 
+    return this.httpClient.get(endpoint, {
+        responseType: 'blob'
+    }).subscribe({
+
+        next: (response: Blob) => {
+
+            const fileURL = URL.createObjectURL(response);
+
+            const link = document.createElement('a');
+
+            link.href = fileURL;
+            link.download = fileName;
+
+            document.body.appendChild(link);
+
+            link.click();
+            link.remove();
+
+            setTimeout(() => {
+                URL.revokeObjectURL(fileURL);
+            }, 1000);
+        },
+
+        error: (error) => {
+
+            this.handleError(error);
+
+            if (error.status !== 401) {
+                alert("Unable to download report");
+            }
+        }
+    });
+}
 }
