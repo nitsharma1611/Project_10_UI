@@ -540,8 +540,8 @@
                 <div>
 
                   <h6 class="mb-0">
-    {{ form.data.fname + ' ' + form.data.lname }}
-</h6>
+                    {{form.data.fname+' '+form.data.lname}}
+                  </h6>
 
                   <small class="text-secondary">
                     {{ ('Values.' + form.data.role) | translate }}
@@ -640,9 +640,6 @@
     <!-- RIGHT SIDE MENU -->
 
     <div class="d-flex align-items-center ms-auto gap-2 flex-wrap">
-
-
-
 
       <!-- LANGUAGE SELECTION -->
 <a [routerLink]="['/dashboard']" class="btn btn-outline-warning btn-sm">
