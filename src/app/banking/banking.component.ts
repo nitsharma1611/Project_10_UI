@@ -5,9 +5,10 @@ import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-banking',
-  templateUrl: './banking.component.html'
+  templateUrl: './banking.component.html',
+  styles: [
+  ]
 })
-
 export class BankingComponent extends BaseCtl {
 
 
@@ -15,4 +16,5 @@ export class BankingComponent extends BaseCtl {
   constructor(public locator: ServiceLocatorService, route: ActivatedRoute) {
     super(locator.endpoints.BANKING, locator, route);
   }
+
 }
