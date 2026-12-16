@@ -101,19 +101,19 @@
         <div class="card-body">
 
             <!-- Student Details -->
-            <div class="row mb-3">
+          <div class="row mb-3">
 
-                <div class="col-md-6 mb-2">
-                    <strong>{{ 'UI.Roll_No' | translate }}</strong>
-                    {{form.list.rollNo}}
-                </div>
+    <div class="col-6 text-start">
+        <strong>{{ 'UI.Name' | translate }} :</strong>
+        {{form.list.name}}
+    </div>
 
-                <div class="col-md-6 text-md-end">
-                    <strong>{{ 'UI.Name' | translate }}</strong>
-                    {{form.list.name}}
-                </div>
+    <div class="col-6 text-end">
+        <strong>{{ 'UI.Roll_No' | translate }} :</strong>
+        {{form.list.rollNo}}
+    </div>
 
-            </div>
+</div>
 
             <!-- Table -->
             <div class="table-responsive">
@@ -203,7 +203,7 @@
 
                             <h4 class="text-primary">
 
-                                {{form.list.physics+form.list.chemistry+form.list.maths}}
+                                {{form.list.physics+form.list.chemistry+form.list.maths}}/300
 
                             </h4>
 
