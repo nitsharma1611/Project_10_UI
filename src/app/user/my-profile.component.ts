@@ -97,7 +97,7 @@ super.ngOnInit();
         if (res.success) {
 
           _self.form.message = res.result.message;
-          _self.form.data.id = res.result.data;
+        
           _self.display();
 
         } else {

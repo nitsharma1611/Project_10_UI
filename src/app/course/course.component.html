@@ -1,194 +1,181 @@
 <div class="form-page">
-<app-navbar></app-navbar>
-<main class="form-content">
-<div class="container py-5">
+    <app-navbar></app-navbar>
+    <main class="form-content">
+        <div class="container py-5">
 
-    <div class="row justify-content-center">
+            <div class="row justify-content-center">
 
-        <div class="col-lg-8 col-md-10 col-sm-11">
+                <div class="col-lg-8 col-md-10 col-sm-11">
 
-            <div class="card shadow-lg border-0 rounded-4">
+                    <div class="card shadow-lg border-0 rounded-4">
 
-                <!-- Header -->
-                <div class="card-header text-center text-white py-4"
-                    style="background:linear-gradient(90deg,#2952CC,#1DA1F2);">
+                        <!-- Header -->
+                        <div class="card-header text-center text-white py-4"
+                            style="background:linear-gradient(90deg,#2952CC,#1DA1F2);">
 
-                    <h2 class="fw-bold mb-1">
-                        <i class="bi bi-journal-bookmark-fill"></i>
+                            <h2 class="fw-bold mb-1">
+                                <i class="bi bi-journal-bookmark-fill"> </i>
 
-                        <span *ngIf="!form.data.id">{{ 'UI.Add_Course' | translate }}</span>
-                        <span *ngIf="form.data.id>0">{{ 'UI.Update_Course' | translate }}</span>
+                                <span *ngIf="!form.data.id">{{ 'Add Course' | translate }}</span>
+                                <span *ngIf="form.data.id>0">{{ 'Update Course' | translate }}</span>
 
-                    </h2>
+                            </h2>
 
-                    <small>{{ 'UI.Enter_course_details' | translate }}</small>
-
-                </div>
-
-                <!-- Body -->
-                <div class="card-body p-4">
-
-                  <!-- Message -->
-<div *ngIf="!form.error && form.message"
-     class="alert alert-success alert-dismissible fade show position-relative">
-
-    {{ (form.message || '') | translate }}
-
-    <button type="button"
-            class="close"
-            (click)="form.message = ''"
-            style="position:absolute; right:15px; top:8px; border:none; background:transparent; font-size:24px;">
-        &times;
-    </button>
-
-</div>
-
-<div *ngIf="form.error && form.message"
-     class="alert alert-danger alert-dismissible fade show position-relative">
-
-    {{ (form.message || '') | translate }}
-
-    <button type="button"
-            class="close"
-            (click)="form.message = ''"
-            style="position:absolute; right:15px; top:8px; border:none; background:transparent; font-size:24px;">
-        &times;
-    </button>
-
-</div>
-
-                    <div class="row">
-
-                        <!-- Course Name -->
-                        <div class="col-md-6 mb-3">
-
-                            <label class="form-label fw-semibold"><i class="bi bi-tag-fill me-1" aria-hidden="true"></i> 
-                                {{ 'UI.Name' | translate }} <span class="text-danger">*</span>
-                            </label>
-
-                            <input
-                                type="text"
-                                class="form-control"
-                                name="name"
-                                [(ngModel)]="form.data.name"
-                                placeholder="{{ 'UI.Enter_Course_Name' | translate }}">
-
-                            <small class="text-danger">
-                                {{ (form.inputerror.name || '') | translate }}
-                            </small>
+                            <small>{{ 'UI.Enter_course_details' | translate }}</small>
 
                         </div>
 
-                        <!-- Duration -->
-                        <div class="col-md-6 mb-3">
+                        <!-- Body -->
+                        <div class="card-body p-4">
 
-                            <label class="form-label fw-semibold"><i class="bi bi-clock me-1" aria-hidden="true"></i> 
-                                {{ 'UI.Duration' | translate }} <span class="text-danger">*</span>
-                            </label>
+                            <!-- Message -->
+                            <div *ngIf="!form.error && form.message"
+                                class="alert alert-success alert-dismissible fade show position-relative">
 
-                            <select
-                                class="form-select"
-                                name="duration"
-                                [(ngModel)]="form.data.duration">
+                                {{ (form.message || '') | translate }}
 
-                                <option value="undefined">
-                                    {{ 'UI.Select' | translate }}
-                                </option>
+                                <button type="button" class="close" (click)="form.message = ''"
+                                    style="position:absolute; right:15px; top:8px; border:none; background:transparent; font-size:24px;">
+                                    &times;
+                                </button>
 
-                                <option [value]="1">{{ 'UI.1_Year' | translate }}</option>
-                                <option [value]="2">{{ 'UI.2_Year' | translate }}</option>
-                                <option [value]="3">{{ 'UI.3_Year' | translate }}</option>
-                                <option [value]="4">{{ 'UI.4_Year' | translate }}</option>
-                                <option [value]="5">{{ 'UI.5_Year' | translate }}</option>
+                            </div>
 
-                            </select>
+                            <div *ngIf="form.error && form.message"
+                                class="alert alert-danger alert-dismissible fade show position-relative">
 
-                            <small class="text-danger">
-                                {{ (form.inputerror.duration || '') | translate }}
-                            </small>
+                                {{ (form.message || '') | translate }}
 
-                        </div>
+                                <button type="button" class="close" (click)="form.message = ''"
+                                    style="position:absolute; right:15px; top:8px; border:none; background:transparent; font-size:24px;">
+                                    &times;
+                                </button>
 
-                        <!-- Description -->
-                        <div class="col-12 mb-3">
+                            </div>
 
-                            <label class="form-label fw-semibold"><i class="bi bi-card-text me-1" aria-hidden="true"></i> 
-                                {{ 'UI.Description' | translate }} <span class="text-danger">*</span>
-                            </label>
+                            <div class="row">
 
-                            <textarea
-                                class="form-control"
-                                rows="4"
-                                name="description"
-                                [(ngModel)]="form.data.description"
-                                placeholder="{{ 'UI.Enter_Short_Description' | translate }}">
+                                <!-- Course Name -->
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label fw-semibold"><i class="bi bi-tag-fill me-1"
+                                            aria-hidden="true"></i>
+                                        {{ 'UI.Name' | translate }} <span class="text-danger">*</span>
+                                    </label>
+
+                                    <input type="text" class="form-control" name="name" [(ngModel)]="form.data.name"
+                                        placeholder="{{ 'UI.Enter_Course_Name' | translate }}">
+
+                                    <small class="text-danger">
+                                        {{ (form.inputerror.name || '') | translate }}
+                                    </small>
+
+                                </div>
+
+                                <!-- Duration -->
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label fw-semibold"><i class="bi bi-clock me-1"
+                                            aria-hidden="true"></i>
+                                        {{ 'UI.Duration' | translate }} <span class="text-danger">*</span>
+                                    </label>
+
+                                    <select class="form-select" name="duration" [(ngModel)]="form.data.duration">
+
+                                        <option value="undefined">
+                                            {{ 'UI.Select' | translate }}
+                                        </option>
+
+                                        <option [value]="1">{{ 'UI.1_Year' | translate }}</option>
+                                        <option [value]="2">{{ 'UI.2_Year' | translate }}</option>
+                                        <option [value]="3">{{ 'UI.3_Year' | translate }}</option>
+                                        <option [value]="4">{{ 'UI.4_Year' | translate }}</option>
+                                        <option [value]="5">{{ 'UI.5_Year' | translate }}</option>
+
+                                    </select>
+
+                                    <small class="text-danger">
+                                        {{ (form.inputerror.duration || '') | translate }}
+                                    </small>
+
+                                </div>
+
+                                <!-- Description -->
+                                <div class="col-12 mb-3">
+
+                                    <label class="form-label fw-semibold"><i class="bi bi-card-text me-1"
+                                            aria-hidden="true"></i>
+                                        {{ 'UI.Description' | translate }} <span class="text-danger">*</span>
+                                    </label>
+
+                                    <textarea class="form-control" rows="4" name="description"
+                                        [(ngModel)]="form.data.description"
+                                        placeholder="{{ 'UI.Enter_Short_Description' | translate }}">
                             </textarea>
 
-                            <small class="text-danger">
-                                {{ (form.inputerror.description || '') | translate }}
-                            </small>
+                                    <small class="text-danger">
+                                        {{ (form.inputerror.description || '') | translate }}
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                            <hr>
+
+                            <!-- Buttons -->
+
+                            <div class="row">
+
+                                <!-- ADD MODE -->
+                                <ng-container *ngIf="!form.data.id">
+
+                                    <div class="col-6">
+                                        <button class="btn btn-primary w-100 rounded-3" (click)="submit()">
+                                            <i class="bi bi-save me-1" aria-hidden="true"></i>
+                                            {{ 'UI.Save' | translate }}
+                                        </button>
+                                    </div>
+
+                                    <div class="col-6">
+                                        <button class="btn btn-outline-secondary w-100 rounded-3" (click)="reset()">
+                                            <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>
+                                            {{ 'UI.Reset' | translate }}
+                                        </button>
+                                    </div>
+
+                                </ng-container>
+
+                                <!-- EDIT MODE -->
+                                <ng-container *ngIf="form.data.id">
+
+                                    <div class="col-6">
+                                        <button class="btn btn-success w-100 rounded-3" (click)="submit()">
+                                            <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>
+                                            {{ 'UI.Update' | translate }}
+                                        </button>
+                                    </div>
+
+                                    <div class="col-6">
+                                        <button type="button" (click)="forward('/courseList')"
+                                            class="btn btn-outline-secondary  w-100 rounded-3">
+                                            <i class="bi bi-list-ul me-1"></i>
+                                            {{ 'UI.List' | translate }}
+                                        </button>
+                                    </div>
+
+                                </ng-container>
+                            </div>
 
                         </div>
 
                     </div>
 
-                    <hr>
+                </div>
 
-                    <!-- Buttons -->
-
-<div class="row">
-
-  <!-- ADD MODE -->
-  <ng-container *ngIf="!form.data.id">
-
-    <div class="col-6">
-      <button class="btn btn-primary w-100 rounded-3"
-              (click)="submit()">
-        <i class="bi bi-save me-1" aria-hidden="true"></i>
-        {{ 'UI.Save' | translate }}
-      </button>
-    </div>
-
-    <div class="col-6">
-      <button class="btn btn-outline-secondary w-100 rounded-3"
-              (click)="reset()">
-        <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>
-        {{ 'UI.Reset' | translate }}
-      </button>
-    </div>
-
-  </ng-container>
-
-  <!-- EDIT MODE -->
-  <ng-container *ngIf="form.data.id">
-
-    <div class="col-6">
-      <button class="btn btn-success w-100 rounded-3"
-              (click)="submit()">
-        <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>
-        {{ 'UI.Update' | translate }}
-      </button>
-    </div>
-
-    <div class="col-6">
-        <button type="button" (click)="forward('/courseList')" class="btn btn-outline-secondary  w-100 rounded-3">
-                    <i class="bi bi-list-ul me-1"></i>
-                    {{ 'UI.List' | translate }}
-                </button>
-    </div>
-
-  </ng-container>
-</div>
-                       
             </div>
 
         </div>
-
-    </div>
-
-</div>
-
-</div>
-</main>
-<app-footer></app-footer>
+    </main>
+    <app-footer></app-footer>
 </div>
