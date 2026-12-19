@@ -42,23 +42,62 @@
                         </button>
 
                     </div>
-                    <div class="d-flex align-items-center justify-content-center gap-4 mb-4">
+                     <ng-container *ngIf="form.data.id > 0">
 
-                        <!-- Profile Image Left -->
-                        <img *ngIf="form.data.imageId" [src]="'http://localhost:8080/User/profilePic/' + form.data.id"
-                            (error)="setDefaultImage($event)" class="img-thumbnail rounded-circle" width="120"
-                            height="120" style="width: 1.5cm; height: 1.5cm; object-fit: cover;" alt="Profile Photo">
+                                <div class="row align-items-center mb-4">
 
-                        <!-- Choose File Right -->
-                        <div>
-                            <label class="form-label fw-semibold"><i class="bi bi-image me-1" aria-hidden="true"></i> 
-                                {{ 'UI.Change_Profile_Photo' | translate }}
-                            </label>
+                                    <!-- Left Side : Profile Image -->
+                                    <div class="col-md-6 text-center">
 
-                            <input type="file" class="form-control" accept="image/*" style="max-width:300px;">
-                        </div>
+                                        
 
-                    </div>
+                                        <div class="mb-3">
+
+    <!-- Selected Image -->
+    <img *ngIf="imagePreview"
+         [src]="imagePreview"
+         class="img-thumbnail rounded-circle shadow"
+         width="120"
+         height="120"
+         style="object-fit: cover;"
+         alt="Selected Image">
+
+    <!-- Existing Profile Image -->
+    <img *ngIf="!imagePreview && form.data.id > 0"
+         [src]="'http://localhost:8080/User/profilePic/' + form.data.id"
+         (error)="setDefaultImage($event)"
+         class="img-thumbnail rounded-circle shadow"
+         width="120"
+         height="120"
+         style="object-fit: cover;"
+         alt="{{ 'Profile_Image' | translate }}">
+
+</div>
+
+                                    </div>
+
+                                    <!-- Right Side : Upload Image -->
+                                    <div class="col-md-6 mt-3 mt-md-0">
+
+                                        <label class="form-label fw-semibold"><i class="bi bi-image me-1" aria-hidden="true"></i> 
+                                            {{ 'UI.Upload_Profile_Image' | translate }}
+                                        </label>
+
+                                        <input type="file"
+                                               #fileInput
+                                               class="form-control"
+                                               accept="image/*"
+                                               (change)="onFileSelect(fileInput.files)">
+
+                                        
+
+                                    </div>
+
+                                </div>
+
+                                <hr class="mb-4">
+
+                            </ng-container>
                     <div class="row">
 
                         <!-- First Name -->
