@@ -14,7 +14,7 @@
 
             <i class="bi bi-person-gear me-2"></i>
 
-            {{ 'UI.Role_List' | translate }}
+            {{ 'Role List' | translate }}
 
         </h4>
 
@@ -64,11 +64,11 @@
         <div class="col-lg-3 col-md-5">
             <select class="form-select"
                     [(ngModel)]="form.searchParams.id">
-                <option value="undefined">{{ 'UI.Select_Role' | translate }}</option>
+                <option value="undefined">{{ 'Select Role' | translate }}</option>
 
                 <option *ngFor="let obj of form.preload.roleList"
                         [value]="obj.key">
-                    {{obj.value}}
+                    {{obj.value | translate}}
                 </option>
             </select>
         </div>
@@ -77,7 +77,7 @@
             <button class="btn btn-primary"
                     (click)="search()">
                 <i class="bi bi-search me-1" aria-hidden="true"></i>
-                {{ 'UI.Search' | translate }}
+                {{ 'Search' | translate }}
             </button>
         </div>
 
@@ -85,7 +85,7 @@
             <button class="btn btn-secondary"
                     (click)="reset()">
                 <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>
-                {{ 'UI.Reset' | translate }}
+                {{ 'Reset' | translate }}
             </button>
         </div>
 
@@ -106,10 +106,10 @@
                                (change)="checkUncheckAll($event)">
                     </th>
 
-                    <th>{{ 'UI.S_No' | translate }}</th>
-                    <th>{{ 'UI.Name' | translate }}</th>
-                    <th>{{ 'UI.Description' | translate }}</th>
-                    <th>{{ 'UI.Edit' | translate }}</th>
+                    <th>#</th>
+                    <th>{{ 'Name' | translate }}</th>
+                    <th>{{ 'Description' | translate }}</th>
+                    <th>{{ 'Edit' | translate }}</th>
 
                 </tr>
             </thead>
@@ -134,7 +134,7 @@
                         <button class="btn btn-warning btn-sm"
                                 (click)="forward('/role/' + m.id)">
                             <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>
-                            {{ 'UI.Edit' | translate }}
+                            {{ 'Edit' | translate }}
                         </button>
                     </td>
 
@@ -155,7 +155,7 @@
                     (click)="previous()"
                     [disabled]="form.pageNo==0">
                 <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
-                {{ 'UI.Previous' | translate }}
+                {{ 'Previous' | translate }}
             </button>
         </div>
 
@@ -163,7 +163,7 @@
             <button class="btn btn-success w-100"
                     (click)="forward('/role')">
                 <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
-                {{ 'UI.New' | translate }}
+                {{ 'New' | translate }}
             </button>
         </div>
 
@@ -171,7 +171,7 @@
             <button class="btn btn-danger w-100"
                     (click)="deleteMany()">
                 <i class="bi bi-trash-fill me-1" aria-hidden="true"></i>
-                {{ 'UI.Delete' | translate }}
+                {{ 'Delete' | translate }}
             </button>
         </div>
 
@@ -180,7 +180,7 @@
                     (click)="next()"
                     [disabled]="form.nextListSize==0">
                 <i class="bi bi-arrow-right me-1" aria-hidden="true"></i>
-                {{ 'UI.Next' | translate }}
+                {{ 'Next' | translate }}
             </button>
         </div>
 
@@ -193,7 +193,7 @@
         <button class="btn btn-secondary"
                 (click)="reset()">
             <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
-            {{ 'UI.Back' | translate }}
+            {{ 'Back' | translate }}
         </button>
 
     </div>

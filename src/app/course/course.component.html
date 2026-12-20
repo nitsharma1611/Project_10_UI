@@ -21,7 +21,7 @@
 
                             </h2>
 
-                            <small>{{ 'UI.Enter_course_details' | translate }}</small>
+                            <small>{{ 'Enter course details' | translate }}</small>
 
                         </div>
 
@@ -60,11 +60,11 @@
 
                                     <label class="form-label fw-semibold"><i class="bi bi-tag-fill me-1"
                                             aria-hidden="true"></i>
-                                        {{ 'UI.Name' | translate }} <span class="text-danger">*</span>
+                                        {{ 'Name' | translate }} <span class="text-danger">*</span>
                                     </label>
 
                                     <input type="text" class="form-control" name="name" [(ngModel)]="form.data.name"
-                                        placeholder="{{ 'UI.Enter_Course_Name' | translate }}">
+                                        placeholder="{{ 'Enter Course Name' | translate }}">
 
                                     <small class="text-danger">
                                         {{ (form.inputerror.name || '') | translate }}
@@ -75,42 +75,44 @@
                                 <!-- Duration -->
                                 <div class="col-md-6 mb-3">
 
-                                    <label class="form-label fw-semibold"><i class="bi bi-clock me-1"
-                                            aria-hidden="true"></i>
-                                        {{ 'UI.Duration' | translate }} <span class="text-danger">*</span>
-                                    </label>
+    <label class="form-label fw-semibold">
+        <i class="bi bi-clock me-1" aria-hidden="true"></i>
+        {{ 'Duration' | translate }}
+        <span class="text-danger">*</span>
+    </label>
 
-                                    <select class="form-select" name="duration" [(ngModel)]="form.data.duration">
+    <select class="form-select"
+            name="duration"
+            [(ngModel)]="form.data.duration">
 
-                                        <option value="undefined">
-                                            {{ 'UI.Select' | translate }}
-                                        </option>
+        <option [ngValue]="undefined">
+            {{ 'Select' | translate }}
+        </option>
 
-                                        <option [value]="1">{{ 'UI.1_Year' | translate }}</option>
-                                        <option [value]="2">{{ 'UI.2_Year' | translate }}</option>
-                                        <option [value]="3">{{ 'UI.3_Year' | translate }}</option>
-                                        <option [value]="4">{{ 'UI.4_Year' | translate }}</option>
-                                        <option [value]="5">{{ 'UI.5_Year' | translate }}</option>
+        <option value="1 Year">{{ '1 Year' | translate }}</option>
+        <option value="2 Years">{{ '2 Year' | translate }}</option>
+        <option value="3 Years">{{ '3 Year' | translate }}</option>
+        <option value="4 Years">{{ '4 Year' | translate }}</option>
+        <option value="5 Years">{{ '5 Year' | translate }}</option>
 
-                                    </select>
+    </select>
 
-                                    <small class="text-danger">
-                                        {{ (form.inputerror.duration || '') | translate }}
-                                    </small>
+    <small class="text-danger">
+        {{ (form.inputerror.duration || '') | translate }}
+    </small>
 
-                                </div>
-
+</div>
                                 <!-- Description -->
                                 <div class="col-12 mb-3">
 
                                     <label class="form-label fw-semibold"><i class="bi bi-card-text me-1"
                                             aria-hidden="true"></i>
-                                        {{ 'UI.Description' | translate }} <span class="text-danger">*</span>
+                                        {{ 'Description' | translate }} <span class="text-danger">*</span>
                                     </label>
 
                                     <textarea class="form-control" rows="4" name="description"
                                         [(ngModel)]="form.data.description"
-                                        placeholder="{{ 'UI.Enter_Short_Description' | translate }}">
+                                        placeholder="{{ 'Enter Short Description' | translate }}">
                             </textarea>
 
                                     <small class="text-danger">
@@ -133,14 +135,14 @@
                                     <div class="col-6">
                                         <button class="btn btn-primary w-100 rounded-3" (click)="submit()">
                                             <i class="bi bi-save me-1" aria-hidden="true"></i>
-                                            {{ 'UI.Save' | translate }}
+                                            {{ 'Save' | translate }}
                                         </button>
                                     </div>
 
                                     <div class="col-6">
                                         <button class="btn btn-outline-secondary w-100 rounded-3" (click)="reset()">
                                             <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>
-                                            {{ 'UI.Reset' | translate }}
+                                            {{ 'Reset' | translate }}
                                         </button>
                                     </div>
 
@@ -152,7 +154,7 @@
                                     <div class="col-6">
                                         <button class="btn btn-success w-100 rounded-3" (click)="submit()">
                                             <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>
-                                            {{ 'UI.Update' | translate }}
+                                            {{ 'Update' | translate }}
                                         </button>
                                     </div>
 
@@ -160,7 +162,7 @@
                                         <button type="button" (click)="forward('/courseList')"
                                             class="btn btn-outline-secondary  w-100 rounded-3">
                                             <i class="bi bi-list-ul me-1"></i>
-                                            {{ 'UI.List' | translate }}
+                                            {{ 'List' | translate }}
                                         </button>
                                     </div>
 

@@ -1,333 +1,312 @@
 <div class="list-page">
-<app-navbar></app-navbar>
+  <app-navbar></app-navbar>
 
 
 
-<div class="container py-4 list-content">
+  <div class="container py-4 list-content">
 
-  <!-- Heading with Jasper Report Buttons -->
-  <div class="d-flex flex-wrap justify-content-between
+    <!-- Heading with Jasper Report Buttons -->
+    <div class="d-flex flex-wrap justify-content-between
               align-items-center gap-2 mb-4 px-4 py-3
-              rounded-3 shadow-sm"
-       style="background: linear-gradient(135deg, #0d2137 0%, #1565c0 100%);">
+              rounded-3 shadow-sm" style="background: linear-gradient(135deg, #0d2137 0%, #1565c0 100%);">
 
       <!-- Heading -->
       <h4 class="mb-0 fw-bold text-white">
 
-          <i class="bi bi-mortarboard me-2"></i>
+        <i class="bi bi-mortarboard me-2"></i>
 
-          {{ 'UI.Student_List' | translate }}
+        {{ 'Student List' | translate }}
 
       </h4>
 
       <!-- Jasper Report Buttons -->
       <div class="d-flex gap-2">
 
-          <!-- Print PDF -->
-          <button type="button"
-                  class="btn btn-warning btn-sm fw-semibold"
-                  (click)="downloadReport('Student', 'pdf')">
+        <!-- Print PDF -->
+        <button type="button" class="btn btn-warning btn-sm fw-semibold" (click)="downloadReport('Student', 'pdf')">
 
-              <i class="bi bi-file-earmark-pdf me-1"></i>
+          <i class="bi bi-file-earmark-pdf me-1"></i>
 
-              {{ 'Print PDF' | translate }}
+          {{ 'Print PDF' | translate }}
 
-          </button>
+        </button>
 
-          <!-- Print DOCX -->
-          <button type="button"
-                  class="btn btn-info btn-sm fw-semibold"
-                  (click)="downloadReport('Student', 'docx')">
+        <!-- Print DOCX -->
+        <button type="button" class="btn btn-info btn-sm fw-semibold" (click)="downloadReport('Student', 'docx')">
 
-              <i class="bi bi-file-earmark-word me-1"></i>
+          <i class="bi bi-file-earmark-word me-1"></i>
 
-              {{ 'Print DOCX' | translate }}
+          {{ 'Print DOCX' | translate }}
 
-          </button>
+        </button>
 
       </div>
 
-  </div>
+    </div>
 
 
-  <!-- Message -->
-  <div class="text-center mb-3">
+    <!-- Message -->
+    <div class="text-center mb-3">
 
-    <h5 class="text-success" *ngIf="!form.error && form.message">
-      {{ (form.message || '') | translate }}
-    </h5>
+      <h5 class="text-success" *ngIf="!form.error && form.message">
+        {{ (form.message || '') | translate }}
+      </h5>
 
-    <h5 class="text-danger" *ngIf="form.error && form.message">
-      {{ (form.message || '') | translate }}
-    </h5>
-
-  </div>
-
-
-
-  <!-- List -->
-  <div *ngIf="form.list.length > 0" >
-
-
-    <!-- Search Box -->
-    <div class="row justify-content-center align-items-center g-2 mb-4">
-
-            <div class="col-lg-4 col-md-6">
-
-
-        <input type="text"
-               class="form-control"
-               [(ngModel)]="form.searchParams.firstName"
-               placeholder="{{ 'UI.Enter_Student_Name' | translate }}">
-
-</div>
-<div class="col-lg-3 col-md-5">
-        <input type="text"
-               class="form-control"
-               [(ngModel)]="form.searchParams.collegeName"
-               placeholder="{{ 'UI.Enter_College_Name' | translate }}">
-</div>
-
-  <div class="col-auto">
-
-                    <button class="btn btn-primary" (click)="search()">
-
-                        <i class="bi bi-search me-1"
-                           aria-hidden="true"></i>
-
-                        {{ 'Search' | translate }}
-
-                    </button>
-
-                </div>
-
-                <!-- Reset Button -->
-                <div class="col-auto">
-
-                    <button class="btn btn-secondary" (click)="reset()">
-
-                        <i class="bi bi-arrow-clockwise me-1"
-                           aria-hidden="true"></i>
-
-                        {{ 'Reset' | translate }}
-
-                    </button>
-
-                </div>
+      <h5 class="text-danger" *ngIf="form.error && form.message">
+        {{ (form.message || '') | translate }}
+      </h5>
 
     </div>
 
 
 
+    <!-- List -->
+    <div *ngIf="form.list.length > 0">
 
-    <!-- Table -->
-<div class="table-responsive">
-    <table class="table table-bordered table-hover text-center align-middle">
 
+      <!-- Search Box -->
+      <div class="row justify-content-center align-items-center g-2 mb-4">
 
-      <thead class="table-primary">
+        <div class="col-lg-4 col-md-6">
 
-        <tr>
 
-          <th>
-            <input type="checkbox"
-                   [(ngModel)]="isMasterSel"
-                   (change)="checkUncheckAll($event)">
-          </th>
+          <input type="text" class="form-control" [(ngModel)]="form.searchParams.firstName"
+            placeholder="{{ 'Enter Student Name' | translate }}">
 
-          <th>{{ 'UI.S_No' | translate }}</th>
+        </div>
+        <div class="col-lg-3 col-md-5">
+          <input type="text" class="form-control" [(ngModel)]="form.searchParams.collegeName"
+            placeholder="{{ 'Enter College Name' | translate }}">
+        </div>
 
-          <th>{{ 'UI.Enroll_No' | translate }}</th>
+        <div class="col-auto">
 
-          <th>{{ 'UI.First_Name' | translate }}</th>
+          <button class="btn btn-primary" (click)="search()">
 
-          <th>{{ 'UI.Last_Name' | translate }}</th>
+            <i class="bi bi-search me-1" aria-hidden="true"></i>
 
-          <th>{{ 'UI.Date_Of_Birth' | translate }}</th>
+            {{ 'Search' | translate }}
 
-          <th>{{ 'UI.Phone' | translate }}</th>
+          </button>
 
-          <th>{{ 'UI.Email' | translate }}</th>
+        </div>
 
-          <th>{{ 'UI.College' | translate }}</th>
+        <!-- Reset Button -->
+        <div class="col-auto">
 
-          <th>{{ 'UI.Edit' | translate }}</th>
+          <button class="btn btn-secondary" (click)="reset()">
 
-        </tr>
+            <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>
 
-      </thead>
+            {{ 'Reset' | translate }}
 
+          </button>
 
-
-      <tbody>
-
-
-        <tr *ngFor="let m of form.list; let i=index">
-
-
-          <td>
-
-            <input type="checkbox"
-                   #checkboxes
-                   (change)="checklistUpdate()"
-                   [id]="m.id"
-                   [value]="isMasterSel">
-
-          </td>
-
-
-
-          <td>
-
-            {{(form.pageNo*5)+i+1}}
-
-          </td>
-
-
-
-          <td>
-
-            {{m.enrolNo}}
-
-          </td>
-
-
-
-          <td>
-
-            {{m.firstName}}
-
-          </td>
-
-
-
-          <td>
-
-            {{m.lastName}}
-
-          </td>
-
-
-
-          <td>
-
-            {{m.dob | date:'dd-MM-yyyy'}}
-
-          </td>
-
-
-
-          <td>
-
-            {{m.phoneNo}}
-
-          </td>
-
-
-
-          <td>
-
-            {{m.email}}
-
-          </td>
-
-
-
-          <td>
-
-            {{m.collegeName}}
-
-          </td>
-
-
-
-          <td>
-
-            <a class="btn btn-sm btn-warning"
-               (click)="forward('/student/' + m.id)">
-
-              <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>
-
-              {{ 'UI.Edit' | translate }}
-
-            </a>
-
-          </td>
-
-
-        </tr>
-
-
-      </tbody>
-
-
-    </table>
-
-</div>
-
-
-    <!-- Pagination -->
-
-    <div class="row mt-3 text-center list-actions">
-
-
-      <div class="col-6 col-md-3 mb-2">
-
-        <button class="btn btn-outline-secondary w-100"
-                (click)="previous()"
-                [disabled]="form.pageNo == 0">
-
-          <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
-
-          {{ 'UI.Previous' | translate }}
-
-        </button>
+        </div>
 
       </div>
 
 
 
-      <div class="col-6 col-md-3 mb-2">
 
-        <button class="btn btn-success w-100"
-                (click)="forward('/student')">
+      <!-- Table -->
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover text-center align-middle">
 
-          <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
 
-          {{ 'UI.New' | translate }}
+          <thead class="table-primary">
 
-        </button>
+            <tr>
+
+              <th>
+                <input type="checkbox" [(ngModel)]="isMasterSel" (change)="checkUncheckAll($event)">
+              </th>
+
+              <th>#</th>
+
+              <th>{{ 'Enroll No' | translate }}</th>
+
+              <th>{{ 'First Name' | translate }}</th>
+
+              <th>{{ 'Last Name' | translate }}</th>
+
+              <th>{{ 'Date of Birth' | translate }}</th>
+
+              <th>{{ 'Phone' | translate }}</th>
+
+              <th>{{ 'Email' | translate }}</th>
+
+              <th>{{ 'College' | translate }}</th>
+
+              <th>{{ 'Edit' | translate }}</th>
+
+            </tr>
+
+          </thead>
+
+
+
+          <tbody>
+
+
+            <tr *ngFor="let m of form.list; let i=index">
+
+
+              <td>
+
+                <input type="checkbox" #checkboxes (change)="checklistUpdate()" [id]="m.id" [value]="isMasterSel">
+
+              </td>
+
+
+
+              <td>
+
+                {{(form.pageNo*5)+i+1}}
+
+              </td>
+
+
+
+              <td>
+
+                {{m.enrolNo}}
+
+              </td>
+
+
+
+              <td>
+
+                {{m.firstName}}
+
+              </td>
+
+
+
+              <td>
+
+                {{m.lastName}}
+
+              </td>
+
+
+
+              <td>
+
+                {{m.dob | date:'dd-MM-yyyy'}}
+
+              </td>
+
+
+
+              <td>
+
+                {{m.phoneNo}}
+
+              </td>
+
+
+
+              <td>
+
+                {{m.email}}
+
+              </td>
+
+
+
+              <td>
+
+                {{m.collegeName}}
+
+              </td>
+
+
+
+              <td>
+
+                <a class="btn btn-sm btn-warning" (click)="forward('/student/' + m.id)">
+
+                  <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>
+
+                  {{ 'Edit' | translate }}
+
+                </a>
+
+              </td>
+
+
+            </tr>
+
+
+          </tbody>
+
+
+        </table>
 
       </div>
 
 
+      <!-- Pagination -->
 
-      <div class="col-6 col-md-3 mb-2">
-
-        <button class="btn btn-danger w-100"
-                (click)="deleteMany()">
-
-          <i class="bi bi-trash-fill me-1" aria-hidden="true"></i>
-
-          {{ 'UI.Delete' | translate }}
-
-        </button>
-
-      </div>
+      <div class="row mt-3 text-center list-actions">
 
 
+        <div class="col-6 col-md-3 mb-2">
 
-      <div class="col-6 col-md-3 mb-2">
+          <button class="btn btn-outline-secondary w-100" (click)="previous()" [disabled]="form.pageNo == 0">
 
-        <button class="btn btn-outline-primary w-100"
-                (click)="next()"
-                [disabled]="form.nextListSize == 0">
+            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
 
-          <i class="bi bi-arrow-right me-1" aria-hidden="true"></i>
+            {{ 'Previous' | translate }}
 
-          {{ 'UI.Next' | translate }}
+          </button>
 
-        </button>
+        </div>
+
+
+
+        <div class="col-6 col-md-3 mb-2">
+
+          <button class="btn btn-success w-100" (click)="forward('/student')">
+
+            <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
+
+            {{ 'New' | translate }}
+
+          </button>
+
+        </div>
+
+
+
+        <div class="col-6 col-md-3 mb-2">
+
+          <button class="btn btn-danger w-100" (click)="deleteMany()">
+
+            <i class="bi bi-trash-fill me-1" aria-hidden="true"></i>
+
+            {{ 'Delete' | translate }}
+
+          </button>
+
+        </div>
+
+
+
+        <div class="col-6 col-md-3 mb-2">
+
+          <button class="btn btn-outline-primary w-100" (click)="next()" [disabled]="form.nextListSize == 0">
+
+            <i class="bi bi-arrow-right me-1" aria-hidden="true"></i>
+
+            {{ 'Next' | translate }}
+
+          </button>
+
+        </div>
+
 
       </div>
 
@@ -335,33 +314,28 @@
     </div>
 
 
+
+
+
+    <!-- Empty State -->
+
+    <div *ngIf="form.list.length == 0" class="text-center mt-4">
+
+
+      <button class="btn btn-secondary" (click)="reset()">
+
+        <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
+
+        {{ 'Back' | translate }}
+
+      </button>
+
+
+    </div>
+
+
   </div>
 
 
-
-
-
-  <!-- Empty State -->
-
-  <div *ngIf="form.list.length == 0" 
-       class="text-center mt-4">
-
-
-    <button class="btn btn-secondary"
-            (click)="reset()">
-
-      <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
-
-      {{ 'UI.Back' | translate }}
-
-    </button>
-
-
-  </div>
-
-
-</div>
-
-
-<app-footer></app-footer>
+  <app-footer></app-footer>
 </div>

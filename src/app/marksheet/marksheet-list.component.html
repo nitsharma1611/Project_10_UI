@@ -15,7 +15,7 @@
 
             <i class="bi bi-file-earmark-text me-2"></i>
 
-            {{ 'UI.Marksheet_List' | translate }}
+            {{ 'Marksheet List' | translate }}
 
         </h4>
 
@@ -83,7 +83,7 @@
         <div class="col-lg-4 col-md-6">
             <input type="text"
                    class="form-control"
-                   placeholder="{{ 'UI.Enter_Student_Name' | translate }}"
+                   placeholder="{{ 'Enter Student Name' | translate }}"
                    [(ngModel)]="form.searchParams.name">
         </div>
 
@@ -91,7 +91,7 @@
             <button class="btn btn-primary"
                     (click)="search()">
                 <i class="bi bi-search me-1" aria-hidden="true"></i>
-                {{ 'UI.Search' | translate }}
+                {{ 'Search' | translate }}
             </button>
         </div>
 
@@ -99,7 +99,7 @@
             <button class="btn btn-secondary"
                     (click)="reset()">
                 <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>
-                {{ 'UI.Reset' | translate }}
+                {{ 'Reset' | translate }}
             </button>
         </div>
 
@@ -120,13 +120,13 @@
                                (change)="checkUncheckAll($event)">
                     </th>
 
-                    <th>{{ 'UI.S_No' | translate }}</th>
-                    <th>{{ 'UI.Roll_No' | translate }}</th>
-                    <th>{{ 'UI.Name' | translate }}</th>
-                    <th>{{ 'UI.Physics' | translate }}</th>
-                    <th>{{ 'UI.Chemistry' | translate }}</th>
-                    <th>{{ 'UI.Maths' | translate }}</th>
-                    <th>{{ 'UI.Edit' | translate }}</th>
+                    <th>#</th>
+                    <th>{{ 'Roll_No' | translate }}</th>
+                    <th>{{ 'Name' | translate }}</th>
+                    <th>{{ 'Physics' | translate }}</th>
+                    <th>{{ 'Chemistry' | translate }}</th>
+                    <th>{{ 'Maths' | translate }}</th>
+                    <th>{{ 'Edit' | translate }}</th>
 
                 </tr>
             </thead>
@@ -154,7 +154,7 @@
                         <button class="btn btn-warning btn-sm"
                                 (click)="forward('/marksheet/' + m.id)">
                             <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>
-                            {{ 'UI.Edit' | translate }}
+                            {{ 'Edit' | translate }}
                         </button>
                     </td>
 
@@ -174,7 +174,7 @@
                     (click)="previous()"
                     [disabled]="form.pageNo==0">
                 <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
-                {{ 'UI.Previous' | translate }}
+                {{ 'Previous' | translate }}
             </button>
         </div>
 
@@ -182,7 +182,7 @@
             <button class="btn btn-success w-100"
                     (click)="forward('/marksheet')">
                 <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
-                {{ 'UI.New' | translate }}
+                {{ 'New' | translate }}
             </button>
         </div>
 
@@ -190,7 +190,7 @@
             <button class="btn btn-danger w-100"
                     (click)="deleteMany()">
                 <i class="bi bi-trash-fill me-1" aria-hidden="true"></i>
-                {{ 'UI.Delete' | translate }}
+                {{ 'Delete' | translate }}
             </button>
         </div>
 
@@ -199,20 +199,13 @@
                     (click)="next()"
                     [disabled]="form.nextListSize==0">
                 <i class="bi bi-arrow-right me-1" aria-hidden="true"></i>
-                {{ 'UI.Next' | translate }}
+                {{ 'Next' | translate }}
             </button>
         </div>
 
     </div>
 
-    <!-- Back Button -->
-    <div class="text-center mt-4" *ngIf="form.list.length==0">
-        <button class="btn btn-secondary"
-                (click)="reset()">
-            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
-            {{ 'UI.Back' | translate }}
-        </button>
-    </div>
+    
 
 </div>
 

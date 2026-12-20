@@ -44,7 +44,7 @@ export class LoginComponent {
         localStorage.setItem("pwd", res.result.data.password);
         localStorage.setItem("userId", res.result.data.id);
  localStorage.setItem('token', 'Bearer ' + res.result.token);
-         _self.router.navigateByUrl('welcome');
+         _self.router.navigateByUrl('dashboard');
       }
     });
   }

@@ -25,7 +25,7 @@ import { ForgotpasswordComponent } from './login/forgotpassword.component';
 import { EmployeeListComponent } from './employee/employee-list.component';
 import { EmployeeComponent } from './employee/employee.component';
 import { MyprofileComponent } from './user/my-profile.component';
-import { WelcomeComponent } from './welcome/welcome.component';
+
 import { ChangePasswordComponent } from './user/change-password.component';
 import { MarksheetMeritListComponent } from './marksheet/marksheet-merit-list.component';
 import { GetMarksheetComponent } from './marksheet/get-marksheet.component';
@@ -76,12 +76,8 @@ const routes: Routes = [
   },
 
 {
-    path: 'welcome',
-    component: WelcomeComponent
-  }
-  ,{
     path: 'home',
-    component: WelcomeComponent
+    component: DashboardComponent
   }
 ,
 

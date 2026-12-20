@@ -11,8 +11,8 @@
         <!-- Header -->
         <div class="card-header text-center text-white rounded-top-4 py-4 "
              style="background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);">
-          <h3 class="mb-0 fw-bold"><i class="bi bi-person-plus-fill me-1" aria-hidden="true"></i> {{ 'UI.User_Registration' | translate }}</h3><br>
-          <h6 class="text-primary" fw-bold>{{ 'UI.Create_your_account_and_unlock_new_possibilities' | translate }}</h6>
+          <h3 class="mb-0 fw-bold"><i class="bi bi-person-plus-fill me-1" aria-hidden="true"></i> {{ 'User Registration' | translate }}</h3><br>
+          <h6 class="text-primary" fw-bold>{{ 'Create your account and unlock new possibilities' | translate }}</h6>
         </div>
 
         <div class="card-body p-4">
@@ -48,17 +48,17 @@
           <!-- Name Row -->
           <div class="row">
             <div class="col-6 mb-3">
-              <label class="form-label fw-semibold"><i class="bi bi-person-fill me-1" aria-hidden="true"></i> {{ 'UI.First_Name' | translate }}</label>
+              <label class="form-label fw-semibold"><i class="bi bi-person-fill me-1" aria-hidden="true"></i> {{ 'First Name' | translate }}</label>
               <input class="form-control rounded-3"
-                     placeholder="{{ 'UI.First_Name' | translate }}"
+                     placeholder="{{ 'First Name' | translate }}"
                      [(ngModel)]="form.data.firstName">
               <small class="text-danger">{{ (form.inputerror.firstName || '') | translate }}</small>
             </div>
 
             <div class="col-6 mb-3">
-              <label class="form-label fw-semibold"><i class="bi bi-person-fill me-1" aria-hidden="true"></i> {{ 'UI.Last_Name' | translate }}</label>
+              <label class="form-label fw-semibold"><i class="bi bi-person-fill me-1" aria-hidden="true"></i> {{ 'Last Name' | translate }}</label>
               <input class="form-control rounded-3"
-                     placeholder="{{ 'UI.Last_Name' | translate }}"
+                     placeholder="{{ 'Last Name' | translate }}"
                      [(ngModel)]="form.data.lastName">
               <small class="text-danger">{{ (form.inputerror.lastName || '') | translate }}</small>
             </div>
@@ -66,9 +66,9 @@
 
           <!-- Login -->
         <div class="mb-3">
-    <label class="form-label fw-semibold"><i class="bi bi-envelope-fill me-1" aria-hidden="true"></i> {{ 'UI.Login_ID' | translate }}</label>
+    <label class="form-label fw-semibold"><i class="bi bi-envelope-fill me-1" aria-hidden="true"></i> {{ 'Login ID' | translate }}</label>
               <input class="form-control rounded-3"
-           placeholder="{{ 'UI.Login_ID' | translate }}"
+           placeholder="{{ 'Login ID' | translate }}"
            [(ngModel)]="form.data.loginId">
 
     <small class="text-danger">{{ (form.inputerror.loginId || '') | translate }}</small>
@@ -76,10 +76,10 @@
 
           <!-- Password -->
           <div class="mb-3">
-    <label class="form-label fw-semibold"><i class="bi bi-lock-fill me-1" aria-hidden="true"></i> {{ 'UI.Password' | translate }}</label>
+    <label class="form-label fw-semibold"><i class="bi bi-lock-fill me-1" aria-hidden="true"></i> {{ 'Password' | translate }}</label>
               <input type="password"
            class="form-control rounded-3"
-           placeholder="{{ 'UI.Password' | translate }}"
+           placeholder="{{ 'Password' | translate }}"
            [(ngModel)]="form.data.password">
 
     <small class="text-danger">{{ (form.inputerror.password || '') | translate }}</small>
@@ -88,7 +88,7 @@
           <!-- DOB & Gender -->
           <div class="row">
             <div class="col-6 mb-3">
-              <label class="form-label fw-semibold"><i class="bi bi-calendar-date me-1" aria-hidden="true"></i> {{ 'UI.Date_of_Birth' | translate }}</label>
+              <label class="form-label fw-semibold"><i class="bi bi-calendar-date me-1" aria-hidden="true"></i> {{ 'Date of Birth' | translate }}</label>
               <input type="date"
                      class="form-control rounded-3"
                      [(ngModel)]="form.data.dob"
@@ -97,12 +97,12 @@
             </div>
 
             <div class="col-6 mb-3">
-              <label class="form-label fw-semibold"><i class="bi bi-gender-ambiguous me-1" aria-hidden="true"></i> {{ 'UI.Gender' | translate }}</label>
+              <label class="form-label fw-semibold"><i class="bi bi-gender-ambiguous me-1" aria-hidden="true"></i> {{ 'Gender' | translate }}</label>
               <select class="form-select rounded-3"
                       [(ngModel)]="form.data.gender">
-                <option value="undefined">{{ 'UI.Select' | translate }}</option>
-                    <option value="Male">{{ 'UI.Male' | translate }}</option>
-                    <option value="Female">{{ 'UI.Female' | translate }}</option>
+                <option value="undefined">{{ 'Select' | translate }}</option>
+                    <option value="Male">{{ 'Male' | translate }}</option>
+                    <option value="Female">{{ 'Female' | translate }}</option>
               </select>
               <small class="text-danger">{{ (form.inputerror.gender || '') | translate }}</small>
             </div>
@@ -110,10 +110,10 @@
 
           <!-- Mobile -->
           <div class="mb-3">
-    <label class="form-label fw-semibold"><i class="bi bi-telephone-fill me-1" aria-hidden="true"></i> {{ 'UI.Mobile_Number' | translate }}</label>
+    <label class="form-label fw-semibold"><i class="bi bi-telephone-fill me-1" aria-hidden="true"></i> {{ 'Mobile No' | translate }}</label>
               <input class="form-control rounded-3"
            maxlength="10"
-           placeholder="{{ 'UI.Mobile_Number' | translate }}"
+           placeholder="{{ 'Mobile No' | translate }}"
            [(ngModel)]="form.data.phone">
 
     <small class="text-danger">{{ (form.inputerror.phone || '') | translate }}</small>
@@ -125,14 +125,14 @@
         <button class="btn text-white fw-semibold rounded-3 w-100"
                 style="background: linear-gradient(135deg,#13548d,#00f2fe);"
                 (click)="signUp()">
-            <i class="bi bi-person-plus-fill me-2"></i> {{ 'UI.Sign_Up' | translate }}
+            <i class="bi bi-person-plus-fill me-2"></i> {{ 'Sign Up' | translate }}
         </button>
     </div>
 
     <div class="col-6">
         <button class="btn btn-outline-success rounded-3 w-100"
                 (click)="reset()">
-            <i class="bi bi-arrow-clockwise me-2"></i> {{ 'UI.Reset' | translate }}
+            <i class="bi bi-arrow-clockwise me-2"></i> {{ 'Reset' | translate }}
         </button>
     </div>
 </div>

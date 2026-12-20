@@ -15,7 +15,7 @@
 
             <i class="bi bi-person-badge me-2"></i>
 
-            {{ 'UI.Employee_List' | translate }}
+            {{ 'Employee List' | translate }}
 
         </h4>
 
@@ -71,7 +71,7 @@
                 <input type="text"
                        name="name"
                        class="form-control"
-                       placeholder="{{ 'UI.Enter_Employee_Name' | translate }}"
+                       placeholder="{{ 'Enter Employee Name' | translate }}"
                        [(ngModel)]="form.searchParams.name">
             </div>
 
@@ -79,7 +79,7 @@
                 <input type="text"
                        name="department"
                        class="form-control"
-                       placeholder="{{ 'UI.Enter_Department' | translate }}"
+                       placeholder="{{ 'Enter Department' | translate }}"
                        [(ngModel)]="form.searchParams.department">
             </div>
 
@@ -87,7 +87,7 @@
                 <button class="btn btn-primary"
                         (click)="search()">
                     <i class="bi bi-search me-1" aria-hidden="true"></i>
-                    {{ 'UI.Search' | translate }}
+                    {{ 'Search' | translate }}
                 </button>
             </div>
 
@@ -95,7 +95,7 @@
                 <button class="btn btn-secondary"
                         (click)="reset()">
                     <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>
-                    {{ 'UI.Reset' | translate }}
+                    {{ 'Reset' | translate }}
                 </button>
             </div>
 
@@ -116,12 +116,12 @@
                                    (change)="checkUncheckAll($event)">
                         </th>
 
-                        <th>{{ 'UI.S_No' | translate }}</th>
-                        <th>{{ 'UI.Name' | translate }}</th>
-                        <th>{{ 'UI.Department' | translate }}</th>
-                        <th>{{ 'UI.Salary' | translate }}</th>
-                        <th>{{ 'UI.Joining_Date' | translate }}</th>
-                        <th>{{ 'UI.Edit' | translate }}</th>
+                        <th>#</th>
+                        <th>{{ 'Name' | translate }}</th>
+                        <th>{{ 'Department' | translate }}</th>
+                        <th>{{ 'Salary' | translate }}</th>
+                        <th>{{ 'Joining Date' | translate }}</th>
+                        <th>{{ 'Edit' | translate }}</th>
 
                     </tr>
 
@@ -153,7 +153,7 @@
                             <button class="btn btn-warning btn-sm"
                                     (click)="forward('/employee/' + e.id)">
                                 <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>
-                                {{ 'UI.Edit' | translate }}
+                                {{ 'Edit' | translate }}
                             </button>
                         </td>
 
@@ -173,7 +173,7 @@
                         (click)="previous()"
                         [disabled]="form.pageNo == 0">
                     <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
-                    {{ 'UI.Previous' | translate }}
+                    {{ 'Previous' | translate }}
                 </button>
             </div>
 
@@ -181,7 +181,7 @@
                 <button class="btn btn-success w-100"
                         (click)="forward('/employee')">
                     <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
-                    {{ 'UI.New' | translate }}
+                    {{ 'New' | translate }}
                 </button>
             </div>
 
@@ -189,7 +189,7 @@
                 <button class="btn btn-danger w-100"
                         (click)="deleteMany()">
                     <i class="bi bi-trash-fill me-1" aria-hidden="true"></i>
-                    {{ 'UI.Delete' | translate }}
+                    {{ 'Delete' | translate }}
                 </button>
             </div>
 
@@ -198,7 +198,7 @@
                         (click)="next()"
                         [disabled]="form.nextListSize == 0">
                     <i class="bi bi-arrow-right me-1" aria-hidden="true"></i>
-                    {{ 'UI.Next' | translate }}
+                    {{ 'Next' | translate }}
                 </button>
             </div>
 
@@ -212,7 +212,7 @@
         <button class="btn btn-secondary"
                 (click)="reset()">
             <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
-            {{ 'UI.Back' | translate }}
+            {{ 'Back' | translate }}
         </button>
 
     </div>

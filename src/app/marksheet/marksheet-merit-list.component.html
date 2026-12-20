@@ -16,7 +16,7 @@
 
                     <i class="bi bi-trophy-fill me-2"></i>
 
-                    {{ 'UI.Marksheet_Merit_List' | translate }}
+                    {{ 'Marksheet Merit List' | translate }}
 
                 </h4>
 
@@ -57,14 +57,14 @@
                     <thead class="table-dark text-center sticky-top">
 
                         <tr>
-                            <th>{{ 'UI.S_No' | translate }}</th>
-                            <th>{{ 'UI.Roll_No' | translate }}</th>
-                            <th>{{ 'UI.Name' | translate }}</th>
-                            <th>{{ 'UI.Physics' | translate }}</th>
-                            <th>{{ 'UI.Chemistry' | translate }}</th>
-                            <th>{{ 'UI.Maths' | translate }}</th>
-                            <th>{{ 'UI.Total' | translate }}</th>
-                            <th>{{ 'UI.Percentage' | translate }}</th>
+                            <th>#</th>
+                            <th>{{ 'Roll No' | translate }}</th>
+                            <th>{{ 'Name' | translate }}</th>
+                            <th>{{ 'Physics' | translate }}</th>
+                            <th>{{ 'Chemistry' | translate }}</th>
+                            <th>{{ 'Maths' | translate }}</th>
+                            <th>{{ 'Total' | translate }}</th>
+                            <th>{{ 'Percentage' | translate }}</th>
                         </tr>
 
                     </thead>
@@ -134,7 +134,7 @@
 
                                 <span class="badge bg-danger" *ngIf="m.physics<33 || m.chemistry<33 || m.maths<33">
 
-                                    {{ 'UI.FAIL' | translate }}
+                                    {{ 'Fail' | translate }}
 
                                 </span>
 
