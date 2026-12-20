@@ -43,7 +43,7 @@ import { MarksheetMeritListComponent } from './marksheet/marksheet-merit-list.co
 
 import { ChangePasswordComponent } from './user/change-password.component';
 import { MyprofileComponent } from './user/my-profile.component';
-import { WelcomeComponent } from './welcome/welcome.component';
+
 import { LibraryComponent } from './library/library.component';
 import { LibraryListComponent } from './library/library-list.component';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
@@ -70,7 +70,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     NavbarComponent,
     FooterComponent,
     DashboardComponent,
-    WelcomeComponent,
+  
 
     // Authentication and user profile components
     LoginComponent,

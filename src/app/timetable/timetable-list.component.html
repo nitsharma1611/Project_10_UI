@@ -14,7 +14,7 @@
 
             <i class="bi bi-calendar-week me-2"></i>
 
-            {{ 'UI.Timetable_List' | translate }}
+            {{ 'Timetable List' | translate }}
 
         </h4>
 
@@ -64,7 +64,7 @@
         <div class="col-lg-4 col-md-6">
             <input type="text"
                    class="form-control"
-                   placeholder="{{ 'UI.Enter_Course_Name' | translate }}"
+                   placeholder="{{ 'Enter Course Name' | translate }}"
                    [(ngModel)]="form.searchParams.courseName">
         </div>
 
@@ -72,7 +72,7 @@
             <button class="btn btn-primary"
                     (click)="search()">
                 <i class="bi bi-search me-1" aria-hidden="true"></i>
-                {{ 'UI.Search' | translate }}
+                {{ 'Search' | translate }}
             </button>
         </div>
 
@@ -80,7 +80,7 @@
             <button class="btn btn-secondary"
                     (click)="reset()">
                 <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>
-                {{ 'UI.Reset' | translate }}
+                {{ 'Reset' | translate }}
             </button>
         </div>
 
@@ -101,14 +101,14 @@
                                (change)="checkUncheckAll($event)">
                     </th>
 
-                    <th>{{ 'UI.S_No' | translate }}</th>
-                    <th>{{ 'UI.Course' | translate }}</th>
-                    <th>{{ 'UI.Subject' | translate }}</th>
-                    <th>{{ 'UI.Exam_Date' | translate }}</th>
-                    <th>{{ 'UI.Exam_Time' | translate }}</th>
-                    <th>{{ 'UI.Semester' | translate }}</th>
-                    <th>{{ 'UI.Description' | translate }}</th>
-                    <th>{{ 'UI.Edit' | translate }}</th>
+                    <th>#</th>
+                    <th>{{ 'Course' | translate }}</th>
+                    <th>{{ 'Subject' | translate }}</th>
+                    <th>{{ 'Exam Date' | translate }}</th>
+                    <th>{{ 'Exam Time' | translate }}</th>
+                    <th>{{ 'Semester' | translate }}</th>
+                    <th>{{ 'Description' | translate }}
+                    <th>{{ 'Edit' | translate }}</th>
 
                 </tr>
 
@@ -139,7 +139,7 @@
             [disabled]="role === 'Student' || role === 'KIOSK'"
             (click)="forward('/timetable/'+m.id)">
         <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>
-        {{ 'UI.Edit' | translate }}
+        {{ 'Edit' | translate }}
     </button>
 </td>
 
@@ -159,7 +159,7 @@
                     (click)="previous()"
                     [disabled]="form.pageNo==0">
                 <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
-                {{ 'UI.Previous' | translate }}
+                {{ 'Previous' | translate }}
             </button>
         </div>
 
@@ -168,7 +168,7 @@
             [disabled]="role === 'Student' || role === 'KIOSK'"
             (click)="forward('/timetable')">
         <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
-        {{ 'UI.New' | translate }}
+        {{ 'New' | translate }}
     </button>
 </div>
 
@@ -177,7 +177,7 @@
             [disabled]="role === 'Student' || role === 'KIOSK'"
             (click)="deleteMany()">
         <i class="bi bi-trash-fill me-1" aria-hidden="true"></i>
-        {{ 'UI.Delete' | translate }}
+        {{ 'Delete' | translate }}
     </button>
 </div>
 
@@ -186,7 +186,7 @@
                     (click)="next()"
                     [disabled]="form.nextListSize==0">
                 <i class="bi bi-arrow-right me-1" aria-hidden="true"></i>
-                {{ 'UI.Next' | translate }}
+                {{ 'Next' | translate }}
             </button>
         </div>
 
@@ -199,7 +199,7 @@
         <button class="btn btn-secondary"
                 (click)="reset()">
             <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
-            {{ 'UI.Back' | translate }}
+            {{ 'Back' | translate }}
         </button>
     </div>
 </div>

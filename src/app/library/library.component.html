@@ -21,17 +21,17 @@
                                 <i class="bi bi-book-half me-2"></i>
 
                                 <span *ngIf="!form.data.id">
-                                    {{ 'UI.Add_Library' | translate }}
+                                    {{ 'Add Library' | translate }}
                                 </span>
 
                                 <span *ngIf="form.data.id > 0">
-                                    {{ 'UI.Update_Library' | translate }}
+                                    {{ 'Update Library' | translate }}
                                 </span>
 
                             </h2>
 
                             <small>
-                                {{ 'UI.Enter_library_details' | translate }}
+                                {{ 'Enter library details' | translate }}
                             </small>
 
                         </div>
@@ -78,7 +78,7 @@
 
                                         <i class="bi bi-book me-1"></i>
 
-                                        {{ 'UI.Title' | translate }}
+                                        {{ 'Title' | translate }}
                                         <span class="text-danger">*</span>
 
                                     </label>
@@ -87,7 +87,7 @@
                                            class="form-control"
                                            name="title"
                                            [(ngModel)]="form.data.title"
-                                           placeholder="{{ 'UI.Enter_Title' | translate }}">
+                                           placeholder="{{ 'Enter Title' | translate }}">
 
                                     <small class="text-danger">
                                         {{ (form.inputerror.title || '') | translate }}
@@ -102,7 +102,7 @@
 
                                         <i class="bi bi-person-fill me-1"></i>
 
-                                        {{ 'UI.Author' | translate }}
+                                        {{ 'Author' | translate }}
                                         <span class="text-danger">*</span>
 
                                     </label>
@@ -111,7 +111,7 @@
                                            class="form-control"
                                            name="author"
                                            [(ngModel)]="form.data.author"
-                                           placeholder="{{ 'UI.Enter_Author' | translate }}">
+                                           placeholder="{{ 'Enter Author' | translate }}">
 
                                     <small class="text-danger">
                                         {{ (form.inputerror.author || '') | translate }}
@@ -126,7 +126,7 @@
 
                                         <i class="bi bi-currency-rupee me-1"></i>
 
-                                        {{ 'UI.Price' | translate }}
+                                        {{ 'Price' | translate }}
                                         <span class="text-danger">*</span>
 
                                     </label>
@@ -136,7 +136,7 @@
                                            name="price"
                                            step="0.01"
                                            [(ngModel)]="form.data.price"
-                                           placeholder="{{ 'UI.Enter_Price' | translate }}">
+                                           placeholder="{{ 'Enter Price' | translate }}">
 
                                     <small class="text-danger">
                                         {{ (form.inputerror.price || '') | translate }}
@@ -151,7 +151,7 @@
 
                                         <i class="bi bi-check2-circle me-1"></i>
 
-                                        {{ 'UI.Availability' | translate }}
+                                        {{ 'Availability' | translate }}
                                         <span class="text-danger">*</span>
 
                                     </label>
@@ -161,15 +161,15 @@
                                             [(ngModel)]="form.data.availabilty">
 
                                         <option [ngValue]="undefined" disabled>
-                                            {{ 'UI.Select_Availability' | translate }}
+                                            {{ 'Select Availability' | translate }}
                                         </option>
 
                                         <option [ngValue]="true">
-                                            {{ 'UI.Available' | translate }}
+                                            {{ 'Available' | translate }}
                                         </option>
 
                                         <option [ngValue]="false">
-                                            {{ 'UI.Not_Available' | translate }}
+                                            {{ 'Not Available' | translate }}
                                         </option>
 
                                     </select>
@@ -197,7 +197,7 @@
 
                                             <i class="bi bi-save me-1"></i>
 
-                                            {{ 'UI.Save' | translate }}
+                                            {{ 'Save' | translate }}
 
                                         </button>
 
@@ -210,7 +210,7 @@
 
                                             <i class="bi bi-arrow-counterclockwise me-1"></i>
 
-                                            {{ 'UI.Reset' | translate }}
+                                            {{ 'Reset' | translate }}
 
                                         </button>
 
@@ -228,7 +228,7 @@
 
                                             <i class="bi bi-pencil-square me-1"></i>
 
-                                            {{ 'UI.Update' | translate }}
+                                            {{ 'Update' | translate }}
 
                                         </button>
 
@@ -242,7 +242,7 @@
 
                                             <i class="bi bi-list-ul me-1"></i>
 
-                                            {{ 'UI.List' | translate }}
+                                            {{ 'List' | translate }}
 
                                         </button>
 

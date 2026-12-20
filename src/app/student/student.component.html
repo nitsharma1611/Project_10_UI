@@ -16,12 +16,12 @@
                     <h2 class="fw-bold mb-1">
                         <i class="bi bi-mortarboard-fill"></i>
 
-                        <span *ngIf="!form.data.id">{{ 'UI.Add_Student' | translate }}</span>
-                        <span *ngIf="form.data.id>0">{{ 'UI.Update_Student' | translate }}</span>
+                        <span *ngIf="!form.data.id">{{ 'Add Student' | translate }}</span>
+                        <span *ngIf="form.data.id>0">{{ 'Update Student' | translate }}</span>
 
                     </h2>
 
-                    <small>{{ 'UI.Enter_student_details' | translate }}</small>
+                    <small>{{ 'Enter student details' | translate }}</small>
 
                 </div>
 
@@ -62,14 +62,14 @@
                         <!-- Enrol No -->
                         <div class="col-md-6 mb-3">
                             <label class="form-label fw-semibold"><i class="bi bi-123 me-1" aria-hidden="true"></i> 
-                                {{ 'UI.Enrol_No' | translate }} <span class="text-danger">*</span>
+                                {{ 'Enroll No' | translate }} <span class="text-danger">*</span>
                             </label>
 
                             <input type="text"
                                 class="form-control"
                                 name="enrolNo"
                                 [(ngModel)]="form.data.enrolNo"
-                                placeholder="{{ 'UI.Enter_Enrol_No' | translate }}">
+                                placeholder="{{ 'Enter Enroll No' | translate }}">
 
                             <small class="text-danger">
                                 {{ (form.inputerror.enrolNo || '') | translate }}
@@ -79,14 +79,14 @@
                         <!-- First Name -->
                         <div class="col-md-6 mb-3">
                             <label class="form-label fw-semibold"><i class="bi bi-person-fill me-1" aria-hidden="true"></i> 
-                                {{ 'UI.First_Name' | translate }} <span class="text-danger">*</span>
+                                {{ 'First Name' | translate }} <span class="text-danger">*</span>
                             </label>
 
                             <input type="text"
                                 class="form-control"
                                 name="firstName"
                                 [(ngModel)]="form.data.firstName"
-                                placeholder="{{ 'UI.Enter_First_Name' | translate }}">
+                                placeholder="{{ 'Enter First Name' | translate }}">
 
                             <small class="text-danger">
                                 {{ (form.inputerror.firstName || '') | translate }}
@@ -96,14 +96,14 @@
                         <!-- Last Name -->
                         <div class="col-md-6 mb-3">
                             <label class="form-label fw-semibold"><i class="bi bi-person-fill me-1" aria-hidden="true"></i> 
-                                {{ 'UI.Last_Name' | translate }} <span class="text-danger">*</span>
+                                {{ 'Last Name' | translate }} <span class="text-danger">*</span>
                             </label>
 
                             <input type="text"
                                 class="form-control"
                                 name="lastName"
                                 [(ngModel)]="form.data.lastName"
-                                placeholder="{{ 'UI.Enter_Last_Name' | translate }}">
+                                placeholder="{{ 'Enter Last Name' | translate }}">
 
                             <small class="text-danger">
                                 {{ (form.inputerror.lastName || '') | translate }}
@@ -113,14 +113,14 @@
                         <!-- Email -->
                         <div class="col-md-6 mb-3">
                             <label class="form-label fw-semibold"><i class="bi bi-envelope-fill me-1" aria-hidden="true"></i> 
-                                {{ 'UI.Email_ID' | translate }} <span class="text-danger">*</span>
+                                {{ 'Email' | translate }} <span class="text-danger">*</span>
                             </label>
 
                             <input type="text"
                                 class="form-control"
                                 name="email"
                                 [(ngModel)]="form.data.email"
-                                placeholder="{{ 'UI.Enter_Email_ID' | translate }}">
+                                placeholder="{{ 'Enter Email' | translate }}">
 
                             <small class="text-danger">
                                 {{ (form.inputerror.email || '') | translate }}
@@ -130,7 +130,7 @@
                         <!-- DOB -->
                         <div class="col-md-6 mb-3">
                             <label class="form-label fw-semibold"><i class="bi bi-calendar-date me-1" aria-hidden="true"></i> 
-                                {{ 'UI.Date_of_Birth' | translate }} <span class="text-danger">*</span>
+                                {{ 'Date of Birth' | translate }} <span class="text-danger">*</span>
                             </label>
 
                             <input type="date"
@@ -147,7 +147,7 @@
                         <!-- College -->
                         <div class="col-md-6 mb-3">
                             <label class="form-label fw-semibold"><i class="bi bi-building me-1" aria-hidden="true"></i> 
-                                {{ 'UI.College' | translate }} <span class="text-danger">*</span>
+                                {{ 'College' | translate }} <span class="text-danger">*</span>
                             </label>
 
                             <select class="form-select"
@@ -155,7 +155,7 @@
                                 [(ngModel)]="form.data.collegeId">
 
                                 <option value="undefined">
-                                    {{ 'UI.Select' | translate }}
+                                    {{ 'Select' | translate }}
                                 </option>
 
                                 <option
@@ -176,7 +176,7 @@
                         <!-- Mobile -->
                         <div class="col-md-6 mb-3">
                             <label class="form-label fw-semibold"><i class="bi bi-telephone-fill me-1" aria-hidden="true"></i> 
-                                {{ 'UI.Mobile_No' | translate }} <span class="text-danger">*</span>
+                                {{ 'Mobile No' | translate }} <span class="text-danger">*</span>
                             </label>
 
                             <input type="text"
@@ -184,7 +184,7 @@
                                 maxlength="10"
                                 name="phoneNo"
                                 [(ngModel)]="form.data.phoneNo"
-                                placeholder="{{ 'UI.Enter_Mobile_No' | translate }}">
+                                placeholder="{{ 'Enter Mobile No' | translate }}">
 
                             <small class="text-danger">
                                 {{ (form.inputerror.phoneNo || '') | translate }}
@@ -205,7 +205,7 @@
       <button class="btn btn-primary w-100 rounded-3"
               (click)="submit()">
         <i class="bi bi-save me-1" aria-hidden="true"></i>
-        {{ 'UI.Save' | translate }}
+        {{ 'Save' | translate }}
       </button>
     </div>
 
@@ -213,7 +213,7 @@
       <button class="btn btn-outline-secondary w-100 rounded-3"
               (click)="reset()">
         <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>
-        {{ 'UI.Reset' | translate }}
+        {{ 'Reset' | translate }}
       </button>
     </div>
 
@@ -226,14 +226,14 @@
       <button class="btn btn-success w-100 rounded-3"
               (click)="submit()">
         <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>
-        {{ 'UI.Update' | translate }}
+        {{ 'Update' | translate }}
       </button>
     </div>
 
     <div class="col-6">
         <button type="button" (click)="forward('/studentList')" class="btn btn-outline-secondary  w-100 rounded-3">
                     <i class="bi bi-list-ul me-1"></i>
-                    {{ 'UI.List' | translate }}
+                    {{ 'List' | translate }}
                 </button>
     </div>
 

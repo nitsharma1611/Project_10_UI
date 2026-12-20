@@ -16,12 +16,12 @@
                     <h2 class="fw-bold mb-1">
                         <i class="bi bi-book-fill"></i>
 
-                        <span *ngIf="!form.data.id">{{ 'UI.Add_Subject' | translate }}</span>
-                        <span *ngIf="form.data.id>0">{{ 'UI.Update_Subject' | translate }}</span>
+                        <span *ngIf="!form.data.id">{{ 'Add Subject' | translate }}</span>
+                        <span *ngIf="form.data.id>0">{{ 'Update Subject' | translate }}</span>
 
                     </h2>
 
-                    <small>{{ 'UI.Enter_subject_details' | translate }}</small>
+                    <small>{{ 'Enter subject details' | translate }}</small>
 
                 </div>
 
@@ -65,7 +65,7 @@
                         <div class="col-md-6 mb-3">
 
                             <label class="form-label fw-semibold"><i class="bi bi-tag-fill me-1" aria-hidden="true"></i> 
-                                {{ 'UI.Name' | translate }} <span class="text-danger">*</span>
+                                {{ 'Name' | translate }} <span class="text-danger">*</span>
                             </label>
 
                             <input
@@ -73,7 +73,7 @@
                                 class="form-control"
                                 name="name"
                                 [(ngModel)]="form.data.name"
-                                placeholder="{{ 'UI.Enter_Subject_Name' | translate }}">
+                                placeholder="{{ 'Enter Subject Name' | translate }}">
 
                             <small class="text-danger">
                                 {{ (form.inputerror.name || '') | translate }}
@@ -85,7 +85,7 @@
                         <div class="col-md-6 mb-3">
 
                             <label class="form-label fw-semibold"><i class="bi bi-book me-1" aria-hidden="true"></i> 
-                                {{ 'UI.Course' | translate }} <span class="text-danger">*</span>
+                                {{ 'Course' | translate }} <span class="text-danger">*</span>
                             </label>
 
                             <select
@@ -94,7 +94,7 @@
                                 [(ngModel)]="form.data.courseId">
 
                                 <option value="undefined">
-                                    {{ 'UI.Select' | translate }}
+                                    {{ 'Select' | translate }}
                                 </option>
 
                                 <option
@@ -117,7 +117,7 @@
                         <div class="col-12 mb-3">
 
                             <label class="form-label fw-semibold"><i class="bi bi-card-text me-1" aria-hidden="true"></i> 
-                                {{ 'UI.Description' | translate }} <span class="text-danger">*</span>
+                                {{ 'Description' | translate }} <span class="text-danger">*</span>
                             </label>
 
                             <textarea
@@ -125,7 +125,7 @@
                                 rows="4"
                                 name="description"
                                 [(ngModel)]="form.data.description"
-                                placeholder="{{ 'UI.Enter_Short_Description' | translate }}">
+                                placeholder="{{ 'Enter Short Description' | translate }}">
                             </textarea>
 
                             <small class="text-danger">
@@ -149,7 +149,7 @@
       <button class="btn btn-primary w-100 rounded-3"
               (click)="submit()">
         <i class="bi bi-save me-1" aria-hidden="true"></i>
-        {{ 'UI.Save' | translate }}
+        {{ 'Save' | translate }}
       </button>
     </div>
 
@@ -157,7 +157,7 @@
       <button class="btn btn-outline-secondary w-100 rounded-3"
               (click)="reset()">
         <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>
-        {{ 'UI.Reset' | translate }}
+        {{ 'Reset' | translate }}
       </button>
     </div>
 
@@ -170,14 +170,14 @@
       <button class="btn btn-success w-100 rounded-3"
               (click)="submit()">
         <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>
-        {{ 'UI.Update' | translate }}
+        {{ 'Update' | translate }}
       </button>
     </div>
 
     <div class="col-6">
         <button type="button" (click)="forward('/subjectList')" class="btn btn-outline-secondary  w-100 rounded-3">
                     <i class="bi bi-list-ul me-1"></i>
-                    {{ 'UI.List' | translate }}
+                    {{ 'List' | translate }}
                 </button>
     </div>
 

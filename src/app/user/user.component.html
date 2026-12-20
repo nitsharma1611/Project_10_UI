@@ -21,16 +21,16 @@
                                 <i class="bi bi-person-plus-fill"> </i>
 
                                 <span *ngIf="!form.data.id">
-                                    {{ 'UI.Add_User' | translate }}
+                                    {{ 'Add User' | translate }}
                                 </span>
 
                                 <span *ngIf="form.data.id > 0">
-                                    {{ 'UI.Update_User' | translate }}
+                                    {{ 'Update User' | translate }}
                                 </span>
 
                             </h2>
 
-                            <small>{{ 'UI.Enter_user_details' | translate }}</small>
+                            <small>{{ 'Enter user details' | translate }}</small>
 
                         </div>
 
@@ -76,7 +76,7 @@
                                     <div class="col-md-6 text-center">
 
                                         <label class="form-label fw-semibold"><i class="bi bi-image me-1" aria-hidden="true"></i> 
-                                            {{ 'UI.Profile_Image' | translate }}
+                                            {{ 'Profile Image' | translate }}
                                         </label>
 
                                         <div class="mb-3">
@@ -98,7 +98,7 @@
          width="120"
          height="120"
          style="object-fit: cover;"
-         alt="{{ 'UI.Profile_Image' | translate }}">
+         alt="{{ 'Profile Image' | translate }}">
 
 </div>
 
@@ -108,7 +108,7 @@
                                     <div class="col-md-6 mt-3 mt-md-0">
 
                                         <label class="form-label fw-semibold"><i class="bi bi-image me-1" aria-hidden="true"></i> 
-                                            {{ 'UI.Upload_Profile_Image' | translate }}
+                                            {{ 'Upload Profile Image' | translate }}
                                         </label>
 
                                         <input type="file"
@@ -118,7 +118,7 @@
                                                (change)="onFileSelect(fileInput.files)">
 
                                         <small class="text-muted">
-                                            {{ 'UI.Select_a_profile_image' | translate }}
+                                            {{ 'Select a profile image' | translate }}
                                         </small>
 
                                     </div>
@@ -136,14 +136,14 @@
                                 <div class="col-md-6 mb-3">
 
                                     <label class="form-label fw-semibold"><i class="bi bi-person-fill me-1" aria-hidden="true"></i> 
-                                        {{ 'UI.First_Name' | translate }} <span class="text-danger">*</span>
+                                        {{ 'First Name' | translate }} <span class="text-danger">*</span>
                                     </label>
 
                                     <input type="text"
                                            class="form-control"
                                            name="firstName"
                                            [(ngModel)]="form.data.firstName"
-                                           placeholder="{{ 'UI.Enter_First_Name' | translate }}">
+                                           placeholder="{{ 'First Name' | translate }}">
 
                                     <small class="text-danger">
                                         {{ (form.inputerror.firstName || '') | translate }}
@@ -155,14 +155,14 @@
                                 <div class="col-md-6 mb-3">
 
                                     <label class="form-label fw-semibold"><i class="bi bi-person-fill me-1" aria-hidden="true"></i> 
-                                        {{ 'UI.Last_Name' | translate }} <span class="text-danger">*</span>
+                                        {{ 'Last Name' | translate }} <span class="text-danger">*</span>
                                     </label>
 
                                     <input type="text"
                                            class="form-control"
                                            name="lastName"
                                            [(ngModel)]="form.data.lastName"
-                                           placeholder="{{ 'UI.Enter_Last_Name' | translate }}">
+                                           placeholder="{{ 'Enter Last Name' | translate }}">
 
                                     <small class="text-danger">
                                         {{ (form.inputerror.lastName || '') | translate }}
@@ -174,14 +174,14 @@
                                 <div class="col-md-6 mb-3">
 
                                     <label class="form-label fw-semibold"><i class="bi bi-envelope-fill me-1" aria-hidden="true"></i> 
-                                        {{ 'UI.Login_ID' | translate }} <span class="text-danger">*</span>
+                                        {{ 'Login Id' | translate }} <span class="text-danger">*</span>
                                     </label>
 
                                     <input type="text"
                                            class="form-control"
                                            name="loginId"
                                            [(ngModel)]="form.data.loginId"
-                                           placeholder="{{ 'UI.Enter_Login_ID' | translate }}"
+                                           placeholder="{{ 'Enter Login Id' | translate }}"
                                            [disabled]="form.data.id > 0">
 
                                     <small class="text-danger">
@@ -194,14 +194,14 @@
                                 <div class="col-md-6 mb-3">
 
                                     <label class="form-label fw-semibold"><i class="bi bi-lock-fill me-1" aria-hidden="true"></i> 
-                                        {{ 'UI.Password' | translate }} <span class="text-danger">*</span>
+                                        {{ 'Password' | translate }} <span class="text-danger">*</span>
                                     </label>
 
                                     <input type="password"
                                            class="form-control"
                                            name="password"
                                            [(ngModel)]="form.data.password"
-                                           placeholder="{{ 'UI.Enter_Password' | translate }}">
+                                           placeholder="{{ 'Enter Password' | translate }}">
 
                                     <small class="text-danger">
                                         {{ (form.inputerror.password || '') | translate }}
@@ -213,7 +213,7 @@
                                 <div class="col-md-6 mb-3">
 
                                     <label class="form-label fw-semibold"><i class="bi bi-calendar-date me-1" aria-hidden="true"></i> 
-                                        {{ 'UI.Date_of_Birth' | translate }} <span class="text-danger">*</span>
+                                        {{ 'Date of Birth' | translate }} <span class="text-danger">*</span>
                                     </label>
 
                                     <input type="date"
@@ -232,7 +232,7 @@
                                 <div class="col-md-6 mb-3">
 
                                     <label class="form-label fw-semibold"><i class="bi bi-gender-ambiguous me-1" aria-hidden="true"></i> 
-                                        {{ 'UI.Gender' | translate }} <span class="text-danger">*</span>
+                                        {{ 'Gender' | translate }} <span class="text-danger">*</span>
                                     </label>
 
                                     <select class="form-select"
@@ -240,12 +240,12 @@
                                             [(ngModel)]="form.data.gender">
 
                                         <option value="undefined">
-                                            {{ 'UI.Select' | translate }}
+                                            {{ 'Select' | translate }}
                                         </option>
 
-                                        <option value="Male">{{ 'UI.Male' | translate }}</option>
+                                        <option value="Male">{{ 'Male' | translate }}</option>
 
-                                        <option value="Female">{{ 'UI.Female' | translate }}</option>
+                                        <option value="Female">{{ 'Female' | translate }}</option>
 
                                     </select>
 
@@ -259,7 +259,7 @@
                                 <div class="col-md-6 mb-3">
 
                                     <label class="form-label fw-semibold"><i class="bi bi-shield-check me-1" aria-hidden="true"></i> 
-                                        {{ 'UI.Role' | translate }} <span class="text-danger">*</span>
+                                        {{ 'Role' | translate }} <span class="text-danger">*</span>
                                     </label>
 
                                     <select class="form-select"
@@ -267,13 +267,13 @@
                                             [(ngModel)]="form.data.roleId">
 
                                         <option value="undefined">
-                                            {{ 'UI.Select' | translate }}
+                                            {{ 'Select' | translate }}
                                         </option>
 
                                         <option *ngFor="let obj of form.preload.roleList"
                                                 [value]="obj.key">
 
-                                            {{ obj.value }}
+                                            {{ obj.value| translate }}
 
                                         </option>
 
@@ -289,7 +289,7 @@
                                 <div class="col-md-6 mb-3">
 
                                     <label class="form-label fw-semibold"><i class="bi bi-check2-circle me-1" aria-hidden="true"></i> 
-                                        {{ 'UI.Status' | translate }} <span class="text-danger">*</span>
+                                        {{ 'Status' | translate }} <span class="text-danger">*</span>
                                     </label>
 
                                     <select class="form-select"
@@ -297,12 +297,12 @@
                                             [(ngModel)]="form.data.status">
 
                                         <option value="undefined">
-                                            {{ 'UI.Select' | translate }}
+                                            {{ 'Select' | translate }}
                                         </option>
 
-                                        <option value="Active">{{ 'UI.Active' | translate }}</option>
+                                        <option value="Active">{{ 'Active' | translate }}</option>
 
-                                        <option value="Inactive">{{ 'UI.Inactive' | translate }}</option>
+                                        <option value="Inactive">{{ 'Inactive' | translate }}</option>
 
                                     </select>
 
@@ -316,7 +316,7 @@
                                 <div class="col-md-6 mb-3">
 
                                     <label class="form-label fw-semibold"><i class="bi bi-telephone-fill me-1" aria-hidden="true"></i> 
-                                        {{ 'UI.Mobile' | translate }} <span class="text-danger">*</span>
+                                        {{ 'Mobile' | translate }} <span class="text-danger">*</span>
                                     </label>
 
                                     <input type="text"
@@ -324,7 +324,7 @@
                                            name="phone"
                                            maxlength="10"
                                            [(ngModel)]="form.data.phone"
-                                           placeholder="{{ 'UI.Enter_Mobile_Number' | translate }}">
+                                           placeholder="{{ 'Enter Mobile No' | translate }}">
 
                                     <small class="text-danger">
                                         {{ (form.inputerror.phone || '') | translate }}
@@ -336,7 +336,7 @@
                                 <div class="col-md-6 mb-3">
 
                                     <label class="form-label fw-semibold"><i class="bi bi-telephone-fill me-1" aria-hidden="true"></i> 
-                                        {{ 'UI.Alternate_Mobile' | translate }}
+                                        {{ 'Alternate Mobile' | translate }}
                                     </label>
 
                                     <input type="text"
@@ -344,7 +344,7 @@
                                            name="alternateMobile"
                                            maxlength="10"
                                            [(ngModel)]="form.data.alternateMobile"
-                                           placeholder="{{ 'UI.Enter_Alternate_Mobile' | translate }}">
+                                           placeholder="{{ 'Enter Alternate Mobile' | translate }}">
 
                                     <small class="text-danger">
                                         {{ (form.inputerror.alternateMobile || '') | translate }}
@@ -369,7 +369,7 @@
                                                 (click)="submit()">
 
                                             <i class="bi bi-save me-1"></i>
-                                            {{ 'UI.Save' | translate }}
+                                            {{ 'Save' | translate }}
 
                                         </button>
 
@@ -382,7 +382,7 @@
                                                 (click)="reset()">
 
                                             <i class="bi bi-arrow-counterclockwise me-1"></i>
-                                            {{ 'UI.Reset' | translate }}
+                                            {{ 'Reset' | translate }}
 
                                         </button>
 
@@ -400,7 +400,7 @@
                                                 (click)="onUpload()">
 
                                             <i class="bi bi-pencil-square me-1"></i>
-                                            {{ 'UI.Update' | translate }}
+                                            {{ 'Update' | translate }}
 
                                         </button>
 
@@ -413,7 +413,7 @@
                                                 class="btn btn-outline-secondary w-100 rounded-3">
 
                                             <i class="bi bi-list-ul me-1"></i>
-                                            {{ 'UI.List' | translate }}
+                                            {{ 'List' | translate }}
 
                                         </button>
 
