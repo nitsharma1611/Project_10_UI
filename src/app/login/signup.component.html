@@ -20,7 +20,7 @@
 <div *ngIf="!form.error && form.message"
      class="alert alert-success alert-dismissible fade show position-relative">
 
-    {{ (form.message || '') | translate }}
+    {{ (form.message || '') | validationTranslate }}
 
     <button type="button"
             class="close"
@@ -34,7 +34,7 @@
 <div *ngIf="form.error && form.message"
      class="alert alert-danger alert-dismissible fade show position-relative">
 
-    {{ (form.message || '') | translate }}
+    {{ (form.message || '') | validationTranslate }}
 
     <button type="button"
             class="close"
@@ -52,7 +52,7 @@
               <input class="form-control rounded-3"
                      placeholder="{{ 'First Name' | translate }}"
                      [(ngModel)]="form.data.firstName">
-              <small class="text-danger">{{ (form.inputerror.firstName || '') | translate }}</small>
+              <small class="text-danger">{{ (form.inputerror.firstName || '') | validationTranslate }}</small>
             </div>
 
             <div class="col-6 mb-3">
@@ -60,18 +60,18 @@
               <input class="form-control rounded-3"
                      placeholder="{{ 'Last Name' | translate }}"
                      [(ngModel)]="form.data.lastName">
-              <small class="text-danger">{{ (form.inputerror.lastName || '') | translate }}</small>
+              <small class="text-danger">{{ (form.inputerror.lastName || '') | validationTranslate }}</small>
             </div>
           </div>
 
           <!-- Login -->
         <div class="mb-3">
-    <label class="form-label fw-semibold"><i class="bi bi-envelope-fill me-1" aria-hidden="true"></i> {{ 'Login ID' | translate }}</label>
+    <label class="form-label fw-semibold"><i class="bi bi-envelope-fill me-1" aria-hidden="true"></i> {{ 'Login Id' | translate }}</label>
               <input class="form-control rounded-3"
-           placeholder="{{ 'Login ID' | translate }}"
+           placeholder="{{ 'Login Id' | translate }}"
            [(ngModel)]="form.data.loginId">
 
-    <small class="text-danger">{{ (form.inputerror.loginId || '') | translate }}</small>
+    <small class="text-danger">{{ (form.inputerror.loginId || '') | validationTranslate }}</small>
 </div>
 
           <!-- Password -->
@@ -82,7 +82,7 @@
            placeholder="{{ 'Password' | translate }}"
            [(ngModel)]="form.data.password">
 
-    <small class="text-danger">{{ (form.inputerror.password || '') | translate }}</small>
+    <small class="text-danger">{{ (form.inputerror.password || '') | validationTranslate }}</small>
 </div>
 
           <!-- DOB & Gender -->
@@ -93,7 +93,7 @@
                      class="form-control rounded-3"
                      [(ngModel)]="form.data.dob"
                      [max]="maxDOB">
-              <small class="text-danger">{{ (form.inputerror.dob || '') | translate }}</small>
+              <small class="text-danger">{{ (form.inputerror.dob || '') | validationTranslate }}</small>
             </div>
 
             <div class="col-6 mb-3">
@@ -104,7 +104,7 @@
                     <option value="Male">{{ 'Male' | translate }}</option>
                     <option value="Female">{{ 'Female' | translate }}</option>
               </select>
-              <small class="text-danger">{{ (form.inputerror.gender || '') | translate }}</small>
+              <small class="text-danger">{{ (form.inputerror.gender || '') | validationTranslate }}</small>
             </div>
           </div>
 
@@ -116,7 +116,7 @@
            placeholder="{{ 'Mobile No' | translate }}"
            [(ngModel)]="form.data.phone">
 
-    <small class="text-danger">{{ (form.inputerror.phone || '') | translate }}</small>
+    <small class="text-danger">{{ (form.inputerror.phone || '') | validationTranslate }}</small>
 </div>
 
           <!-- Buttons -->

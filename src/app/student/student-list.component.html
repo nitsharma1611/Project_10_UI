@@ -49,11 +49,11 @@
     <div class="text-center mb-3">
 
       <h5 class="text-success" *ngIf="!form.error && form.message">
-        {{ (form.message || '') | translate }}
+        {{ (form.message || '') | validationTranslate }}
       </h5>
 
       <h5 class="text-danger" *ngIf="form.error && form.message">
-        {{ (form.message || '') | translate }}
+        {{ (form.message || '') | validationTranslate }}
       </h5>
 
     </div>

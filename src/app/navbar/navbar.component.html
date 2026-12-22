@@ -29,7 +29,7 @@
     <!-- USER INFO -->
 
     <h5 class="text-warning fw-bold mb-3 mb-lg-0 me-lg-4">
-      {{ 'Hi' | translate }}, {{form.data.fname}} ({{ ('Values.' + form.data.role) | translate }})
+      {{ 'Hi' | translate }}, {{form.data.fname}} ({{ form.data.role | translate }})
     </h5>
 
     <!-- MAIN MENU -->
@@ -473,7 +473,26 @@
                 {{ 'Vehicle List' | translate }}
               </a>
             </li>
+<li>
+              <h6 class="dropdown-header text-uppercase text-info small">
+               
+                {{ 'Movie' | translate }}
+              </h6>
+            </li>
 
+            <li>
+              <a class="dropdown-item" [routerLink]="['/movie']">
+                <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
+                {{ 'Add Movie' | translate }}
+              </a>
+            </li>
+
+            <li>
+              <a class="dropdown-item" [routerLink]="['/movieList']">
+                <i class="bi bi-film me-1" aria-hidden="true"></i>
+                {{ 'Movie List' | translate }}
+              </a>
+            </li>
           
 
           </ng-container>
@@ -544,7 +563,7 @@
                   </h6>
 
                   <small class="text-secondary">
-                    {{ ('Values.' + form.data.role) | translate }}
+                    {{ form.data.role | translate }}
                   </small>
 
                 </div>
@@ -634,7 +653,7 @@
     <!-- GUEST INFORMATION -->
 
     <h5 class="text-warning fw-bold mb-0">
-      {{ 'Hi,Guest' | translate }}
+      {{ 'Hi, Guest' | translate }}
     </h5>
 
     <!-- RIGHT SIDE MENU -->
@@ -663,7 +682,7 @@
 
       <a [routerLink]="['/signup']" class="btn btn-primary btn-sm">
 <i class="bi bi-person-plus-fill me-1"></i>
-        {{ 'SignUp' | translate }}
+        {{ 'Sign Up' | translate }}
 
       </a>
 

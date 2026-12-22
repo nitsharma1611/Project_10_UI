@@ -1,0 +1,287 @@
+<div class="form-page">
+
+    <app-navbar></app-navbar>
+
+    <main class="form-content">
+
+        <div class="container py-5">
+
+            <div class="row justify-content-center">
+
+                <div class="col-lg-8 col-md-10 col-sm-11">
+
+                    <div class="card shadow-lg border-0 rounded-4">
+
+                        <!-- Header -->
+                        <div class="card-header text-center text-white py-4"
+                             style="background: linear-gradient(90deg,#2952CC,#1DA1F2);">
+
+                            <h2 class="fw-bold mb-1">
+
+
+                                <i class="bi bi-film me-1"> </i>
+
+
+                                <span *ngIf="!form.data.id">
+                                    {{ 'Add Movie' | translate }}
+                                </span>
+
+                                <span *ngIf="form.data.id > 0">
+                                    {{ 'Update Movie' | translate }}
+                                </span>
+
+                            </h2>
+
+                            <small>
+                                {{ 'Enter movie details' | translate }}
+                            </small>
+
+                        </div>
+
+                        <!-- Body -->
+                        <div class="card-body p-4">
+
+                            <!-- Success Message -->
+                            <div *ngIf="!form.error && form.message"
+                                 class="alert alert-success alert-dismissible fade show position-relative">
+
+                                {{ (form.message || '') | validationTranslate }}
+
+                                <button type="button"
+                                        class="close"
+                                        (click)="form.message = ''"
+                                        style="position:absolute; right:15px; top:8px; border:none; background:transparent; font-size:24px;">
+
+                                    &times;
+
+                                </button>
+
+                            </div>
+
+                            <!-- Error Message -->
+                            <div *ngIf="form.error && form.message"
+                                 class="alert alert-danger alert-dismissible fade show position-relative">
+
+                                {{ (form.message || '') | validationTranslate }}
+
+                                <button type="button"
+                                        class="close"
+                                        (click)="form.message = ''"
+                                        style="position:absolute; right:15px; top:8px; border:none; background:transparent; font-size:24px;">
+
+                                    &times;
+
+                                </button>
+
+                            </div>
+
+                            <div class="row">
+
+                                <!-- Brand -->
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label fw-semibold">
+
+                                        <i class="bi bi-tag-fill me-1"></i>
+
+                                        {{ 'Title' | translate }}
+
+                                        <span class="text-danger">*</span>
+
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           name="title"
+                                           [(ngModel)]="form.data.title"
+                                           placeholder="{{ 'Enter Title' | translate }}">
+
+                                    <small class="text-danger">
+                                        {{ (form.inputerror.title || '') | validationTranslate }}
+                                    </small>
+
+                                </div>
+
+                                <!-- Model -->
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label fw-semibold">
+
+                                        <i class="bi bi-car-front me-1"></i>
+
+                                        {{ 'Genre' | translate }}
+
+                                        <span class="text-danger">*</span>
+
+                                    </label>
+
+                                    <select class="form-select"
+            name="genre"
+            [(ngModel)]="form.data.genre">
+
+        <option [ngValue]="undefined">
+            {{ 'Select' | translate }}
+        </option>
+
+        <option value="Action">{{ 'Action' | translate }}</option>
+        <option value="Comedy">{{ 'Comedy' | translate }}</option>
+        <option value="Drama">{{ 'Drama' | translate }}</option>
+        <option value="Thriller">{{ 'Thriller' | translate }}</option>
+        <option value="Fantasy">{{ 'Fantasy' | translate }}</option>
+        <option value="Horror">{{ 'Horror' | translate }}</option>
+        <option value="Sports">{{ 'Sports' | translate }}</option>
+        <option value="Romance">{{ 'Romance' | translate }}</option>
+        <option value="Sci-Fi">{{ 'Sci-Fi' | translate }}</option>
+
+    </select>
+
+
+                                    <small class="text-danger">
+                                        {{ (form.inputerror.genre || '') | validationTranslate }}
+                                    </small>
+
+                                </div>
+
+                               
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label fw-semibold">
+
+                                        <i class="bi bi-palette-fill me-1"></i>
+
+                                        {{ 'Duration' | translate }}
+
+                                        <span class="text-danger">*</span>
+
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           name="duration"
+                                           [(ngModel)]="form.data.duration"
+                                           placeholder="{{ 'Enter Duration in Minutes' | translate }}">
+
+                                    <small class="text-danger">
+                                        {{ (form.inputerror.duration || '') | validationTranslate }}
+                                    </small>
+
+                                </div>
+
+                               
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label fw-semibold">
+
+                                        <i class="bi bi-card-text me-1"></i>
+
+                                        {{ 'Rating' | translate }}
+
+                                        <span class="text-danger">*</span>
+
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           name="rating"
+                                           [(ngModel)]="form.data.rating"
+                                           placeholder="{{ 'Enter Rating out of 10' | translate }}">
+
+                                    <small class="text-danger">
+                                        {{ (form.inputerror.rating || '') | validationTranslate }}
+                                    </small>
+
+                                </div>
+
+                                <!-- Year -->
+                                
+
+                            </div>
+
+                            <hr>
+
+                            <!-- Buttons -->
+                            <div class="row">
+
+                                <!-- ADD MODE -->
+                                <ng-container *ngIf="!form.data.id">
+
+                                    <div class="col-6">
+
+                                        <button type="button"
+                                                class="btn btn-primary w-100 rounded-3"
+                                                (click)="submit()">
+
+                                            <i class="bi bi-save me-1"></i>
+
+                                            {{ 'Save' | translate }}
+
+                                        </button>
+
+                                    </div>
+
+                                    <div class="col-6">
+
+                                        <button type="button"
+                                                class="btn btn-outline-secondary w-100 rounded-3"
+                                                (click)="reset()">
+
+                                            <i class="bi bi-arrow-counterclockwise me-1"></i>
+
+                                            {{ 'Reset' | translate }}
+
+                                        </button>
+
+                                    </div>
+
+                                </ng-container>
+
+                                <!-- EDIT MODE -->
+                                <ng-container *ngIf="form.data.id">
+
+                                    <div class="col-6">
+
+                                        <button type="button"
+                                                class="btn btn-success w-100 rounded-3"
+                                                (click)="submit()">
+
+                                            <i class="bi bi-pencil-square me-1"></i>
+
+                                            {{ 'Update' | translate }}
+
+                                        </button>
+
+                                    </div>
+
+                                    <div class="col-6">
+
+                                        <button type="button"
+                                                (click)="forward('/movieList')"
+                                                class="btn btn-outline-secondary w-100 rounded-3">
+
+                                            <i class="bi bi-list-ul me-1"></i>
+
+                                            {{ 'List' | translate }}
+
+                                        </button>
+
+                                    </div>
+
+                                </ng-container>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <app-footer></app-footer>
+
+</div>

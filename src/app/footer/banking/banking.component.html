@@ -41,7 +41,7 @@
                             <div *ngIf="!form.error && form.message"
                                  class="alert alert-success alert-dismissible fade show position-relative">
 
-                                {{ (form.message || '') | translate }}
+                                {{ (form.message || '') | validationTranslate }}
 
                                 <button type="button"
                                         class="close"
@@ -56,7 +56,7 @@
                             <div *ngIf="form.error && form.message"
                                  class="alert alert-danger alert-dismissible fade show position-relative">
 
-                                {{ (form.message || '') | translate }}
+                                {{ (form.message || '') | validationTranslate }}
 
                                 <button type="button"
                                         class="close"
@@ -73,7 +73,7 @@
                                 <div class="col-md-6 mb-3">
 
                                     <label class="form-label fw-semibold">
-                                        {{ 'Account_No' | translate }}
+                                        {{ 'Account No' | translate }}
                                         <span class="text-danger">*</span>
                                     </label>
 
@@ -81,10 +81,10 @@
                                            class="form-control"
                                            name="accountNo"
                                            [(ngModel)]="form.data.accountNo"
-                                           placeholder="{{ 'Enter_Account_No' | translate }}">
+                                           placeholder="{{ 'Enter Account No' | translate }}">
 
                                     <small class="text-danger">
-                                        {{ (form.inputerror.accountNo || '') | translate }}
+                                        {{ (form.inputerror.accountNo || '') | validationTranslate }}
                                     </small>
 
                                 </div>
@@ -93,7 +93,7 @@
                                 <div class="col-md-6 mb-3">
 
                                     <label class="form-label fw-semibold">
-                                        {{ 'Holder_Name' | translate }}
+                                        {{ 'Holder Name' | translate }}
                                         <span class="text-danger">*</span>
                                     </label>
 
@@ -101,10 +101,10 @@
                                            class="form-control"
                                            name="holderName"
                                            [(ngModel)]="form.data.holderName"
-                                           placeholder="{{ 'Enter_Holder_Name' | translate }}">
+                                           placeholder="{{ 'Enter Holder Name' | translate }}">
 
                                     <small class="text-danger">
-                                        {{ (form.inputerror.holderName || '') | translate }}
+                                        {{ (form.inputerror.holderName || '') | validationTranslate }}
                                     </small>
 
                                 </div>
@@ -113,7 +113,7 @@
                                 <div class="col-md-6 mb-3">
 
                                     <label class="form-label fw-semibold">
-                                        {{ 'Account_Type' | translate }}
+                                        {{ 'Account Type' | translate }}
                                         <span class="text-danger">*</span>
                                     </label>
 
@@ -122,21 +122,21 @@
                                             [(ngModel)]="form.data.accountType">
 
                                         <option [ngValue]="null">
-                                            {{ 'Select_Account_Type' | translate }}
+                                            {{ 'Select Account Type' | translate }}
                                         </option>
 
                                         <option value="Savings">
-                                            {{ 'Savings_Account' | translate }}
+                                            {{ 'Savings Account' | translate }}
                                         </option>
 
                                         <option value="Current">
-                                            {{ 'Current_Account' | translate }}
+                                            {{ 'Current Account' | translate }}
                                         </option>
 
                                     </select>
 
                                     <small class="text-danger">
-                                        {{ (form.inputerror.accountType || '') | translate }}
+                                        {{ (form.inputerror.accountType || '') | validationTranslate }}
                                     </small>
 
                                 </div>
@@ -155,10 +155,10 @@
                                            min="0"
                                            step="0.01"
                                            [(ngModel)]="form.data.balance"
-                                           placeholder="{{ 'Enter_Balance' | translate }}">
+                                           placeholder="{{ 'Enter Balance' | translate }}">
 
                                     <small class="text-danger">
-                                        {{ (form.inputerror.balance || '') | translate }}
+                                        {{ (form.inputerror.balance || '') | validationTranslate }}
                                     </small>
 
                                 </div>
@@ -175,10 +175,10 @@
                                            class="form-control"
                                            name="branch"
                                            [(ngModel)]="form.data.branch"
-                                           placeholder="{{ 'Enter_Branch' | translate }}">
+                                           placeholder="{{ 'Enter Branch' | translate }}">
 
                                     <small class="text-danger">
-                                        {{ (form.inputerror.branch || '') | translate }}
+                                        {{ (form.inputerror.branch || '') | validationTranslate }}
                                     </small>
 
                                 </div>

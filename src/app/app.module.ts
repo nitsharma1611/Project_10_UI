@@ -1,4 +1,5 @@
 import { NgModule } from '@angular/core';
+import { ValidationTranslatePipe } from './validation-translate.pipe';
 import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
@@ -55,6 +56,8 @@ import { HospitalComponent } from './hospital/hospital.component';
 import { HospitalListComponent } from './hospital/hospital-list.component';
 import { VehicleComponent } from './vehicle/vehicle.component';
 import { VehicleListComponent } from './vehicle/vehicle-list.component';
+import { MovieComponent } from './movie/movie.component';
+import { MovieListComponent } from './movie/movie-list.component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
@@ -63,6 +66,7 @@ export function HttpLoaderFactory(http: HttpClient) {
 
 @NgModule({
   declarations: [
+    ValidationTranslatePipe,
 
   
     // Root and layout components
@@ -115,7 +119,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     HospitalComponent,
     HospitalListComponent,
     VehicleComponent,
-    VehicleListComponent
+    VehicleListComponent,
+    MovieComponent,
+    MovieListComponent
   ],
   imports: [
      BrowserModule,             // Browser support

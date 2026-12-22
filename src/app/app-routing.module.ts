@@ -39,6 +39,8 @@ import { HospitalComponent } from './hospital/hospital.component';
 import { HospitalListComponent } from './hospital/hospital-list.component';
 import { VehicleComponent } from './vehicle/vehicle.component';
 import { VehicleListComponent } from './vehicle/vehicle-list.component';
+import { MovieComponent } from './movie/movie.component';
+import { MovieListComponent } from './movie/movie-list.component';
 
 
 
@@ -267,6 +269,18 @@ const routes: Routes = [
   {
     path: 'vehicleList',
     component: VehicleListComponent
+  }
+  ,{
+    path: 'movie',
+    component: MovieComponent
+  },
+  {
+    path: 'movie/:id',
+    component: MovieComponent
+  },
+  {
+    path: 'movieList',
+    component: MovieListComponent
   }
 ];
 

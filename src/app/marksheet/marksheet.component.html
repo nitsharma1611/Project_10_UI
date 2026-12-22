@@ -32,7 +32,7 @@
 <div *ngIf="!form.error && form.message"
      class="alert alert-success alert-dismissible fade show position-relative">
 
-    {{ (form.message || '') | translate }}
+    {{ (form.message || '') | validationTranslate }}
 
     <button type="button"
             class="close"
@@ -46,7 +46,7 @@
 <div *ngIf="form.error && form.message"
      class="alert alert-danger alert-dismissible fade show position-relative">
 
-    {{ (form.message || '') | translate }}
+    {{ (form.message || '') | validationTranslate }}
 
     <button type="button"
             class="close"
@@ -73,7 +73,7 @@
                                 placeholder="{{ 'Enter Roll No' | translate }}">
 
                             <small class="text-danger">
-                                {{ (form.inputerror.rollNo || '') | translate }}
+                                {{ (form.inputerror.rollNo || '') | validationTranslate }}
                             </small>
                         </div>
 
@@ -103,7 +103,7 @@
                             </select>
 
                             <small class="text-danger">
-                                {{ (form.inputerror.studentId || '') | translate }}
+                                {{ (form.inputerror.studentId || '') | validationTranslate }}
                             </small>
                         </div>
 
@@ -122,7 +122,7 @@
                                 placeholder="{{ 'Physics Marks' | translate }}">
 
                             <small class="text-danger">
-                                {{ (form.inputerror.physics || '') | translate }}
+                                {{ (form.inputerror.physics || '') | validationTranslate }}
                             </small>
                         </div>
 
@@ -141,7 +141,7 @@
                                 placeholder="{{ 'Chemistry Marks' | translate }}">
 
                             <small class="text-danger">
-                                {{ (form.inputerror.chemistry || '') | translate }}
+                                {{ (form.inputerror.chemistry || '') | validationTranslate }}
                             </small>
                         </div>
 
@@ -160,7 +160,7 @@
                                 placeholder="{{ 'Maths Marks' | translate }}">
 
                             <small class="text-danger">
-                                {{ (form.inputerror.maths || '') | translate }}
+                                {{ (form.inputerror.maths || '') | validationTranslate }}
                             </small>
                         </div>
 

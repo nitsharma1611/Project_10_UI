@@ -52,7 +52,7 @@
 <div *ngIf="!form.error && form.message"
      class="alert alert-success alert-dismissible fade show position-relative">
 
-    {{ (form.message || '') | translate }}
+    {{ (form.message || '') | validationTranslate }}
 
     <button type="button"
             class="close"
@@ -66,7 +66,7 @@
 <div *ngIf="form.error && form.message"
      class="alert alert-danger alert-dismissible fade show position-relative">
 
-    {{ (form.message || '') | translate }}
+    {{ (form.message || '') | validationTranslate }}
 
     <button type="button"
             class="close"
@@ -121,7 +121,7 @@
                     </th>
 
                     <th>#</th>
-                    <th>{{ 'Roll_No' | translate }}</th>
+                    <th>{{ 'Roll No' | translate }}</th>
                     <th>{{ 'Name' | translate }}</th>
                     <th>{{ 'Physics' | translate }}</th>
                     <th>{{ 'Chemistry' | translate }}</th>

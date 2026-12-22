@@ -32,7 +32,7 @@
 <div *ngIf="!form.error && form.message"
      class="alert alert-success alert-dismissible fade show position-relative">
 
-    {{ (form.message || '') | translate }}
+    {{ (form.message || '') | validationTranslate }}
 
     <button type="button"
             class="close"
@@ -46,7 +46,7 @@
 <div *ngIf="form.error && form.message"
      class="alert alert-danger alert-dismissible fade show position-relative">
 
-    {{ (form.message || '') | translate }}
+    {{ (form.message || '') | validationTranslate }}
 
     <button type="button"
             class="close"
@@ -81,7 +81,7 @@
                             </select>
 
                             <small class="text-danger">
-                                {{ (form.inputerror.courseId || '') | translate }}
+                                {{ (form.inputerror.courseId || '') | validationTranslate }}
                             </small>
                         </div>
 
@@ -107,7 +107,7 @@
                             </select>
 
                             <small class="text-danger">
-                                {{ (form.inputerror.subjectId || '') | translate }}
+                                {{ (form.inputerror.subjectId || '') | validationTranslate }}
                             </small>
                         </div>
 
@@ -137,7 +137,7 @@
                             </select>
 
                             <small class="text-danger">
-                                {{ (form.inputerror.semester || '') | translate }}
+                                {{ (form.inputerror.semester || '') | validationTranslate }}
                             </small>
 
                         </div>
@@ -157,7 +157,7 @@
                                 [ngModel]="form.data.examDate | date:'yyyy-MM-dd'">
 
                             <small class="text-danger">
-                                {{ (form.inputerror.examDate || '') | translate }}
+                                {{ (form.inputerror.examDate || '') | validationTranslate }}
                             </small>
 
                         </div>
@@ -180,21 +180,21 @@
         </option>
 
         <option value="08:00 AM to 11:00 AM">
-            {{ 'Values.08:00 AM to 11:00 AM' | translate }}
+            {{ '08:00 AM to 11:00 AM' | translate }}
         </option>
 
         <option value="12:00 PM to 03:00 PM">
-            {{ 'Values.12:00 PM to 03:00 PM' | translate }}
+            {{ '12:00 PM to 03:00 PM' | translate }}
         </option>
 
         <option value="04:00 PM to 07:00 PM">
-            {{ 'Values.04:00 PM to 07:00 PM' | translate }}
+            {{ '04:00 PM to 07:00 PM' | translate }}
         </option>
 
     </select>
 
     <small class="text-danger">
-        {{ (form.inputerror.examTime || '') | translate }}
+        {{ (form.inputerror.examTime || '') | validationTranslate }}
     </small>
 
 </div>
@@ -215,7 +215,7 @@
                             </textarea>
 
                             <small class="text-danger">
-                                {{ (form.inputerror.description || '') | translate }}
+                                {{ (form.inputerror.description || '') | validationTranslate }}
                             </small>
 
                         </div>

@@ -45,7 +45,7 @@
                             <div *ngIf="!form.error && form.message"
                                  class="alert alert-success alert-dismissible fade show position-relative">
 
-                                {{ (form.message || '') | translate }}
+                                {{ (form.message || '') | validationTranslate }}
 
                                 <button type="button"
                                         class="close"
@@ -62,7 +62,7 @@
                             <div *ngIf="form.error && form.message"
                                  class="alert alert-danger alert-dismissible fade show position-relative">
 
-                                {{ (form.message || '') | translate }}
+                                {{ (form.message || '') | validationTranslate }}
 
                                 <button type="button"
                                         class="close"
@@ -97,7 +97,7 @@
                                            placeholder="{{ 'Enter Brand' | translate }}">
 
                                     <small class="text-danger">
-                                        {{ (form.inputerror.brand || '') | translate }}
+                                        {{ (form.inputerror.brand || '') | validationTranslate }}
                                     </small>
 
                                 </div>
@@ -122,7 +122,7 @@
                                            placeholder="{{ 'Enter Model' | translate }}">
 
                                     <small class="text-danger">
-                                        {{ (form.inputerror.model || '') | translate }}
+                                        {{ (form.inputerror.model || '') | validationTranslate }}
                                     </small>
 
                                 </div>
@@ -147,7 +147,7 @@
                                            placeholder="{{ 'Enter Color' | translate }}">
 
                                     <small class="text-danger">
-                                        {{ (form.inputerror.color || '') | translate }}
+                                        {{ (form.inputerror.color || '') | validationTranslate }}
                                     </small>
 
                                 </div>
@@ -172,7 +172,7 @@
                                            placeholder="{{ 'Enter Registration No' | translate }}">
 
                                     <small class="text-danger">
-                                        {{ (form.inputerror.registrationNo || '') | translate }}
+                                        {{ (form.inputerror.registrationNo || '') | validationTranslate }}
                                     </small>
 
                                 </div>
@@ -198,7 +198,7 @@
                                            placeholder="{{ 'Enter Year' | translate }}">
 
                                     <small class="text-danger">
-                                        {{ (form.inputerror.year || '') | translate }}
+                                        {{ (form.inputerror.year || '') | validationTranslate }}
                                     </small>
 
                                 </div>

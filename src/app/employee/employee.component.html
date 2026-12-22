@@ -35,7 +35,7 @@
                     <div *ngIf="!form.error && form.message"
                          class="alert alert-success alert-dismissible fade show position-relative">
 
-                        {{ (form.message || '') | translate }}
+                        {{ (form.message || '') | validationTranslate }}
 
                         <button type="button"
                                 class="close"
@@ -50,7 +50,7 @@
                     <div *ngIf="form.error && form.message"
                          class="alert alert-danger alert-dismissible fade show position-relative">
 
-                        {{ (form.message || '') | translate }}
+                        {{ (form.message || '') | validationTranslate }}
 
                         <button type="button"
                                 class="close"
@@ -77,7 +77,7 @@
                                    placeholder="{{ 'Enter Employee Name' | translate }}">
 
                             <small class="text-danger">
-                                {{ (form.inputerror.name || '') | translate }}
+                                {{ (form.inputerror.name || '') | validationTranslate }}
                             </small>
 
                         </div>
@@ -96,7 +96,7 @@
                                    placeholder="{{ 'Enter Department' | translate }}">
 
                             <small class="text-danger">
-                                {{ (form.inputerror.department || '') | translate }}
+                                {{ (form.inputerror.department || '') | validationTranslate }}
                             </small>
 
                         </div>
@@ -115,7 +115,7 @@
                                    placeholder="{{ 'Enter Salary' | translate }}">
 
                             <small class="text-danger">
-                                {{ (form.inputerror.salary || '') | translate }}
+                                {{ (form.inputerror.salary || '') | validationTranslate }}
                             </small>
 
                         </div>
@@ -137,7 +137,7 @@
                                    >
 
                             <small class="text-danger">
-                                {{ (form.inputerror.joiningDate || '') | translate }}
+                                {{ (form.inputerror.joiningDate || '') | validationTranslate }}
                             </small>
 
                         </div>
