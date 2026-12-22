@@ -41,6 +41,8 @@ import { VehicleComponent } from './vehicle/vehicle.component';
 import { VehicleListComponent } from './vehicle/vehicle-list.component';
 import { MovieComponent } from './movie/movie.component';
 import { MovieListComponent } from './movie/movie-list.component';
+import { BusComponent } from './bus/bus.component';
+import { BusListComponent } from './bus/bus-list.component';
 
 
 
@@ -282,6 +284,20 @@ const routes: Routes = [
     path: 'movieList',
     component: MovieListComponent
   }
+
+,{
+    path: 'bus',
+    component: BusComponent
+  },
+  {
+    path: 'bus/:id',
+    component: BusComponent
+  },
+  {
+    path: 'busList',
+    component: BusListComponent
+  }
+
 ];
 
 @NgModule({
