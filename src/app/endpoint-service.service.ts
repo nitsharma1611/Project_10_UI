@@ -25,4 +25,6 @@ export class EndpointServiceService {
     public HOSPITAL = this.SERVER_URL + "/Hospital";
     public VEHICLE = this.SERVER_URL + "/Vehicle";
     public MOVIE = this.SERVER_URL + "/Movie";
+    public BUS = this.SERVER_URL + "/Bus";
+
 }

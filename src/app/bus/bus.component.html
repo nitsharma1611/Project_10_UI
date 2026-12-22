@@ -1,0 +1,255 @@
+<div class="form-page">
+
+    <app-navbar></app-navbar>
+
+    <main class="form-content">
+
+        <div class="container py-5">
+
+            <div class="row justify-content-center">
+
+                <div class="col-lg-8 col-md-10 col-sm-11">
+
+                    <div class="card shadow-lg border-0 rounded-4">
+
+                        <!-- Header -->
+                        <div class="card-header text-center text-white py-4"
+                            style="background: linear-gradient(90deg,#2952CC,#1DA1F2);">
+
+                            <h2 class="fw-bold mb-1">
+
+
+                                <i class="bi bi-bus-front-fill me-1"> </i>
+
+
+                                <span *ngIf="!form.data.id">
+                                    {{ 'Add Bus' | translate }}
+                                </span>
+
+                                <span *ngIf="form.data.id > 0">
+                                    {{ 'Update Bus' | translate }}
+                                </span>
+
+                            </h2>
+
+                            <small>
+                                {{ 'Enter bus details' | translate }}
+                            </small>
+
+                        </div>
+
+                        <!-- Body -->
+                        <div class="card-body p-4">
+
+                            <!-- Success Message -->
+                            <div *ngIf="!form.error && form.message"
+                                class="alert alert-success alert-dismissible fade show position-relative">
+
+                                {{ (form.message || '') | validationTranslate }}
+
+                                <button type="button" class="close" (click)="form.message = ''"
+                                    style="position:absolute; right:15px; top:8px; border:none; background:transparent; font-size:24px;">
+
+                                    &times;
+
+                                </button>
+
+                            </div>
+
+                            <!-- Error Message -->
+                            <div *ngIf="form.error && form.message"
+                                class="alert alert-danger alert-dismissible fade show position-relative">
+
+                                {{ (form.message || '') | validationTranslate }}
+
+                                <button type="button" class="close" (click)="form.message = ''"
+                                    style="position:absolute; right:15px; top:8px; border:none; background:transparent; font-size:24px;">
+
+                                    &times;
+
+                                </button>
+
+                            </div>
+
+                            <div class="row">
+
+                                <!-- Bus Number -->
+                                <div class="col-md-6 mb-3">
+
+                                    <label for="busNumber" class="form-label fw-semibold">
+
+                                        <i class="bi bi-tag-fill me-1"></i>
+
+                                        {{ 'Bus Number' | translate }}
+
+                                        <span class="text-danger">*</span>
+
+                                    </label>
+
+                                    <input type="text" class="form-control" id="busNumber" name="busNumber"
+                                        [(ngModel)]="form.data.busNumber"
+                                        placeholder="{{ 'Enter Bus Number' | translate }}">
+
+                                    <small class="text-danger">
+                                        {{ (form.inputerror.busNumber || '') | validationTranslate }}
+                                    </small>
+
+                                </div>
+
+                                <!-- Route -->
+                                <div class="col-md-6 mb-3">
+
+                                    <label for="route" class="form-label fw-semibold">
+
+                                        <i class="bi bi-signpost-2 me-1" aria-hidden="true"></i>
+
+                                        {{ 'Route' | translate }}
+
+                                        <span class="text-danger">*</span>
+
+                                    </label>
+
+                                    <input type="text" class="form-control" id="route" name="route" [(ngModel)]="form.data.route"
+                                        placeholder="{{ 'Enter Route' | translate }}">
+
+                                    <small class="text-danger">
+                                        {{ (form.inputerror.route || '') | validationTranslate }}
+                                    </small>
+
+                                </div>
+
+                                <!-- Capacity -->
+                                <div class="col-md-6 mb-3">
+
+                                    <label for="capacity" class="form-label fw-semibold">
+
+                                        <i class="bi bi-people-fill me-1" aria-hidden="true"></i>
+
+                                        {{ 'Capacity' | translate }}
+
+                                        <span class="text-danger">*</span>
+
+                                    </label>
+
+                                    <input type="number" step="1" class="form-control" id="capacity" name="capacity"
+                                        [(ngModel)]="form.data.capacity"
+                                        placeholder="{{ 'Enter Capacity' | translate }}">
+
+                                    <small class="text-danger">
+                                        {{ (form.inputerror.capacity || '') | validationTranslate }}
+                                    </small>
+
+                                </div>
+
+                                <!-- Departure Time -->
+                                <div class="col-md-6 mb-3">
+
+                                    <label for="departureTime" class="form-label fw-semibold">
+
+                                        <i class="bi bi-clock me-1" aria-hidden="true"></i>
+
+                                        {{ 'Departure Time' | translate }}
+
+                                        <span class="text-danger">*</span>
+
+                                    </label>
+
+                                    <input type="time" step="1" class="form-control" id="departureTime" name="departureTime"
+                                        [(ngModel)]="form.data.departureTime"
+                                        [attr.aria-label]="'Enter Departure Time' | translate"
+                                        [title]="'Enter Departure Time' | translate">
+
+                                    <small class="text-danger">
+                                        {{ (form.inputerror.departureTime || '') | validationTranslate }}
+                                    </small>
+
+                                </div>
+
+
+
+                            </div>
+
+                            <hr>
+
+                            <!-- Buttons -->
+                            <div class="row">
+
+                                <!-- ADD MODE -->
+                                <ng-container *ngIf="!form.data.id">
+
+                                    <div class="col-6">
+
+                                        <button type="button" class="btn btn-primary w-100 rounded-3"
+                                            (click)="submit()">
+
+                                            <i class="bi bi-save me-1"></i>
+
+                                            {{ 'Save' | translate }}
+
+                                        </button>
+
+                                    </div>
+
+                                    <div class="col-6">
+
+                                        <button type="button" class="btn btn-outline-secondary w-100 rounded-3"
+                                            (click)="reset()">
+
+                                            <i class="bi bi-arrow-counterclockwise me-1"></i>
+
+                                            {{ 'Reset' | translate }}
+
+                                        </button>
+
+                                    </div>
+
+                                </ng-container>
+
+                                <!-- EDIT MODE -->
+                                <ng-container *ngIf="form.data.id">
+
+                                    <div class="col-6">
+
+                                        <button type="button" class="btn btn-success w-100 rounded-3"
+                                            (click)="submit()">
+
+                                            <i class="bi bi-pencil-square me-1"></i>
+
+                                            {{ 'Update' | translate }}
+
+                                        </button>
+
+                                    </div>
+
+                                    <div class="col-6">
+
+                                        <button type="button" (click)="forward('/busList')"
+                                            class="btn btn-outline-secondary w-100 rounded-3">
+
+                                            <i class="bi bi-list-ul me-1"></i>
+
+                                            {{ 'List' | translate }}
+
+                                        </button>
+
+                                    </div>
+
+                                </ng-container>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <app-footer></app-footer>
+
+</div>

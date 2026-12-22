@@ -58,6 +58,8 @@ import { VehicleComponent } from './vehicle/vehicle.component';
 import { VehicleListComponent } from './vehicle/vehicle-list.component';
 import { MovieComponent } from './movie/movie.component';
 import { MovieListComponent } from './movie/movie-list.component';
+import { BusComponent } from './bus/bus.component';
+import { BusListComponent } from './bus/bus-list.component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
@@ -121,7 +123,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     VehicleComponent,
     VehicleListComponent,
     MovieComponent,
-    MovieListComponent
+    MovieListComponent,
+    BusComponent,
+    BusListComponent
   ],
   imports: [
      BrowserModule,             // Browser support
