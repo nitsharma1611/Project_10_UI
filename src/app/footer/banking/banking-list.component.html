@@ -15,11 +15,11 @@
         <div class="text-center mb-3" style="min-height: 30px;">
 
             <h5 class="text-success" *ngIf="!form.error && form.message">
-                {{ (form.message || '') | translate }}
+                {{ (form.message || '') | validationTranslate }}
             </h5>
 
             <h5 class="text-danger" *ngIf="form.error && form.message">
-                {{ (form.message || '') | translate }}
+                {{ (form.message || '') | validationTranslate }}
             </h5>
 
         </div>
@@ -77,10 +77,10 @@
                                        (change)="checkUncheckAll($event)">
                             </th>
 
-                            <th>{{ 'S_No' | translate }}</th>
-                            <th>{{ 'Account_No' | translate }}</th>
-                            <th>{{ 'Holder_Name' | translate }}</th>
-                            <th>{{ 'Account_Type' | translate }}</th>
+                            <th>{{ 'S.No.' | translate }}</th>
+                            <th>{{ 'Account No' | translate }}</th>
+                            <th>{{ 'Holder Name' | translate }}</th>
+                            <th>{{ 'Account Type' | translate }}</th>
                             <th>{{ 'Balance' | translate }}</th>
                             <th>{{ 'Branch' | translate }}</th>
                             <th>{{ 'Edit' | translate }}</th>
@@ -107,7 +107,7 @@
 
                             <td>{{ b.holderName }}</td>
 
-                            <td>{{ b.accountType }}</td>
+                            <td>{{ b.accountType | translate }}</td>
 
                             <td>{{ b.balance }}</td>
 

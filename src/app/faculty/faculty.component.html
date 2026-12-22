@@ -32,7 +32,7 @@
 <div *ngIf="!form.error && form.message"
      class="alert alert-success alert-dismissible fade show position-relative">
 
-    {{ (form.message || '') | translate }}
+    {{ (form.message || '') | validationTranslate }}
 
     <button type="button"
             class="close"
@@ -46,7 +46,7 @@
 <div *ngIf="form.error && form.message"
      class="alert alert-danger alert-dismissible fade show position-relative">
 
-    {{ (form.message || '') | translate }}
+    {{ (form.message || '') | validationTranslate }}
 
     <button type="button"
             class="close"
@@ -72,7 +72,7 @@
                                 placeholder="{{ 'Enter First Name' | translate }}">
 
                             <small class="text-danger">
-                                {{ (form.inputerror.firstName || '') | translate }}
+                                {{ (form.inputerror.firstName || '') | validationTranslate }}
                             </small>
                         </div>
 
@@ -90,7 +90,7 @@
                                 placeholder="{{ 'Enter Last Name' | translate }}">
 
                             <small class="text-danger">
-                                {{ (form.inputerror.lastName || '') | translate }}
+                                {{ (form.inputerror.lastName || '') | validationTranslate }}
                             </small>
                         </div>
 
@@ -108,7 +108,7 @@
                                 placeholder="{{ 'Enter Email ID' | translate }}">
 
                             <small class="text-danger">
-                                {{ (form.inputerror.email || '') | translate }}
+                                {{ (form.inputerror.email || '') | validationTranslate }}
                             </small>
                         </div>
 
@@ -126,7 +126,7 @@
                                 [ngModel]="form.data.dob | date:'yyyy-MM-dd'">
 
                             <small class="text-danger">
-                                {{ (form.inputerror.dob || '') | translate }}
+                                {{ (form.inputerror.dob || '') | validationTranslate }}
                             </small>
                         </div>
 
@@ -148,7 +148,7 @@
                             </select>
 
                             <small class="text-danger">
-                                {{ (form.inputerror.gender || '') | translate }}
+                                {{ (form.inputerror.gender || '') | validationTranslate }}
                             </small>
                         </div>
 
@@ -167,7 +167,7 @@
                                 placeholder="{{ 'Enter Mobile No' | translate }}">
 
                             <small class="text-danger">
-                                {{ (form.inputerror.phoneNo || '') | translate }}
+                                {{ (form.inputerror.phoneNo || '') | validationTranslate }}
                             </small>
                         </div>
 
@@ -185,7 +185,7 @@
                                 placeholder="{{ 'Enter Qualification' | translate }}">
 
                             <small class="text-danger">
-                                {{ (form.inputerror.qualification || '') | translate }}
+                                {{ (form.inputerror.qualification || '') | validationTranslate }}
                             </small>
                         </div>
 
@@ -213,7 +213,7 @@
                             </select>
 
                             <small class="text-danger">
-                                {{ (form.inputerror.collegeId || '') | translate }}
+                                {{ (form.inputerror.collegeId || '') | validationTranslate }}
                             </small>
                         </div>
 
@@ -241,7 +241,7 @@
                             </select>
 
                             <small class="text-danger">
-                                {{ (form.inputerror.courseId || '') | translate }}
+                                {{ (form.inputerror.courseId || '') | validationTranslate }}
                             </small>
                         </div>
 
@@ -269,7 +269,7 @@
                             </select>
 
                             <small class="text-danger">
-                                {{ (form.inputerror.subjectId || '') | translate }}
+                                {{ (form.inputerror.subjectId || '') | validationTranslate }}
                             </small>
                         </div>
 

@@ -52,11 +52,11 @@
         <div class="text-center mb-3" style="min-height: 30px;">
 
             <h5 class="text-success" *ngIf="!form.error && form.message">
-                {{ (form.message || '') | translate }}
+                {{ (form.message || '') | validationTranslate }}
             </h5>
 
             <h5 class="text-danger" *ngIf="form.error && form.message">
-                {{ (form.message || '') | translate }}
+                {{ (form.message || '') | validationTranslate }}
             </h5>
 
         </div>
@@ -178,7 +178,7 @@
                                 <button class="btn btn-warning btn-sm"
                                         (click)="forward('/hospital/' + p.id)">
                                     <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>
-                                    {{ '.Edit' | translate }}
+                                    {{ 'Edit' | translate }}
                                 </button>
 
                             </td>

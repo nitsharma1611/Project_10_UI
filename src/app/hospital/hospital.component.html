@@ -43,7 +43,7 @@
                             <div *ngIf="!form.error && form.message"
                                  class="alert alert-success alert-dismissible fade show position-relative">
 
-                                {{ (form.message || '') | translate }}
+                                {{ (form.message || '') | validationTranslate }}
 
                                 <button type="button"
                                         class="close"
@@ -60,7 +60,7 @@
                             <div *ngIf="form.error && form.message"
                                  class="alert alert-danger alert-dismissible fade show position-relative">
 
-                                {{ (form.message || '') | translate }}
+                                {{ (form.message || '') | validationTranslate }}
 
                                 <button type="button"
                                         class="close"
@@ -96,7 +96,7 @@
                                            placeholder="{{ 'Enter Name' | translate }}">
 
                                     <small class="text-danger">
-                                        {{ (form.inputerror.name || '') | translate }}
+                                        {{ (form.inputerror.name || '') | validationTranslate }}
                                     </small>
 
                                 </div>
@@ -122,7 +122,7 @@
                                            placeholder="{{ 'Enter Disease' | translate }}">
 
                                     <small class="text-danger">
-                                        {{ (form.inputerror.disease || '') | translate }}
+                                        {{ (form.inputerror.disease || '') | validationTranslate }}
                                     </small>
 
                                 </div>
@@ -135,7 +135,7 @@
                                         <i class="bi bi-droplet-fill me-1"
                                            aria-hidden="true"></i>
 
-                                        {{ 'BloodGroup' | translate }}
+                                        {{ 'Blood Group' | translate }}
 
                                         <span class="text-danger">*</span>
 
@@ -159,7 +159,7 @@
                                     </select>
 
                                     <small class="text-danger">
-                                        {{ (form.inputerror.bloodGroup || '') | translate }}
+                                        {{ (form.inputerror.bloodGroup || '') | validationTranslate }}
                                     </small>
 
                                 </div>
@@ -188,7 +188,7 @@
                                            placeholder="{{ 'Enter Age' | translate }}">
 
                                     <small class="text-danger">
-                                        {{ (form.inputerror.age || '') | translate }}
+                                        {{ (form.inputerror.age || '') | validationTranslate }}
                                     </small>
 
                                 </div>

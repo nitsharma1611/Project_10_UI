@@ -19,7 +19,7 @@
 <div *ngIf="!form.error && form.message"
      class="alert alert-success alert-dismissible fade show position-relative">
 
-    {{ (form.message || '') | translate }}
+    {{ (form.message || '') | validationTranslate }}
 
     <button type="button"
             class="close"
@@ -33,7 +33,7 @@
 <div *ngIf="form.error && form.message"
      class="alert alert-danger alert-dismissible fade show position-relative">
 
-    {{ (form.message || '') | translate }}
+    {{ (form.message || '') | validationTranslate }}
 
     <button type="button"
             class="close"
@@ -58,10 +58,10 @@
                             class="form-control"
                             name="rollNo"
                             [(ngModel)]="form.data.rollNo"
-                            placeholder="{{ 'Enter Roll Number' | translate }}">
+                            placeholder="{{ 'Enter Roll No' | translate }}">
 
                         <small class="text-danger">
-                            {{ (form.inputerror.rollNo || '') | translate }}
+                            {{ (form.inputerror.rollNo || '') | validationTranslate }}
                         </small>
 
                     </div>
@@ -109,7 +109,7 @@
     </div>
 
     <div class="col-6 text-end">
-        <strong>{{ 'Roll_No' | translate }} :</strong>
+        <strong>{{ 'Roll No' | translate }} :</strong>
         {{form.list.rollNo}}
     </div>
 

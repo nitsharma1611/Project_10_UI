@@ -153,13 +153,13 @@
 
                 <div *ngIf="form.error" class="alert alert-danger mb-0">
 
-                    {{ (form.message || '') | translate }}
+                    {{ (form.message || '') | validationTranslate }}
 
                 </div>
 
                 <div *ngIf="!form.error && form.message" class="alert alert-success mb-0">
 
-                    {{ (form.message || '') | translate }}
+                    {{ (form.message || '') | validationTranslate }}
 
                 </div>
 

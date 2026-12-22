@@ -51,11 +51,11 @@
     <div class="text-center mb-3" style="min-height:30px;">
 
         <h5 class="text-success" *ngIf="!form.error && form.message">
-            {{ (form.message || '') | translate }}
+            {{ (form.message || '') | validationTranslate }}
         </h5>
 
         <h5 class="text-danger" *ngIf="form.error && form.message">
-            {{ (form.message || '') | translate }}
+            {{ (form.message || '') | validationTranslate }}
         </h5>
 
     </div>
@@ -114,7 +114,7 @@
                         <th>#</th>
                         <th>{{ 'First Name' | translate }}</th>
                         <th>{{ 'Last Name' | translate }}</th>
-                        <th>{{ 'DOB' | translate }}</th>
+                        <th>{{ 'Date of Birth' | translate }}</th>
                         <th>{{ 'Gender' | translate }}</th>
                         <th>{{ 'Phone' | translate }}</th>
                         <th>{{ 'Email' | translate }}</th>
@@ -143,7 +143,7 @@
                         <td>{{m.firstName}}</td>
                         <td>{{m.lastName}}</td>
                         <td>{{m.dob | date:'dd-MM-yyyy'}}</td>
-                        <td>{{ ('Values.' + m.gender) | translate }}</td>
+                        <td>{{ m.gender | translate }}</td>
                         <td>{{m.phoneNo}}</td>
                         <td>{{m.email}}</td>
                         <td>{{m.qualification}}</td>

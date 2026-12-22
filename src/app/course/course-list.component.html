@@ -50,11 +50,11 @@
     <!-- Messages -->
     <div class="text-center mb-3" style="min-height:30px;">
         <h5 class="text-success" *ngIf="!form.error && form.message">
-            {{ (form.message || '') | translate }}
+            {{ (form.message || '') | validationTranslate }}
         </h5>
 
         <h5 class="text-danger" *ngIf="form.error && form.message">
-            {{ (form.message || '') | translate }}
+            {{ (form.message || '') | validationTranslate }}
         </h5>
     </div>
 
@@ -129,7 +129,7 @@
 
                         <td>{{(form.pageNo*5)+i+1}}</td>
                         <td>{{m.name}}</td>
-                        <td>{{m.duration}}</td>
+                        <td>{{ m.duration | validationTranslate }}</td>
                         <td>{{m.description}}</td>
 
                         <td>

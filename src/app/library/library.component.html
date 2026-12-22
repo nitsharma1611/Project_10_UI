@@ -45,7 +45,7 @@
 
                                 <i class="bi bi-check-circle-fill me-2"></i>
 
-                                {{ (form.message || '') | translate }}
+                                {{ (form.message || '') | validationTranslate }}
 
                                 <button type="button"
                                         class="btn-close"
@@ -60,7 +60,7 @@
 
                                 <i class="bi bi-exclamation-circle-fill me-2"></i>
 
-                                {{ (form.message || '') | translate }}
+                                {{ (form.message || '') | validationTranslate }}
 
                                 <button type="button"
                                         class="btn-close"
@@ -90,7 +90,7 @@
                                            placeholder="{{ 'Enter Title' | translate }}">
 
                                     <small class="text-danger">
-                                        {{ (form.inputerror.title || '') | translate }}
+                                        {{ (form.inputerror.title || '') | validationTranslate }}
                                     </small>
 
                                 </div>
@@ -114,7 +114,7 @@
                                            placeholder="{{ 'Enter Author' | translate }}">
 
                                     <small class="text-danger">
-                                        {{ (form.inputerror.author || '') | translate }}
+                                        {{ (form.inputerror.author || '') | validationTranslate }}
                                     </small>
 
                                 </div>
@@ -139,7 +139,7 @@
                                            placeholder="{{ 'Enter Price' | translate }}">
 
                                     <small class="text-danger">
-                                        {{ (form.inputerror.price || '') | translate }}
+                                        {{ (form.inputerror.price || '') | validationTranslate }}
                                     </small>
 
                                 </div>
@@ -175,7 +175,7 @@
                                     </select>
 
                                     <small class="text-danger">
-                                        {{ (form.inputerror.availabilty || '') | translate }}
+                                        {{ (form.inputerror.availabilty || '') | validationTranslate }}
                                     </small>
 
                                 </div>
