@@ -9,6 +9,7 @@ import { DaterangeService } from '../daterange.service';
 })
 export class SignupComponent implements OnInit{
 maxDOB: string = '';
+minDOB: string = '';
   endpoint = "http://localhost:8080/Auth/signUp";
 
   form: any = {
@@ -19,7 +20,7 @@ maxDOB: string = '';
   };
 
   constructor(private httpService: HttpServiceService, private router: Router,
-      private dateRangeService: DaterangeService) {
+      private daterangeService: DaterangeService) {
   }
 
  // DOB Date Range
@@ -28,7 +29,10 @@ maxDOB: string = '';
  
 
     // Minimum 18 Years Age
-    this.maxDOB = this.dateRangeService.getDOBMaxDate();
+let range = this.daterangeService.getDateRange(-100, -18);
+
+this.minDOB = range.min;
+this.maxDOB = range.max;
 
   }
 

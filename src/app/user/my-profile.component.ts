@@ -1,3 +1,4 @@
+
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { BaseCtl } from '../base.component';
@@ -12,6 +13,7 @@ import { HttpClient } from '@angular/common/http';
 export class MyprofileComponent extends BaseCtl implements OnInit {
 
   maxDOB: string = '';
+  minDOB: string = '';
   fileToUpload: File | null = null;
   imagePreview: any = null;
 
@@ -29,7 +31,11 @@ export class MyprofileComponent extends BaseCtl implements OnInit {
 
     super.ngOnInit();
 
-    this.maxDOB = this.daterangeService.getDOBMaxDate();
+    // DOB: Age between 18 and 100 years
+    let range = this.daterangeService.getDateRange(-100, -18);
+
+    this.minDOB = range.min;
+    this.maxDOB = range.max;
 
     // Call preload from BaseCtl
     this.preload();
@@ -66,15 +72,6 @@ export class MyprofileComponent extends BaseCtl implements OnInit {
         if (res.success) {
 
           _self.form.data = res.result.data;
-
-          if (_self.form.data.dob) {
-
-            _self.form.data.dob =
-              new Date(_self.form.data.dob)
-                .toISOString()
-                .split('T')[0];
-
-          }
 
         } else {
 

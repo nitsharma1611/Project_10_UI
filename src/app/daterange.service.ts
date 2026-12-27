@@ -1,4 +1,3 @@
-
 import { Injectable } from '@angular/core';
 
 @Injectable({
@@ -6,36 +5,45 @@ import { Injectable } from '@angular/core';
 })
 export class DaterangeService {
 
-  // Common date formatter
+  // Common Date Formatter (yyyy-MM-dd)
   formatDate(date: Date): string {
+
     return date.getFullYear() + '-' +
       String(date.getMonth() + 1).padStart(2, '0') + '-' +
       String(date.getDate()).padStart(2, '0');
+
   }
 
-  // Joining Date: Last 30 years
-  getJoiningDateRange() {
+  // Common Date Method with Leap Year Handling
+  getDate(year: number = 0): string {
 
-    let today = new Date();
+    let date = new Date();
 
-    let minDate = new Date();
-    minDate.setFullYear(today.getFullYear() - 30);
+    // Store original month
+    let originalMonth = date.getMonth();
+
+    // Calculate past or future year
+    date.setFullYear(date.getFullYear() + year);
+
+    // Handle Leap Year Date Overflow
+    if (date.getMonth() !== originalMonth) {
+
+      date.setDate(0);
+
+    }
+
+    return this.formatDate(date);
+
+  }
+
+  // Common Date Range Method
+  getDateRange(minYear: number, maxYear: number = 0) {
 
     return {
-      min: this.formatDate(minDate),
-      max: this.formatDate(today)
+      min: this.getDate(minYear),
+      max: this.getDate(maxYear)
     };
-  }
 
-  // DOB: Minimum 18 years age
-  getDOBMaxDate(): string {
-
-    let today = new Date();
-
-    let maxDate = new Date();
-    maxDate.setFullYear(today.getFullYear() - 18);
-
-    return this.formatDate(maxDate);
   }
 
 }
