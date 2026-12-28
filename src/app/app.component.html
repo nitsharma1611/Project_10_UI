@@ -1,1 +1,9 @@
-<router-outlet></router-outlet>
+<div class="d-flex flex-column min-vh-100">
+  <app-navbar class="d-block sticky-md-top flex-shrink-0"></app-navbar>
+
+  <div class="row g-0 flex-grow-1">
+    <router-outlet class="d-none"></router-outlet>
+  </div>
+
+  <app-footer class="d-block flex-shrink-0"></app-footer>
+</div>

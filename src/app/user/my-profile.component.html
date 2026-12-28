@@ -1,221 +1,212 @@
-<div class="form-page">
-    <app-navbar></app-navbar>
-    <main class="form-content">
-        <div class="container d-flex justify-content-center py-4">
+<main class="pb-3">
+    <div class="container d-flex justify-content-center py-4">
 
-            <div class="card shadow-lg border-0 w-100" style="max-width:700px; border-radius:15px;">
+        <div class="card shadow-lg border-0 w-100" style="max-width:700px; border-radius:15px;">
 
-                <!-- Header -->
-                <div class="card-header text-center text-white py-3"
-                    style="background:linear-gradient(135deg,#0d6efd,#0a58ca);">
+            <!-- Header -->
+            <div class="card-header text-center text-white py-3"
+                style="background:linear-gradient(135deg,#0d6efd,#0a58ca);">
 
-                    <h3 class="fw-bold mb-0"><i class="bi bi-person-circle me-1" aria-hidden="true"></i> 
-                        {{ 'My Profile' | translate }}
-                    </h3>
+                <h3 class="fw-bold mb-0"><i class="bi bi-person-circle me-1" aria-hidden="true"></i>
+                    {{ 'My Profile' | translate }}
+                </h3>
+
+            </div>
+
+            <!-- Body -->
+            <div class="card-body p-4">
+
+                <!-- Message -->
+                <div *ngIf="!form.error && form.message"
+                    class="alert alert-success alert-dismissible fade show position-relative">
+
+                    {{ (form.message || '') | validationTranslate }}
+
+                    <button type="button" class="close" (click)="form.message = ''"
+                        style="position:absolute; right:15px; top:8px; border:none; background:transparent; font-size:24px;">
+                        &times;
+                    </button>
 
                 </div>
 
-                <!-- Body -->
-                <div class="card-body p-4">
+                <div *ngIf="form.error && form.message"
+                    class="alert alert-danger alert-dismissible fade show position-relative">
 
-                    <!-- Message -->
-                    <div *ngIf="!form.error && form.message"
-                        class="alert alert-success alert-dismissible fade show position-relative">
+                    {{ (form.message || '') | validationTranslate }}
 
-                        {{ (form.message || '') | validationTranslate }}
+                    <button type="button" class="close" (click)="form.message = ''"
+                        style="position:absolute; right:15px; top:8px; border:none; background:transparent; font-size:24px;">
+                        &times;
+                    </button>
 
-                        <button type="button" class="close" (click)="form.message = ''"
-                            style="position:absolute; right:15px; top:8px; border:none; background:transparent; font-size:24px;">
-                            &times;
-                        </button>
+                </div>
+                <ng-container *ngIf="form.data.id > 0">
+
+                    <div class="row align-items-center mb-4">
+
+                        <!-- Left Side : Profile Image -->
+                        <div class="col-md-6 text-center">
+
+
+
+                            <div class="mb-3">
+
+                                <!-- Selected Image -->
+                                <img *ngIf="imagePreview" [src]="imagePreview"
+                                    class="img-thumbnail rounded-circle shadow" width="120" height="120"
+                                    style="object-fit: cover;" alt="Selected Image">
+
+                                <!-- Existing Profile Image -->
+                                <img *ngIf="!imagePreview && form.data.id > 0"
+                                    [src]="'http://localhost:8080/User/profilePic/' + form.data.id"
+                                    (error)="setDefaultImage($event)" class="img-thumbnail rounded-circle shadow"
+                                    width="120" height="120" style="object-fit: cover;"
+                                    alt="{{ 'Profile Image' | translate }}">
+
+                            </div>
+
+                        </div>
+
+                        <!-- Right Side : Upload Image -->
+                        <div class="col-md-6 mt-3 mt-md-0">
+
+                            <label class="form-label fw-semibold"><i class="bi bi-image me-1" aria-hidden="true"></i>
+                                {{ 'Upload Profile Image' | translate }}
+                            </label>
+
+                            <input type="file" #fileInput class="form-control" accept="image/*"
+                                (change)="onFileSelect(fileInput.files)">
+
+
+
+                        </div>
 
                     </div>
 
-                    <div *ngIf="form.error && form.message"
-                        class="alert alert-danger alert-dismissible fade show position-relative">
+                    <hr class="mb-4">
 
-                        {{ (form.message || '') | validationTranslate }}
+                </ng-container>
+                <div class="row">
 
-                        <button type="button" class="close" (click)="form.message = ''"
-                            style="position:absolute; right:15px; top:8px; border:none; background:transparent; font-size:24px;">
-                            &times;
+                    <!-- First Name -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold"><i class="bi bi-person-fill me-1" aria-hidden="true"></i>
+                            {{ 'First Name' | translate }} <span class="text-danger">*</span>
+                        </label>
+
+                        <input type="text" class="form-control" name="firstName" [(ngModel)]="form.data.firstName"
+                            placeholder="{{ 'Enter First Name' | translate }}">
+
+                        <small class="text-danger">
+                            {{ (form.inputerror.firstName || '') | validationTranslate }}
+                        </small>
+                    </div>
+
+                    <!-- Last Name -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold"><i class="bi bi-person-fill me-1" aria-hidden="true"></i>
+                            {{ 'Last Name' | translate }} <span class="text-danger">*</span>
+                        </label>
+
+                        <input type="text" class="form-control" name="lastName" [(ngModel)]="form.data.lastName"
+                            placeholder="{{ 'Enter Last Name' | translate }}">
+
+                        <small class="text-danger">
+                            {{ (form.inputerror.lastName || '') | validationTranslate }}
+                        </small>
+                    </div>
+
+                    <!-- Login ID -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold"><i class="bi bi-envelope-fill me-1"
+                                aria-hidden="true"></i>
+                            {{ 'Login Id' | translate }} <span class="text-danger">*</span>
+                        </label>
+
+                        <input type="text" class="form-control" name="loginId" [(ngModel)]="form.data.loginId" readonly
+                            placeholder="{{ 'Enter Login Id' | translate }}">
+
+                        <small class="text-danger">
+                            {{ (form.inputerror.loginId || '') | validationTranslate }}
+                        </small>
+                    </div>
+                    <!-- Password -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold"><i class="bi bi-lock-fill me-1" aria-hidden="true"></i>
+                            {{ 'Password' | translate }} <span class="text-danger">*</span>
+                        </label>
+
+                        <input type="text" class="form-control" name="password" [(ngModel)]="form.data.password"
+                            placeholder="{{ 'Enter Password' | translate }}">
+
+                        <small class="text-danger">
+                            {{ (form.inputerror.password || '') | validationTranslate }}
+                        </small>
+                    </div>
+
+
+
+                    <!-- DOB -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold"><i class="bi bi-calendar-date me-1"
+                                aria-hidden="true"></i>
+                            {{ 'Date of Birth' | translate }} <span class="text-danger">*</span>
+                        </label>
+
+                        <input type="date" class="form-control" name="dob" [ngModel]="form.data.dob?.split('T')[0]"
+                            (ngModelChange)="form.data.dob = $event" [min]="minDOB" [max]="maxDOB">
+
+                        <small class="text-danger">
+                            {{ (form.inputerror.dob || '') | validationTranslate }}
+                        </small>
+                    </div>
+
+                    <!-- Gender -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold"><i class="bi bi-gender-ambiguous me-1"
+                                aria-hidden="true"></i>
+                            {{ 'Gender' | translate }} <span class="text-danger">*</span>
+                        </label>
+
+                        <select class="form-select" name="gender" [(ngModel)]="form.data.gender">
+
+                            <option value="undefined">{{ 'Select' | translate }}</option>
+                            <option value="Male">{{ 'Male' | translate }}</option>
+                            <option value="Female">{{ 'Female' | translate }}</option>
+                        </select>
+
+                        <small class="text-danger">
+                            {{ (form.inputerror.gender || '') | validationTranslate }}
+                        </small>
+                    </div>
+
+                    <!-- Phone and Alternate Mobile -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold"><i class="bi bi-telephone-fill me-1"
+                                aria-hidden="true"></i> {{ 'Phone No' | translate }}</label>
+                        <input type="text" class="form-control" [(ngModel)]="form.data.phone" name="phone"
+                            maxlength="10" placeholder="{{ 'Enter Phone No' | translate }}">
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold"><i class="bi bi-telephone-fill me-1"
+                                aria-hidden="true"></i> {{ 'Alternate Mobile No' | translate }}</label>
+                        <input type="text" class="form-control" [(ngModel)]="form.data.alternateMobile"
+                            name="alternateMob" maxlength="10" placeholder="{{ 'Enter Alternate Mobile' | translate }}">
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="d-flex flex-column flex-md-row justify-content-center gap-3 mt-3">
+
+                        <button class="btn btn-primary px-4" (click)="myProfile()">
+                            <i class="bi bi-save me-1" aria-hidden="true"></i>
+                            {{ 'Save' | translate }}
                         </button>
 
-                    </div>
-                     <ng-container *ngIf="form.data.id > 0">
-
-                                <div class="row align-items-center mb-4">
-
-                                    <!-- Left Side : Profile Image -->
-                                    <div class="col-md-6 text-center">
-
-                                        
-
-                                        <div class="mb-3">
-
-    <!-- Selected Image -->
-    <img *ngIf="imagePreview"
-         [src]="imagePreview"
-         class="img-thumbnail rounded-circle shadow"
-         width="120"
-         height="120"
-         style="object-fit: cover;"
-         alt="Selected Image">
-
-    <!-- Existing Profile Image -->
-    <img *ngIf="!imagePreview && form.data.id > 0"
-         [src]="'http://localhost:8080/User/profilePic/' + form.data.id"
-         (error)="setDefaultImage($event)"
-         class="img-thumbnail rounded-circle shadow"
-         width="120"
-         height="120"
-         style="object-fit: cover;"
-         alt="{{ 'Profile Image' | translate }}">
-
-</div>
-
-                                    </div>
-
-                                    <!-- Right Side : Upload Image -->
-                                    <div class="col-md-6 mt-3 mt-md-0">
-
-                                        <label class="form-label fw-semibold"><i class="bi bi-image me-1" aria-hidden="true"></i> 
-                                            {{ 'Upload Profile Image' | translate }}
-                                        </label>
-
-                                        <input type="file"
-                                               #fileInput
-                                               class="form-control"
-                                               accept="image/*"
-                                               (change)="onFileSelect(fileInput.files)">
-
-                                        
-
-                                    </div>
-
-                                </div>
-
-                                <hr class="mb-4">
-
-                            </ng-container>
-                    <div class="row">
-
-                        <!-- First Name -->
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold"><i class="bi bi-person-fill me-1" aria-hidden="true"></i> 
-                                {{ 'First Name' | translate }} <span class="text-danger">*</span>
-                            </label>
-
-                            <input type="text" class="form-control" name="firstName" [(ngModel)]="form.data.firstName"
-                                placeholder="{{ 'Enter First Name' | translate }}">
-
-                            <small class="text-danger">
-                                {{ (form.inputerror.firstName || '') | validationTranslate }}
-                            </small>
-                        </div>
-
-                        <!-- Last Name -->
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold"><i class="bi bi-person-fill me-1" aria-hidden="true"></i> 
-                                {{ 'Last Name' | translate }} <span class="text-danger">*</span>
-                            </label>
-
-                            <input type="text" class="form-control" name="lastName" [(ngModel)]="form.data.lastName"
-                                placeholder="{{ 'Enter Last Name' | translate }}">
-
-                            <small class="text-danger">
-                                {{ (form.inputerror.lastName || '') | validationTranslate }}
-                            </small>
-                        </div>
-
-                        <!-- Login ID -->
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold"><i class="bi bi-envelope-fill me-1" aria-hidden="true"></i> 
-                                {{ 'Login Id' | translate }} <span class="text-danger">*</span>
-                            </label>
-
-                            <input type="text" class="form-control" name="loginId" [(ngModel)]="form.data.loginId"
-                                readonly placeholder="{{ 'Enter Login Id' | translate }}">
-
-                            <small class="text-danger">
-                                {{ (form.inputerror.loginId || '') | validationTranslate }}
-                            </small>
-                        </div>
-                        <!-- Password -->
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold"><i class="bi bi-lock-fill me-1" aria-hidden="true"></i> 
-                                {{ 'Password' | translate }} <span class="text-danger">*</span>
-                            </label>
-
-                            <input type="text" class="form-control" name="password" [(ngModel)]="form.data.password"
-                              placeholder="{{ 'Enter Password' | translate }}">
-
-                            <small class="text-danger">
-                                {{ (form.inputerror.password || '') | validationTranslate }}
-                            </small>
-                        </div>
-
-
-
-                        <!-- DOB -->
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold"><i class="bi bi-calendar-date me-1" aria-hidden="true"></i> 
-                                {{ 'Date of Birth' | translate }} <span class="text-danger">*</span>
-                            </label>
-
-                            <input type="date" class="form-control" name="dob" [(ngModel)]="form.data.dob"
-                                [max]="maxDOB">
-
-                            <small class="text-danger">
-                                {{ (form.inputerror.dob || '') | validationTranslate }}
-                            </small>
-                        </div>
-
-                        <!-- Gender -->
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold"><i class="bi bi-gender-ambiguous me-1" aria-hidden="true"></i> 
-                                {{ 'Gender' | translate }} <span class="text-danger">*</span>
-                            </label>
-
-                            <select class="form-select" name="gender" [(ngModel)]="form.data.gender">
-
-                                <option value="undefined">{{ 'Select' | translate }}</option>
-                                <option value="Male">{{ 'Male' | translate }}</option>
-                                <option value="Female">{{ 'Female' | translate }}</option>
-                            </select>
-
-                            <small class="text-danger">
-                                {{ (form.inputerror.gender || '') | validationTranslate }}
-                            </small>
-                        </div>
-
-                        <!-- Phone and Alternate Mobile -->
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold"><i class="bi bi-telephone-fill me-1" aria-hidden="true"></i> {{ 'Phone No' | translate }}</label>
-                            <input type="text" class="form-control" [(ngModel)]="form.data.phone" name="phone"
-                                maxlength="10" placeholder="{{ 'Enter Phone No' | translate }}">
-                        </div>
-
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold"><i class="bi bi-telephone-fill me-1" aria-hidden="true"></i> {{ 'Alternate Mobile No' | translate }}</label>
-                            <input type="text" class="form-control" [(ngModel)]="form.data.alternateMobile"
-                                name="alternateMob" maxlength="10" placeholder="{{ 'Enter Alternate Mobile' | translate }}">
-                        </div>
-
-                        <!-- Buttons -->
-                        <div class="d-flex flex-column flex-md-row justify-content-center gap-3 mt-3">
-
-                            <button class="btn btn-primary px-4" (click)="myProfile()">
-                                <i class="bi bi-save me-1" aria-hidden="true"></i>
-                                {{ 'Save' | translate }}
-                            </button>
-
-                            <button class="btn btn-secondary px-4" (click)="forward('/userList')">
-                                <i class="bi bi-list-ul me-1" aria-hidden="true"></i>
-                                {{ 'Back to List' | translate }}
-                            </button>
-
-                        </div>
+                        <button class="btn btn-secondary px-4" (click)="forward('/userList')">
+                            <i class="bi bi-list-ul me-1" aria-hidden="true"></i>
+                            {{ 'Back to List' | translate }}
+                        </button>
 
                     </div>
 
@@ -224,6 +215,6 @@
             </div>
 
         </div>
-    </main>
-    <app-footer></app-footer>
-</div>
+
+    </div>
+</main>

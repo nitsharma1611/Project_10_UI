@@ -1,212 +1,195 @@
+<main class="pb-3">
+    <div class="container py-5">
 
-<div class="form-page">
-<app-navbar></app-navbar>
-<main class="form-content">
-<div class="container py-5">
+        <div class="row justify-content-center">
 
-    <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10 col-sm-11">
 
-        <div class="col-lg-8 col-md-10 col-sm-11">
+                <div class="card shadow-lg border-0 rounded-4">
 
-            <div class="card shadow-lg border-0 rounded-4">
+                    <!-- Header -->
+                    <div class="card-header text-center text-white py-4"
+                        style="background: linear-gradient(90deg,#2952CC,#1DA1F2);">
 
-                <!-- Header -->
-                <div class="card-header text-center text-white py-4"
-                     style="background: linear-gradient(90deg,#2952CC,#1DA1F2);">
+                        <h2 class="fw-bold mb-1">
 
-                    <h2 class="fw-bold mb-1">
+                            <i class="bi bi-person-badge-fill"></i>
 
-                        <i class="bi bi-person-badge-fill"></i>
+                            <span *ngIf="!form.data.id">{{ 'Add Employee' | translate }}</span>
 
-                        <span *ngIf="!form.data.id">{{ 'Add Employee' | translate }}</span>
+                            <span *ngIf="form.data.id > 0">{{ 'Update Employee' | translate }}</span>
 
-                        <span *ngIf="form.data.id > 0">{{ 'Update Employee' | translate }}</span>
+                        </h2>
 
-                    </h2>
+                        <small>{{ 'Enter employee details' | translate }}</small>
 
-                    <small>{{ 'Enter employee details' | translate }}</small>
+                    </div>
 
-                </div>
+                    <!-- Body -->
+                    <div class="card-body p-4">
 
-                <!-- Body -->
-                <div class="card-body p-4">
+                        <!-- Success Message -->
+                        <div *ngIf="!form.error && form.message"
+                            class="alert alert-success alert-dismissible fade show position-relative">
 
-                    <!-- Success Message -->
-                    <div *ngIf="!form.error && form.message"
-                         class="alert alert-success alert-dismissible fade show position-relative">
+                            {{ (form.message || '') | validationTranslate }}
 
-                        {{ (form.message || '') | validationTranslate }}
-
-                        <button type="button"
-                                class="close"
-                                (click)="form.message = ''"
+                            <button type="button" class="close" (click)="form.message = ''"
                                 style="position:absolute; right:15px; top:8px; border:none; background:transparent; font-size:24px;">
-                            &times;
-                        </button>
+                                &times;
+                            </button>
 
-                    </div>
+                        </div>
 
-                    <!-- Error Message -->
-                    <div *ngIf="form.error && form.message"
-                         class="alert alert-danger alert-dismissible fade show position-relative">
+                        <!-- Error Message -->
+                        <div *ngIf="form.error && form.message"
+                            class="alert alert-danger alert-dismissible fade show position-relative">
 
-                        {{ (form.message || '') | validationTranslate }}
+                            {{ (form.message || '') | validationTranslate }}
 
-                        <button type="button"
-                                class="close"
-                                (click)="form.message = ''"
+                            <button type="button" class="close" (click)="form.message = ''"
                                 style="position:absolute; right:15px; top:8px; border:none; background:transparent; font-size:24px;">
-                            &times;
-                        </button>
-
-                    </div>
-
-                    <div class="row">
-
-                        <!-- Employee Name -->
-                        <div class="col-md-6 mb-3">
-
-                            <label class="form-label fw-semibold"><i class="bi bi-tag-fill me-1" aria-hidden="true"></i> 
-                                {{ 'Name' | translate }} <span class="text-danger">*</span>
-                            </label>
-
-                            <input type="text"
-                                   class="form-control"
-                                   name="name"
-                                   [(ngModel)]="form.data.name"
-                                   placeholder="{{ 'Enter Employee Name' | translate }}">
-
-                            <small class="text-danger">
-                                {{ (form.inputerror.name || '') | validationTranslate }}
-                            </small>
+                                &times;
+                            </button>
 
                         </div>
 
-                        <!-- Department -->
-                        <div class="col-md-6 mb-3">
+                        <div class="row">
 
-                            <label class="form-label fw-semibold"><i class="bi bi-diagram-3 me-1" aria-hidden="true"></i> 
-                                {{ 'Department' | translate }} <span class="text-danger">*</span>
-                            </label>
+                            <!-- Employee Name -->
+                            <div class="col-md-6 mb-3">
 
-                            <input type="text"
-                                   class="form-control"
-                                   name="department"
-                                   [(ngModel)]="form.data.department"
-                                   placeholder="{{ 'Enter Department' | translate }}">
+                                <label class="form-label fw-semibold"><i class="bi bi-tag-fill me-1"
+                                        aria-hidden="true"></i>
+                                    {{ 'Name' | translate }} <span class="text-danger">*</span>
+                                </label>
 
-                            <small class="text-danger">
-                                {{ (form.inputerror.department || '') | validationTranslate }}
-                            </small>
+                                <input type="text" class="form-control" name="name" [(ngModel)]="form.data.name"
+                                    placeholder="{{ 'Enter Employee Name' | translate }}">
 
-                        </div>
-
-                        <!-- Salary -->
-                        <div class="col-md-6 mb-3">
-
-                            <label class="form-label fw-semibold"><i class="bi bi-currency-rupee me-1" aria-hidden="true"></i> 
-                                {{ 'Salary' | translate }} <span class="text-danger">*</span>
-                            </label>
-
-                            <input type="number"
-                                   class="form-control"
-                                   name="salary"
-                                   [(ngModel)]="form.data.salary"
-                                   placeholder="{{ 'Enter Salary' | translate }}">
-
-                            <small class="text-danger">
-                                {{ (form.inputerror.salary || '') | validationTranslate }}
-                            </small>
-
-                        </div>
-
-                        <!-- Joining Date -->
-                        <div class="col-md-6 mb-3">
-
-                            <label class="form-label fw-semibold"><i class="bi bi-calendar-date me-1" aria-hidden="true"></i> 
-                                {{ 'Joining Date' | translate }} <span class="text-danger">*</span>
-                            </label>
-
-                            <input type="date"
-                                   class="form-control"
-                                   name="joiningDate"
-                                   [(ngModel)]="form.data.joiningDate"
-                                   [min]="minJoiningDate"
-                                   [max]="maxJoiningDate"
-                                   required
-                                   >
-
-                            <small class="text-danger">
-                                {{ (form.inputerror.joiningDate || '') | validationTranslate }}
-                            </small>
-
-                        </div>
-
-                    </div>
-
-                    <hr>
-
-                    <!-- Buttons -->
-                    <div class="row">
-
-                        <!-- ADD MODE -->
-                        <ng-container *ngIf="!form.data.id">
-
-                            <div class="col-6">
-
-                                <button class="btn btn-primary w-100 rounded-3"
-                                        (click)="submit()">
-
-                                    <i class="bi bi-save me-1"></i>
-                                    {{ 'Save' | translate }}
-
-                                </button>
+                                <small class="text-danger">
+                                    {{ (form.inputerror.name || '') | validationTranslate }}
+                                </small>
 
                             </div>
 
-                            <div class="col-6">
+                            <!-- Department -->
+                            <div class="col-md-6 mb-3">
 
-                                <button class="btn btn-outline-secondary w-100 rounded-3"
-                                        (click)="reset()">
+                                <label class="form-label fw-semibold"><i class="bi bi-diagram-3 me-1"
+                                        aria-hidden="true"></i>
+                                    {{ 'Department' | translate }} <span class="text-danger">*</span>
+                                </label>
 
-                                    <i class="bi bi-arrow-counterclockwise me-1"></i>
-                                    {{ 'Reset' | translate }}
+                                <input type="text" class="form-control" name="department"
+                                    [(ngModel)]="form.data.department"
+                                    placeholder="{{ 'Enter Department' | translate }}">
 
-                                </button>
-
-                            </div>
-
-                        </ng-container>
-
-                        <!-- EDIT MODE -->
-                        <ng-container *ngIf="form.data.id">
-
-                            <div class="col-6">
-
-                                <button class="btn btn-success w-100 rounded-3"
-                                        (click)="submit()">
-
-                                    <i class="bi bi-pencil-square me-1"></i>
-                                    {{ 'Update' | translate }}
-
-                                </button>
+                                <small class="text-danger">
+                                    {{ (form.inputerror.department || '') | validationTranslate }}
+                                </small>
 
                             </div>
 
-                            <div class="col-6">
+                            <!-- Salary -->
+                            <div class="col-md-6 mb-3">
 
-                                <button type="button"
-                                        (click)="forward('/employeeList')"
+                                <label class="form-label fw-semibold"><i class="bi bi-currency-rupee me-1"
+                                        aria-hidden="true"></i>
+                                    {{ 'Salary' | translate }} <span class="text-danger">*</span>
+                                </label>
+
+                                <input type="number" class="form-control" name="salary" [(ngModel)]="form.data.salary"
+                                    placeholder="{{ 'Enter Salary' | translate }}">
+
+                                <small class="text-danger">
+                                    {{ (form.inputerror.salary || '') | validationTranslate }}
+                                </small>
+
+                            </div>
+
+                            <!-- Joining Date -->
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold"><i class="bi bi-calendar-date me-1"
+                                        aria-hidden="true"></i>
+                                    {{ 'Joining Date' | translate }} <span class="text-danger">*</span>
+                                </label>
+
+                                <input type="date" class="form-control" name="joiningDate"
+                                    [ngModel]="form.data.joiningDate?.split('T')[0]"
+                                    (ngModelChange)="form.data.joiningDate = $event" [min]="minJoiningDate"
+                                    [max]="maxJoiningDate" required>
+
+                                <small class="text-danger">
+                                    {{ (form.inputerror.joiningDate || '') | validationTranslate }}
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <hr>
+
+                        <!-- Buttons -->
+                        <div class="row">
+
+                            <!-- ADD MODE -->
+                            <ng-container *ngIf="!form.data.id">
+
+                                <div class="col-6">
+
+                                    <button class="btn btn-primary w-100 rounded-3" (click)="submit()">
+
+                                        <i class="bi bi-save me-1"></i>
+                                        {{ 'Save' | translate }}
+
+                                    </button>
+
+                                </div>
+
+                                <div class="col-6">
+
+                                    <button class="btn btn-outline-secondary w-100 rounded-3" (click)="reset()">
+
+                                        <i class="bi bi-arrow-counterclockwise me-1"></i>
+                                        {{ 'Reset' | translate }}
+
+                                    </button>
+
+                                </div>
+
+                            </ng-container>
+
+                            <!-- EDIT MODE -->
+                            <ng-container *ngIf="form.data.id">
+
+                                <div class="col-6">
+
+                                    <button class="btn btn-success w-100 rounded-3" (click)="submit()">
+
+                                        <i class="bi bi-pencil-square me-1"></i>
+                                        {{ 'Update' | translate }}
+
+                                    </button>
+
+                                </div>
+
+                                <div class="col-6">
+
+                                    <button type="button" (click)="forward('/employeeList')"
                                         class="btn btn-outline-secondary w-100 rounded-3">
 
-                                    <i class="bi bi-list-ul me-1"></i>
-                                    {{ 'List' | translate }}
+                                        <i class="bi bi-list-ul me-1"></i>
+                                        {{ 'List' | translate }}
 
-                                </button>
+                                    </button>
 
-                            </div>
+                                </div>
 
-                        </ng-container>
+                            </ng-container>
+
+                        </div>
 
                     </div>
 
@@ -217,10 +200,4 @@
         </div>
 
     </div>
-
-</div>
 </main>
-<app-footer></app-footer>
-</div>
-
-

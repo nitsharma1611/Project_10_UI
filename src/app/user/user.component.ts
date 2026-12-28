@@ -13,6 +13,7 @@ export class UserComponent extends BaseCtl {
   fileToUpload: File | null = null;
   imagePreview: any = null;
 maxDOB:string='';
+minDOB:string='';
   constructor(
     private locator: ServiceLocatorService,
     route: ActivatedRoute,
@@ -51,7 +52,11 @@ override ngOnInit(): void {
     // DOB Date range
     
 
-    this.maxDOB = this.daterangeService.getDOBMaxDate();
+let range = this.daterangeService.getDateRange(-100, -18);
+
+this.minDOB = range.min;
+this.maxDOB = range.max;
+
 
   }
   onUpload() {
